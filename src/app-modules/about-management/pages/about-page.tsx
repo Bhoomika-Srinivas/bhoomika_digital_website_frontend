@@ -4,7 +4,7 @@ import { BUSINESS } from '@/config/business';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHero } from '@/components/brand/page-hero';
-import { CropMarks, Eyebrow, Parallax, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
+import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 
 // ── Counter that ticks up when it scrolls into view ──────────────────────────
 function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: string; decimal?: boolean }) {
@@ -66,11 +66,8 @@ export default function AboutPage() {
         accent="#F4D64A"
         intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every card, board and banner we make carries your brand's ambition."
         aside={
-          <div className="crop-marks text-white/50 max-w-[320px] md:ml-auto">
-            <CropMarks />
-            <div className="aspect-[4/5] rounded-[22px] overflow-hidden bg-white" style={{ rotate: '2deg' }}>
-              <img src="/business-stationery-cover.webp" alt="" className="w-full h-full object-cover bg-white" />
-            </div>
+          <div className="aspect-[4/5] max-w-[320px] md:ml-auto rounded-[22px] overflow-hidden bg-white">
+            <img src="/business-stationery-cover.webp" alt="Stationery printed by us" className="w-full h-full object-cover" />
           </div>
         }
       />
@@ -105,7 +102,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-        <Parallax offset={50}>
+        <Reveal>
           <div className="relative">
             <div className="aspect-[4/3] rounded-[28px] overflow-hidden shadow-[0_40px_80px_-40px_rgba(13,12,20,0.6)]">
               <img src="/corporate-branding-cover.webp" alt="" loading="lazy" className="w-full h-full object-cover bg-white" />
@@ -115,7 +112,7 @@ export default function AboutPage() {
               <p className="font-display mt-1 text-[24px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Since 2014</p>
             </div>
           </div>
-        </Parallax>
+        </Reveal>
       </section>
 
       {/* ── What we do: big editorial rows ── */}

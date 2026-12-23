@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { getProductBySlug, getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
 import { PageHero } from '@/components/brand/page-hero';
-import { PrintArt } from '@/components/brand/print-art';
+import { photoFor } from '@/config/product-photos';
 import { CATEGORY_VISUALS, visualFor } from '@/config/category-visuals';
-import { CmykBar, CropMarks, Eyebrow, Reveal, Stagger, StaggerItem } from '@/components/motion/motion';
+import { Eyebrow, Reveal, Stagger, StaggerItem } from '@/components/motion/motion';
 import { NotFound } from '@/layout/root-layout';
 import { getCategoryBySlug } from '@/shared/data/categories';
 import { cn } from '@/lib/utils';
@@ -111,7 +111,11 @@ export default function ProductPage() {
     customNote.trim() && { label: 'Notes',         value: customNote.trim() },
   ].filter(Boolean) as { label: string; value: string }[];
 
-  const related = getProductsByCategory(category.slug).filter((p) => p.slug !== product.slug).slice(0, 4);
+  const related = getProductsByCategory(category.slug)
+    .filter((p) => p.slug !== product.slug)
+    .sort((a, b) => Number(Boolean(photoFor(b.slug))) - Number(Boolean(photoFor(a.slug))))
+    .slice(0, 4);
+  const heroPic = product.image ?? photoFor(product.slug);
   const v = visualFor(category.slug);
   const facts = [
     opts?.sizes?.length ? { label: 'Sizes', value: opts.sizes.join(' · ') } : null,
@@ -136,16 +140,11 @@ export default function ProductPage() {
             </a>
           </>
         }
-        aside={
-          <div className="crop-marks text-white/50 max-w-[320px] md:ml-auto">
-            <CropMarks />
-            <div className="aspect-[4/5] rounded-[22px] overflow-hidden group" style={{ rotate: '-2deg' }}>
-              {product.image
-                ? <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                : <PrintArt plain category={category.slug} title={product.name} seed={product.slug} size="lg" />}
-            </div>
+        aside={heroPic ? (
+          <div className="aspect-[4/5] max-w-[320px] md:ml-auto rounded-[22px] overflow-hidden bg-white">
+            <img src={heroPic} alt={product.name} className="w-full h-full object-cover" />
           </div>
-        }
+        ) : undefined}
       />
 
       <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 py-14 md:py-20 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start scroll-mt-24">
@@ -297,7 +296,6 @@ export default function ProductPage() {
                   ))}
                 </motion.div>
               </div>
-              <CmykBar height={3} />
             </div>
 
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
@@ -343,8 +341,6 @@ export default function ProductPage() {
             initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            <CmykBar height={4} />
-
             {/* Modal header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-soft-separator/60">
               <div>
