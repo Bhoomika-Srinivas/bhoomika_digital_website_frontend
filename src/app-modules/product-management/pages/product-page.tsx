@@ -1,16 +1,23 @@
 import { useState, useMemo, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, Paperclip, ArrowLeft, X, CheckCircle, Send } from 'lucide-react';
-import { getProductBySlug } from '@/shared/data/products';
+import { Paperclip, ArrowLeft, ArrowRight, X, CheckCircle, Send, MessageCircle, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { getProductBySlug, getProductsByCategory } from '@/shared/data/products';
+import { ProductCard } from '@/components/products/product-card';
+import { PageHero } from '@/components/brand/page-hero';
+import { PrintArt } from '@/components/brand/print-art';
+import { CATEGORY_VISUALS, visualFor } from '@/config/category-visuals';
+import { CmykBar, CropMarks, Eyebrow, Reveal, Stagger, StaggerItem } from '@/components/motion/motion';
+import { NotFound } from '@/layout/root-layout';
 import { getCategoryBySlug } from '@/shared/data/categories';
 import { cn } from '@/lib/utils';
 import { BUSINESS, PHONE_HREF, mailtoLink, whatsappLink } from '@/config/business';
 
 const SELECT =
-  'w-full h-11 pl-4 pr-10 border border-soft-separator rounded-xl text-sm text-on-surface bg-white outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all cursor-pointer';
+  'w-full h-12 pl-4 pr-10 border border-[#DCD8D0] rounded-2xl text-[15px] text-[#0D0C14] bg-[#F5F3EE] outline-none focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10 transition-all cursor-pointer';
 
 const INPUT =
-  'w-full h-11 px-4 border border-soft-separator rounded-xl text-sm text-on-surface bg-white outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all placeholder:text-on-surface-variant/60';
+  'w-full h-12 px-4 border border-[#DCD8D0] rounded-2xl text-[15px] text-[#0D0C14] bg-white outline-none focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10 transition-all placeholder:text-[#8A879A]';
 
 export default function ProductPage() {
   const { categorySlug, productSlug } = useParams<{
@@ -39,7 +46,6 @@ export default function ProductPage() {
   const [quantity,       setQuantity]       = useState(opts?.quantities?.[0] ?? 1);
   const [customNote,     setCustomNote]     = useState('');
   const [designFileName, setDesignFileName] = useState('');
-  const [activeThumb,    setActiveThumb]    = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Modal state
@@ -52,16 +58,7 @@ export default function ProductPage() {
   const [contactMethod,   setContactMethod]   = useState<'WhatsApp' | 'Phone Call' | 'Email'>('WhatsApp');
   const [formError,       setFormError]       = useState('');
 
-  if (!product || !category) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-6">
-        <h1 className="text-2xl font-bold text-on-surface">Product not found</h1>
-        <Link to="/" className="text-sm font-semibold hover:underline underline-offset-4" style={{ color: '#682c1d' }}>
-          Return home
-        </Link>
-      </div>
-    );
-  }
+  if (!product || !category) return <NotFound />;
 
   function buildEnquiry(): string {
     const lines = [
@@ -100,8 +97,6 @@ export default function ProductPage() {
     setSubmitted(true);
   }
 
-  const thumbLabels = ['Main view', 'Material', 'Finish', 'Size chart'];
-
   // Build summary rows for the quote panel
   const summaryRows = [
     { label: 'Product',  value: product.name },
@@ -116,108 +111,72 @@ export default function ProductPage() {
     customNote.trim() && { label: 'Notes',         value: customNote.trim() },
   ].filter(Boolean) as { label: string; value: string }[];
 
+  const related = getProductsByCategory(category.slug).filter((p) => p.slug !== product.slug).slice(0, 4);
+  const v = visualFor(category.slug);
+  const facts = [
+    opts?.sizes?.length ? { label: 'Sizes', value: opts.sizes.join(' · ') } : null,
+    opts?.materials?.length ? { label: 'Materials', value: opts.materials.join(' · ') } : null,
+    opts?.finishes?.length ? { label: 'Finishes', value: opts.finishes.join(' · ') } : null,
+    { label: 'Minimum order', value: `${opts?.quantities?.[0] ?? 1} pcs` },
+  ].filter((f): f is { label: string; value: string } => Boolean(f));
+
   return (
-    <div className="bg-background min-h-screen">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-xs text-on-surface-variant/75 mb-8">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <ChevronRight size={12} />
-          <Link to={`/category/${categorySlug}`} className="hover:text-primary transition-colors">
-            {category.name}
-          </Link>
-          <ChevronRight size={12} />
-          <span className="text-on-surface font-medium">{product.name}</span>
-        </nav>
-
-        <div className="flex flex-col lg:flex-row gap-12 xl:gap-16">
-
-          {/* ── LEFT: Image gallery ─────────────────────── */}
-          <div className="lg:w-[44%] flex-shrink-0">
-            {/* Main image */}
-            <div className="relative aspect-[4/3] rounded-2xl bg-surface-container-low border border-soft-separator/60 overflow-hidden flex items-center justify-center">
-              {product.image ? (
-                <img loading="lazy" src={product.image} alt={product.name} className="w-full h-full object-cover" />
-              ) : (
-                <>
-                  <svg className="w-full h-full absolute inset-0 opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <pattern id="lines-product" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                        <line x1="0" y1="0" x2="0" y2="16" stroke="#682c1d" strokeWidth="1.5" />
-                      </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#lines-product)" />
-                  </svg>
-                  <p className="relative text-sm font-medium text-on-surface-variant/75 text-center px-8">
-                    {product.name}
-                    <br />
-                    <span className="text-xs font-normal text-on-surface-variant/50">Product image coming soon</span>
-                  </p>
-                </>
-              )}
-              <div className="absolute bottom-3 left-3">
-                <span className="inline-block text-[10px] font-semibold bg-white/90 text-on-surface-variant px-2.5 py-1 rounded-full border border-soft-separator/60 backdrop-blur-sm">
-                  {thumbLabels[activeThumb]}
-                </span>
-              </div>
-            </div>
-
-            {/* Thumbnail strip */}
-            <div className="flex gap-2.5 mt-3">
-              {thumbLabels.map((label, i) => (
-                <button
-                  key={label}
-                  onClick={() => setActiveThumb(i)}
-                  className={cn(
-                    'flex-1 h-16 rounded-xl border-2 transition-all text-xs font-medium bg-surface-container-low',
-                    activeThumb === i
-                      ? 'border-[#682c1d] text-[#682c1d] bg-surface-container'
-                      : 'border-soft-separator/60 text-on-surface-variant/75 hover:border-soft-separator'
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {/* Feature bullets */}
-            <div className="mt-6 space-y-2">
-              {opts?.sizes && (
-                <div className="flex items-start gap-2.5 text-sm text-on-surface-variant">
-                  <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                  <span>Available sizes: {opts.sizes.join(', ')}</span>
-                </div>
-              )}
-              {opts?.materials && (
-                <div className="flex items-start gap-2.5 text-sm text-on-surface-variant">
-                  <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                  <span>Materials: {opts.materials.join(' · ')}</span>
-                </div>
-              )}
-              <div className="flex items-start gap-2.5 text-sm text-on-surface-variant">
-                <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                <span>Custom quotation — pricing tailored to your specifications</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-sm text-on-surface-variant">
-                <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                <span>Minimum Order Quantity (MOQ): {opts?.quantities?.[0] ?? 1} pcs</span>
-              </div>
+    <div className="bg-background">
+      <PageHero
+        eyebrow={category.name}
+        title={[product.name]}
+        intro={product.description}
+        crumbs={[{ label: 'Home', to: '/' }, { label: category.name, to: `/category/${category.slug}` }, { label: product.name }]}
+        accent={v.accent}
+        actions={
+          <>
+            <a href="#configure" className="btn btn-primary">Configure &amp; get a quote <ArrowRight size={16} /></a>
+            <a href={whatsappLink(`Hi ${BUSINESS.name}! I'd like a quote for ${product.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
+              <MessageCircle size={17} /> WhatsApp
+            </a>
+          </>
+        }
+        aside={
+          <div className="crop-marks text-white/50 max-w-[440px] md:ml-auto">
+            <CropMarks />
+            <div className="aspect-[4/5] rounded-[22px] overflow-hidden group" style={{ rotate: '-2deg' }}>
+              {product.image
+                ? <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                : <PrintArt category={category.slug} title={product.name} seed={product.slug} size="lg" />}
             </div>
           </div>
+        }
+      />
 
-          {/* ── RIGHT: Configurator ─────────────────────── */}
-          <div className="flex-1">
-            {/* Header */}
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#682c1d' }}>
-              {category.name}
-            </p>
-            <h1 className="text-3xl font-bold text-on-surface tracking-tight">{product.name}</h1>
-            <p className="mt-3 text-on-surface-variant text-sm leading-relaxed max-w-lg">
-              {product.description}
-            </p>
+      <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 py-14 md:py-20 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start scroll-mt-24">
 
-            <div className="mt-7 space-y-5">
+        {/* ── LEFT: what you can choose ── */}
+        <Reveal className="lg:sticky lg:top-28">
+          <Eyebrow>At a glance</Eyebrow>
+          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(30px, 3.6vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
+            Made to your spec.
+          </h2>
+          <dl className="mt-8 divide-y divide-[#DCD8D0] border-y border-[#DCD8D0]">
+            {facts.map((f) => (
+              <div key={f.label} className="py-4 grid grid-cols-[110px_1fr] gap-4 text-[14px]">
+                <dt className="font-semibold text-[#5E5B6E]">{f.label}</dt>
+                <dd className="text-[#0D0C14] font-medium">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 flex items-start gap-3 rounded-2xl p-4 bg-white border border-[#DCD8D0]">
+            <span className="grid place-items-center w-9 h-9 shrink-0 rounded-xl" style={{ background: '#FFDE00' }}><Sparkles size={17} color="#0D0C14" /></span>
+            <p className="text-[13px] leading-relaxed text-[#5E5B6E]">
+              <span className="font-semibold text-[#0D0C14]">No design yet?</span> Our team can create one for you. Just mention it in the instructions.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* ── RIGHT: configurator ── */}
+        <Reveal delay={0.1}>
+          <div className="rounded-[28px] bg-white border border-[#DCD8D0] p-5 md:p-8 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]">
+            <p className="text-[12px] font-bold tracking-[0.16em] uppercase text-[#5E5B6E]">Configure</p>
+            <div className="mt-5 space-y-4">
               {opts?.sizes && opts.sizes.length > 0 && (
                 <OptionRow label="Size">
                   <select className={SELECT} value={selectedSize} onChange={(e) => setSelectedSize(e.target.value)}>
@@ -243,7 +202,7 @@ export default function ProductPage() {
               )}
 
               {opts?.printPositions && opts.printPositions.length > 0 && (
-                <OptionRow label="Print Position">
+                <OptionRow label="Print position">
                   <select className={SELECT} value={selectedPrintPos} onChange={(e) => setSelectedPrintPos(e.target.value)}>
                     {opts.printPositions.map((p) => <option key={p}>{p}</option>)}
                   </select>
@@ -270,17 +229,24 @@ export default function ProductPage() {
                 </OptionRow>
               ))}
 
-              <OptionRow label="Quantity">
-                <select className={SELECT} value={quantity} onChange={(e) => setQuantity(Number(e.target.value))}>
-                  {opts?.quantities.map((q) => <option key={q} value={q}>{q} pcs</option>)}
-                </select>
-              </OptionRow>
+              <div>
+                <p className="text-[13px] font-semibold text-[#0D0C14] mb-2">Quantity</p>
+                <div className="flex flex-wrap gap-2">
+                  {opts?.quantities.map((q) => (
+                    <button key={q} type="button" onClick={() => setQuantity(q)}
+                      className={cn('h-10 min-w-[56px] px-3 rounded-full text-[13px] font-semibold border transition-all duration-300 active:scale-95',
+                        quantity === q ? 'bg-[#0D0C14] text-white border-[#0D0C14]' : 'bg-white text-[#0D0C14] border-[#DCD8D0] hover:border-[#0D0C14]')}>
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-              {/* Artwork upload */}
-              <div className="pt-2">
+              {/* Artwork */}
+              <div className="pt-1">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-semibold text-on-surface">Upload Artwork</p>
-                  <span className="text-xs text-on-surface-variant/75 font-medium">Optional</span>
+                  <p className="text-[13px] font-semibold text-[#0D0C14]">Artwork</p>
+                  <span className="text-[12px] text-[#5E5B6E]">Optional</span>
                 </div>
                 <input
                   ref={fileInputRef}
@@ -293,98 +259,96 @@ export default function ProductPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className={cn(
-                    'w-full flex items-center gap-3 px-4 py-3.5 border-2 rounded-xl text-sm font-medium transition-all',
+                    'w-full flex items-center gap-3 px-4 py-4 border-2 rounded-2xl text-sm font-medium transition-all duration-300',
                     designFileName
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                      : 'border-dashed border-outline text-on-surface-variant hover:border-[#682c1d] hover:bg-surface-container-low'
+                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#EC008C] hover:bg-[#EC008C]/[0.04]'
                   )}
                 >
-                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : ''} style={designFileName ? {} : { color: '#682c1d' }} />
-                  <span className="flex-1 text-left truncate">
-                    {designFileName ? designFileName : 'Click to upload your artwork file'}
-                  </span>
+                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#EC008C]'} />
+                  <span className="flex-1 text-left truncate">{designFileName || 'Add your artwork file'}</span>
                   {designFileName && <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />}
                 </button>
-                <p className="text-xs text-on-surface-variant/75 mt-1.5">Accepted: PDF, AI, PSD, PNG, JPG, SVG, EPS</p>
-                <div className="mt-2.5 flex items-start gap-2 px-3 py-2.5 bg-surface-container-low rounded-lg border border-soft-separator/60">
-                  <span className="text-xs font-bold mt-px" style={{ color: '#682c1d' }}>✓</span>
-                  <p className="text-xs text-on-surface-variant leading-relaxed">
-                    <span className="font-semibold text-on-surface">Don't have a design?</span> Our in-house design team can create one for you — just mention it in special instructions.
-                  </p>
-                </div>
+                <p className="text-[12px] text-[#5E5B6E] mt-1.5">PDF, AI, PSD, PNG, JPG, SVG or EPS. You'll share the file with us in the chat.</p>
               </div>
 
-              {/* Special instructions */}
               <div>
-                <p className="text-sm font-semibold text-on-surface mb-2">Special Instructions</p>
+                <p className="text-[13px] font-semibold text-[#0D0C14] mb-2">Special instructions</p>
                 <textarea
                   value={customNote}
                   onChange={(e) => setCustomNote(e.target.value)}
                   rows={2}
-                  placeholder="e.g. Pantone 185 C for logo, bleed already included…"
-                  className="w-full px-4 py-3 border border-soft-separator rounded-xl text-sm text-on-surface placeholder:text-on-surface-variant/60 outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all resize-none"
+                  placeholder="e.g. Pantone 185 C for the logo, bleed already included"
+                  className="w-full px-4 py-3 border border-[#DCD8D0] rounded-2xl text-sm text-[#0D0C14] placeholder:text-[#8A879A] outline-none focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10 transition-all resize-none"
                 />
               </div>
             </div>
 
-            {/* ── Quote Summary Panel ────────────────── */}
-            <div className="mt-7 border border-soft-separator rounded-2xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-soft-separator/60" style={{ background: '#682c1d' }}>
-                <p className="text-xs font-bold uppercase tracking-widest text-white/70">
-                  Quote Summary
-                </p>
+            {/* Summary */}
+            <div className="mt-6 rounded-2xl overflow-hidden" style={{ background: '#0D0C14' }}>
+              <div className="px-5 pt-5 pb-4 text-white">
+                <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/45">Quote summary</p>
+                <motion.div layout className="mt-3 space-y-2">
+                  {summaryRows.map(({ label, value }) => (
+                    <motion.div layout key={label} className="flex items-start gap-3 text-[13px]">
+                      <span className="w-28 flex-shrink-0 text-white/45">{label}</span>
+                      <span className="font-medium leading-snug">{value}</span>
+                    </motion.div>
+                  ))}
+                </motion.div>
               </div>
-              <div className="px-5 py-4 bg-surface-container-low space-y-2.5">
-                {summaryRows.map(({ label, value }) => (
-                  <div key={label} className="flex items-start gap-3 text-sm">
-                    <span className="w-28 flex-shrink-0 text-on-surface-variant/75 font-medium">{label}</span>
-                    <span className="text-on-surface font-medium leading-snug">{value}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="px-5 py-4 border-t border-soft-separator/60 bg-white flex flex-col gap-2.5">
-                <div className="mb-1">
-                  <p className="text-sm font-semibold text-on-surface mb-0.5">Need pricing?</p>
-                  <p className="text-xs text-on-surface-variant leading-relaxed">
-                    Submit your requirements and our team will provide a customised quotation.
-                  </p>
-                  <p className="text-xs font-semibold mt-1" style={{ color: '#682c1d' }}>
-                    Response within 1 business day.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setShowModal(true)}
-                  className="w-full h-11 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#ec2c24' }}
-                >
-                  Request Quote
-                </button>
-                <button
-                  onClick={() => navigate(`/category/${categorySlug}`)}
-                  className="inline-flex items-center justify-center gap-1.5 h-9 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors"
-                >
-                  <ArrowLeft size={14} />
-                  Back to {category.name}
-                </button>
-              </div>
+              <CmykBar height={3} />
             </div>
+
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
+              <button onClick={() => setShowModal(true)} className="btn btn-primary sm:flex-1">
+                Request quote <ArrowRight size={16} />
+              </button>
+              <button onClick={() => navigate(`/category/${categorySlug}`)} className="btn btn-ghost">
+                <ArrowLeft size={16} /> Back
+              </button>
+            </div>
+            <p className="mt-3 text-[12px] text-[#5E5B6E] text-center">We usually reply within one business day.</p>
           </div>
-        </div>
+        </Reveal>
       </div>
 
+      {related.length > 0 && (
+        <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-28">
+          <div className="flex items-end justify-between gap-6 mb-8">
+            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
+              More in {CATEGORY_VISUALS[category.slug].short.toLowerCase()}
+            </h2>
+            <Link to={`/category/${category.slug}`} className="hidden sm:inline-flex btn btn-ghost">View all <ArrowRight size={16} /></Link>
+          </div>
+          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
+            {related.map((p) => (
+              <StaggerItem key={p.id}><ProductCard product={p} /></StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+      )}
+
       {/* ── Quote Request Modal ────────────────────────────────── */}
+      <AnimatePresence>
       {showModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}
+        <motion.div
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-3 sm:p-4"
+          style={{ background: 'rgba(13,12,20,0.6)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={(e) => { if (e.target === e.currentTarget && !submitted) setShowModal(false); }}
         >
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
+          <motion.div
+            className="w-full max-w-md bg-white rounded-[24px] shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <CmykBar height={4} />
 
             {/* Modal header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-soft-separator/60">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest mb-0.5" style={{ color: '#682c1d' }}>
+                <p className="text-xs font-bold uppercase tracking-widest mb-0.5" style={{ color: '#14121F' }}>
                   {product.name}
                 </p>
                 <h2 className="text-lg font-bold text-on-surface">Request a Quote</h2>
@@ -411,9 +375,9 @@ export default function ProductPage() {
                 </p>
                 <p className="text-on-surface-variant text-sm leading-relaxed mt-3">
                   Nothing opened?{' '}
-                  <a href={whatsappLink(buildEnquiry())} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" style={{ color: '#682c1d' }}>WhatsApp us</a>
+                  <a href={whatsappLink(buildEnquiry())} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" style={{ color: '#14121F' }}>WhatsApp us</a>
                   {' '}or call{' '}
-                  <a href={PHONE_HREF} className="font-semibold underline underline-offset-4" style={{ color: '#682c1d' }}>{BUSINESS.phoneDisplay}</a>.
+                  <a href={PHONE_HREF} className="font-semibold underline underline-offset-4" style={{ color: '#14121F' }}>{BUSINESS.phoneDisplay}</a>.
                 </p>
                 <p className="text-xs text-on-surface-variant/75 mt-3 mb-7">
                   Expected response time: <span className="font-semibold text-on-surface-variant">within 1 business day</span>
@@ -421,7 +385,7 @@ export default function ProductPage() {
                 <button
                   onClick={() => { setShowModal(false); setSubmitted(false); }}
                   className="h-10 px-6 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#682c1d' }}
+                  style={{ background: '#14121F' }}
                 >
                   Done
                 </button>
@@ -431,7 +395,7 @@ export default function ProductPage() {
               <form onSubmit={handleSubmitQuote} className="px-6 py-5 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Full Name <span style={{ color: '#ec2c24' }}>*</span>
+                    Full Name <span style={{ color: '#EC008C' }}>*</span>
                   </label>
                   <input
                     type="text"
@@ -457,7 +421,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Phone Number <span style={{ color: '#ec2c24' }}>*</span>
+                    Phone Number <span style={{ color: '#EC008C' }}>*</span>
                   </label>
                   <input
                     type="tel"
@@ -470,7 +434,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Email Address <span style={{ color: '#ec2c24' }}>*</span>
+                    Email Address <span style={{ color: '#EC008C' }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -494,7 +458,7 @@ export default function ProductPage() {
                         className={cn(
                           'flex-1 h-9 rounded-xl text-xs font-semibold border transition-all',
                           contactMethod === method
-                            ? 'border-[#682c1d] bg-[#682c1d] text-white'
+                            ? 'border-[#14121F] bg-[#14121F] text-white'
                             : 'border-soft-separator text-on-surface-variant hover:border-outline hover:bg-surface-container-low'
                         )}
                       >
@@ -518,31 +482,32 @@ export default function ProductPage() {
                 </div>
 
                 {formError && (
-                  <p className="text-xs font-medium" style={{ color: '#ec2c24' }}>{formError}</p>
+                  <p className="text-xs font-medium" style={{ color: '#EC008C' }}>{formError}</p>
                 )}
 
                 <button
                   type="submit"
                   className="w-full h-11 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                  style={{ background: '#ec2c24' }}
+                  style={{ background: '#EC008C' }}
                 >
                   <Send size={15} />
                   {contactMethod === 'Email' ? 'Send by Email' : 'Send on WhatsApp'}
                 </button>
               </form>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
 
 function OptionRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-5">
-      <label className="w-32 flex-shrink-0 text-sm font-semibold text-on-surface">{label}</label>
-      <div className="flex-1">{children}</div>
-    </div>
+    <label className="block">
+      <span className="block text-[13px] font-semibold text-[#0D0C14] mb-2 capitalize">{label}</span>
+      {children}
+    </label>
   );
 }

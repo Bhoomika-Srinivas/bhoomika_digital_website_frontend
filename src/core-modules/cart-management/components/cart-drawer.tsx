@@ -157,7 +157,7 @@ export default function CartDrawer() {
             <Link
               to="/checkout"
               onClick={closeCart}
-              className="flex items-center justify-center w-full h-12 bg-[#F97316] text-white font-semibold text-sm rounded-xl hover:bg-[#EA6C0B] transition-colors"
+              className="flex items-center justify-center w-full h-12 bg-[#EC008C] text-white font-semibold text-sm rounded-xl hover:bg-[#C70077] transition-colors"
             >
               Proceed to Checkout
             </Link>

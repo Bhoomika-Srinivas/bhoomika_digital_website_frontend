@@ -1,55 +1,64 @@
 /* Google Fonts must come before all other rules */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
-/* ── Color tokens (these DO work in @theme) ──────────────────── */
+/* ── Color tokens ─────────────────────────────────────────────────
+   Ink & paper with process-colour accents, the way a print shop sees it:
+     Ink       #0D0C14 → dark sections, headings
+     Violet    #2D24B5 → brand (from the logo)
+     Cyan      #00AEEF, Magenta #EC008C, Yellow #FFDE00 → CMYK accents
+     Paper     #F5F3EE → page background
+*/
 @theme {
-  /* Palette roles — warm industrial:
-     Deep Brownish-Red  #682c1d → primary brand / navbar / dark overlays (60%)
-     Warm Taupe         #c4bfa9 → muted surfaces / borders             (60%)
-     Amber              #dca87c → accents / hover borders / stats      (30%)
-     Amber Dim          #bf9168 → accent hover states                  (30%)
-     Bright Red         #ec2c24 → CTA buttons only                     (10%)
-     Forest Green       #325850 → trust / Why-Us sections
-     Off-White          #F8F6F2 → page background / card fills
-  */
-  --color-primary:                  #682c1d;
+  --color-ink:                      #0D0C14;
+  --color-ink-2:                    #17151F;
+  --color-violet:                   #2D24B5;
+  --color-cyan:                     #00AEEF;
+  --color-magenta:                  #EC008C;
+  --color-yellow:                   #FFDE00;
+  --color-paper:                    #F5F3EE;
+
+  --color-primary:                  #14121F;
   --color-primary-foreground:       #ffffff;
   --color-on-primary:               #ffffff;
-  --color-secondary:                #325850;
+  --color-secondary:                #2D24B5;
   --color-secondary-foreground:     #ffffff;
   --color-on-secondary:             #ffffff;
-  --color-secondary-container:      #3d6b61;
+  --color-secondary-container:      #3B32C8;
   --color-on-secondary-container:   #ffffff;
-  --color-secondary-fixed-dim:      #4a7d72;
-  --color-background:               #F8F6F2;
+  --color-secondary-fixed-dim:      #5046E0;
+  --color-background:               #F5F3EE;
   --color-surface:                  #ffffff;
-  --color-on-surface:               #2a1710;
-  --color-on-surface-variant:       #6b5c54;
-  --color-surface-container:        #f0ebe3;
-  --color-surface-container-low:    #f5f2ed;
-  --color-surface-container-lowest: #F8F6F2;
-  --color-paper-white:              #F8F6F2;
-  --color-soft-separator:           #e0d8cf;
-  --color-outline:                  #dca87c;
-  --color-outline-variant:          #ede0d1;
+  --color-on-surface:               #0D0C14;
+  --color-on-surface-variant:       #5E5B6E;
+  --color-surface-container:        #E9E6DF;
+  --color-surface-container-low:    #EFECE6;
+  --color-surface-container-lowest: #F5F3EE;
+  --color-paper-white:              #F5F3EE;
+  --color-soft-separator:           #DCD8D0;
+  --color-outline:                  #2D24B5;
+  --color-outline-variant:          #E7E3DA;
   /* shadcn/ui compat */
-  --color-foreground:               #2a1710;
+  --color-foreground:               #0D0C14;
   --color-card:                     #ffffff;
-  --color-card-foreground:          #2a1710;
+  --color-card-foreground:          #0D0C14;
   --color-popover:                  #ffffff;
-  --color-popover-foreground:       #2a1710;
-  --color-muted:                    #f5f2ed;
-  --color-muted-foreground:         #6b5c54;
-  --color-accent:                   #dca87c;
-  --color-accent-foreground:        #2a1710;
-  --color-destructive:              #ec2c24;
+  --color-popover-foreground:       #0D0C14;
+  --color-muted:                    #EFECE6;
+  --color-muted-foreground:         #5E5B6E;
+  --color-accent:                   #FFDE00;
+  --color-accent-foreground:        #0D0C14;
+  --color-destructive:              #EC008C;
   --color-destructive-foreground:   #ffffff;
-  --color-border:                   #c4bfa9;
-  --color-input:                    #e0d8cf;
-  --color-ring:                     #682c1d;
+  --color-border:                   #CCC8C0;
+  --color-input:                    #DCD8D0;
+  --color-ring:                     #2D24B5;
+}
+
+:root {
+  --font-display: 'Archivo', 'Inter', system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── Custom utilities via @utility (supports md:, hover:, etc.) ─ */
@@ -74,18 +83,22 @@
   gap: 24px;
 }
 
-/* Font families (Fraunces for hero display, Inter for body) */
+/* Font families (Archivo expanded for display, Inter for body) */
 @utility font-display-lg {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-display);
+  font-stretch: 125%;
 }
 @utility font-display-lg-mobile {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-display);
+  font-stretch: 125%;
 }
 @utility font-headline-md {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-display);
+  font-stretch: 125%;
 }
 @utility font-headline-sm {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-display);
+  font-stretch: 125%;
 }
 @utility font-body-lg {
   font-family: 'Inter', system-ui, sans-serif;
@@ -105,25 +118,28 @@
 
 /* Typography scale (size + line-height + weight combined) */
 @utility text-display-lg {
-  font-size: 76px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-size: clamp(48px, 7.4vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 900;
 }
 @utility text-display-lg-mobile {
-  font-size: 40px;
-  line-height: 1.15;
-  font-weight: 700;
+  font-size: 44px;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 900;
 }
 @utility text-headline-md {
-  font-size: 32px;
-  line-height: 1.3;
-  font-weight: 600;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 @utility text-headline-sm {
-  font-size: 24px;
-  line-height: 1.4;
-  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 @utility text-body-lg {
   font-size: 18px;
@@ -143,8 +159,8 @@
 @utility text-label-caps {
   font-size: 12px;
   line-height: 1;
-  letter-spacing: 0.1em;
-  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-weight: 700;
 }
 @utility text-button {
   font-size: 14px;
@@ -171,14 +187,14 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F8F6F2;
-    color: #2a1710;
+    background-color: #F5F3EE;
+    color: #0D0C14;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #682c1d;
+    background-color: #EC008C;
     color: #ffffff;
   }
 }
@@ -212,25 +228,9 @@ select {
   padding-right: 36px !important;
 }
 
-/* ── Home hero layout ─────────────────────────────────────────── */
-/* Phones: text on top, video below at a fixed ratio.
-   Tablet and up: text left, video right, aligned to the 1280px grid. */
-.hero-text {
-  padding: 3rem 20px 2.5rem;
-}
-@media (min-width: 768px) {
-  .hero-text {
-    padding: 4rem clamp(2rem, 5vw, 5rem) 4rem max(48px, calc(50vw - 560px));
-  }
-  .hero-video {
-    mask-image: linear-gradient(to right, transparent 0%, black 15%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%);
-  }
-}
-
 /* ── Accessibility ────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #682c1d;
+  outline: 2px solid #2D24B5;
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -239,4 +239,125 @@ select {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@layer components {
+/* ── Display type ─────────────────────────────────────────────── */
+.font-display,
+[style*="--font-display"] {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), color 0.3s, background-color 0.3s, border-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.96); }
+.btn svg { transition: transform 0.35s var(--ease-out-expo); }
+.btn:hover svg { transform: translateX(4px); }
+.btn-primary { background: #EC008C; color: #fff; box-shadow: 0 10px 30px -10px rgba(236,0,140,0.6); }
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #00AEEF, #2D24B5);
+  transform: translateX(-101%);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:hover { box-shadow: 0 14px 36px -10px rgba(45,36,181,0.6); }
+.btn-ghost { border: 1.5px solid #0D0C14; color: #0D0C14; background: transparent; }
+.btn-ghost:hover { background: #0D0C14; color: #fff; }
+.btn-ghost-dark { border: 1.5px solid rgba(255,255,255,0.35); color: #fff; background: rgba(255,255,255,0.04); }
+.btn-ghost-dark:hover { border-color: #fff; background: #fff; color: #0D0C14; }
+.btn-ink { background: #0D0C14; color: #fff; }
+.btn-ink:hover { background: #2D24B5; }
+@media (max-width: 640px) { .btn { height: 50px; padding: 0 22px; } }
+
+/* ── Links with a sweeping underline ──────────────────────────── */
+.link-sweep {
+  background-image: linear-gradient(90deg, #00AEEF, #EC008C, #FFDE00);
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.45s var(--ease-out-expo);
+  padding-bottom: 3px;
+}
+.link-sweep:hover, .link-sweep.active { background-size: 100% 2px; }
+
+/* ── Marquee ──────────────────────────────────────────────────── */
+@keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-speed, 38s) linear infinite; will-change: transform; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ── Ink blobs ────────────────────────────────────────────────── */
+@keyframes drift-a { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(6%,8%,0) scale(1.12); } }
+@keyframes drift-b { 0%,100% { transform: translate3d(0,0,0) scale(1.05); } 50% { transform: translate3d(-8%,-5%,0) scale(0.92); } }
+@keyframes drift-c { 0%,100% { transform: translate3d(0,0,0) scale(0.95); } 50% { transform: translate3d(5%,-9%,0) scale(1.1); } }
+.ink-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; pointer-events: none; will-change: transform; }
+.ink-blob.c { background: #00AEEF; animation: drift-a 16s ease-in-out infinite; }
+.ink-blob.m { background: #EC008C; animation: drift-b 19s ease-in-out infinite; }
+.ink-blob.y { background: #FFDE00; animation: drift-c 22s ease-in-out infinite; opacity: 0.35; }
+.ink-blob.v { background: #2D24B5; animation: drift-a 24s ease-in-out infinite reverse; }
+
+/* ── Halftone and grain textures ──────────────────────────────── */
+.halftone {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Crop marks (corner registration ticks) ───────────────────── */
+.crop-marks { position: relative; }
+.crop-marks > .cm { position: absolute; width: 18px; height: 18px; pointer-events: none; border-color: currentColor; opacity: 0.7; }
+.crop-marks > .cm.tl { top: -10px; left: -10px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.crop-marks > .cm.tr { top: -10px; right: -10px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.crop-marks > .cm.bl { bottom: -10px; left: -10px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.crop-marks > .cm.br { bottom: -10px; right: -10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+/* ── Side-scrolling rows line up with the page grid ─────────── */
+.bestseller-row { padding-left: 20px; padding-right: 20px; scroll-padding-left: 20px; }
+@media (min-width: 768px) {
+  .bestseller-row { padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px)); padding-right: 48px; scroll-padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px)); }
+}
+
+/* ── Print sheet inside PrintArt ──────────────────────────────── */
+.print-sheet { transform: rotate(var(--tilt, 0deg)); transition: transform 0.7s var(--ease-out-expo); }
+.group:hover .print-sheet { transform: translateY(-8px) rotate(0deg) scale(1.03); }
+
+/* ── Cards ────────────────────────────────────────────────────── */
+.lift { transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo); }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -24px rgba(13,12,20,0.35); }
+.lift:active { transform: translateY(-2px) scale(0.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .ink-blob { animation: none !important; }
+  .lift:hover { transform: none; }
+}
+
 }
