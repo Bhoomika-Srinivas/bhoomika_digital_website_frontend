@@ -1,561 +1,386 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Truck, Star, MoveRight, ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowRight, ArrowUpRight, MessageCircle, Upload, Palette, Printer, PackageCheck, Zap, Gem, PenTool, Boxes } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
 import InMotionVideo from '@/components/shared/in-motion-video';
+import { PrintArt } from '@/components/brand/print-art';
+import { CategoryTile } from '@/components/brand/category-tile';
+import { CATEGORIES } from '@/shared/data/categories';
+import { PRODUCTS } from '@/shared/data/products';
+import { CATEGORY_VISUALS } from '@/config/category-visuals';
+import { BUSINESS } from '@/config/business';
+import {
+  CmykBar, CropMarks, Eyebrow, InkBlobs, Marquee, Reveal, Stagger, StaggerItem, WordReveal,
+} from '@/components/motion/motion';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
-const SOLUTION_CATEGORIES = [
-  {
-    title: 'Business Essentials',
-    to: '/category/business-stationery',
-    img: '/business-stationery-cover.webp',
-  },
-  {
-    title: 'Marketing & Promotions',
-    to: '/category/marketing-promotional',
-    img: '/marketing-promotional-cover.webp',
-  },
-  {
-    title: 'Corporate Branding',
-    to: '/category/corporate-branding',
-    img: '/corporate-branding-cover.webp',
-  },
-  {
-    title: 'Events & Exhibitions',
-    to: '/category/exhibition-event',
-    img: 'https://loremflickr.com/600/600/standee,backdrop,exhibition,event,display?lock=704',
-  },
-  {
-    title: 'Signage & Display',
-    to: '/category/signage-glow',
-    img: 'https://loremflickr.com/600/600/neon,glow,sign,led,board?lock=705',
-  },
-  {
-    title: 'Apparel & Merchandise',
-    to: '/category/apparel-accessories',
-    img: 'https://loremflickr.com/600/600/polo,tshirt,uniform,branded,cap?lock=706',
-  },
+const TICKER = [
+  'Visiting cards', 'Flex banners', 'Glow sign boards', 'Brochures', 'Standees', 'Letterheads',
+  'Vinyl prints', 'Certificates', 'Canopies', 'T-shirts', 'Acrylic boards', 'Frosted film',
 ];
 
-const FEATURED_PRODUCTS = [
-  {
-    category: 'STATIONERY',
-    title: 'Premium Business Stationery',
-    desc: 'Letterheads, envelopes and bill books printed on quality stock, matched to your brand.',
-    to: '/category/business-stationery',
-    img: 'https://loremflickr.com/800/600/business-card,luxury,print?lock=10',
-  },
-  {
-    category: 'PROMOTION',
-    title: 'High-Gloss Brochures',
-    desc: 'UV-coated, full-bleed vibrant photography prints.',
-    to: '/category/marketing-promotional/brochures-catalogues',
-    img: 'https://loremflickr.com/400/400/brochure,pamphlet,print?lock=11',
-  },
-  {
-    category: 'SIGNAGE',
-    title: 'LED Acrylic Boards',
-    desc: 'Edge-lit polished acrylic for modern corporate presence.',
-    to: '/category/signage-glow/3d-led-acrylic',
-    img: 'https://loremflickr.com/400/400/signage,led,acrylic?lock=12',
-  },
+const STEPS = [
+  { icon: Upload,       color: '#00AEEF', title: 'Send your idea',  desc: 'Share a file, a sketch or just a WhatsApp message with what you need.' },
+  { icon: Palette,      color: '#EC008C', title: 'We set it up',    desc: 'We check sizes, colours and material, and send you a proof to approve.' },
+  { icon: Printer,      color: '#FFDE00', title: 'Press time',      desc: 'Your job runs on our machines, from a single card to a full shopfront.' },
+  { icon: PackageCheck, color: '#ffffff', title: 'Ready to go',     desc: 'Finished, packed and ready for pickup, delivery or installation.' },
 ];
 
-const PORTFOLIO_ITEMS = [
-  {
-    title: 'Empire Kitchen — Glow Board',
-    desc: 'LED acrylic signage installation',
-    img: 'https://loremflickr.com/800/600/restaurant,neon,signage?lock=30',
-    span: 'large',
-  },
-  {
-    title: 'Stationery Suite',
-    desc: 'Full brand stationery package',
-    img: 'https://loremflickr.com/600/600/business-card,stationery,print?lock=31',
-    span: 'small',
-  },
-  {
-    title: 'Corporate ID Solutions',
-    desc: 'ID cards & lanyards for 200+ staff',
-    img: 'https://loremflickr.com/600/600/corporate,id,badge?lock=32',
-    span: 'small',
-  },
+const WHY = [
+  { icon: Zap,     title: 'Fast turnaround', desc: 'We understand the speed of business. Quick production without cutting corners.' },
+  { icon: Gem,     title: 'Quality materials', desc: 'Good paper stocks, inks and finishes, picked for how and where your print will be used.' },
+  { icon: PenTool, title: 'Design support', desc: 'We review and tidy your files so they print sharp, or design from scratch.' },
+  { icon: Boxes,   title: 'Volume orders', desc: 'Custom quotes for bulk runs, branches and events, sized to your needs.' },
 ];
 
-const WHY_FEATURES = [
-  {
-    title: 'Fast Turnaround',
-    desc: 'We understand the speed of business. Expedited production without quality compromise.',
-  },
-  {
-    title: 'Premium Materials',
-    desc: 'Curated stocks from world-class paper mills and high-grade finishes for every project.',
-  },
-  {
-    title: 'Design Support',
-    desc: 'In-house experts to review and optimize your files for the best possible print result.',
-  },
-  {
-    title: 'Volume Orders',
-    desc: 'Scale your branding with custom quotations tailored to your volume, specifications, and delivery requirements.',
-  },
-];
+const BESTSELLERS = ['letterheads', 'brochures-catalogues', 'flex-printing', '3d-led-acrylic', 'shape-cut-standees', 'canvas-frames', 'round-neck-tshirts', 'frosted-glass-film']
+  .map((slug) => PRODUCTS.find((p) => p.slug === slug))
+  .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
+
+// ── Sections ──────────────────────────────────────────────────────────────────
+
+function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+
+  return (
+    <section ref={ref} className="relative overflow-hidden text-white grain" style={{ background: '#0D0C14' }}>
+      <InkBlobs />
+
+      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 pt-[112px] md:pt-[140px] pb-16 md:pb-24 grid md:grid-cols-[1.05fr_0.95fr] gap-14 md:gap-10 items-center md:min-h-[100svh]">
+        <motion.div style={{ y: textY }}>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
+            <Eyebrow dark>Print · Branding · Signage — {BUSINESS.city}</Eyebrow>
+          </motion.div>
+
+          <h1 className="font-display mt-7" style={{ fontWeight: 900, fontSize: 'clamp(56px, 9.4vw, 148px)', lineHeight: 0.86, letterSpacing: '-0.05em' }}>
+            <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#00AEEF" delay={0.15} />
+          </h1>
+
+          <motion.p
+            className="mt-8 text-[17px] md:text-[20px] leading-relaxed text-white/65 max-w-[30rem]"
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
+          >
+            Cards, banners, glow boards and everything in between, printed with colour that pops off the page.
+          </motion.p>
+
+          <motion.div
+            className="mt-10 flex flex-col sm:flex-row gap-3"
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
+          >
+            <Link to="/contact" className="btn btn-primary">Get a custom quote <ArrowRight size={17} /></Link>
+            <Link to="/products" className="btn btn-ghost-dark">Explore products</Link>
+          </motion.div>
+
+          <motion.div
+            className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[12px] font-semibold tracking-[0.12em] uppercase text-white/50"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}
+          >
+            <span className="inline-flex items-center gap-2"><MessageCircle size={14} style={{ color: '#00AEEF' }} /> Quotes on WhatsApp</span>
+            <span className="inline-flex items-center gap-2"><PenTool size={14} style={{ color: '#EC008C' }} /> Design help included</span>
+            <span className="inline-flex items-center gap-2"><Boxes size={14} style={{ color: '#FFDE00' }} /> One card to bulk runs</span>
+          </motion.div>
+        </motion.div>
+
+        {/* ── The banner animation, framed like a print on the cutting table ── */}
+        <motion.div
+          className="relative"
+          style={{ y: videoY }}
+          initial={{ opacity: 0, scale: 0.9, rotate: 4 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
+        >
+          <div className="crop-marks text-white/60" style={{ rotate: '-2deg' }}>
+            <CropMarks />
+            <div className="relative overflow-hidden rounded-[22px] aspect-[4/5] md:aspect-[4/5]" style={{ boxShadow: '0 40px 90px -30px rgba(0,174,239,0.35), 0 30px 60px -30px rgba(236,0,140,0.45)' }}>
+              <video
+                autoPlay muted loop playsInline poster="/hero-poster.webp" aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{ objectPosition: '62% 30%' }}
+              >
+                <source src="/Hero_Animation.mp4" type="video/mp4" />
+              </video>
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 55%, rgba(13,12,20,0.55))' }} />
+            </div>
+          </div>
+
+          {/* Floating CMYK swatch card */}
+          <motion.div
+            className="absolute -left-4 md:-left-10 bottom-10 rounded-2xl p-3.5 bg-white text-[#0D0C14] shadow-2xl"
+            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, duration: 0.9, ease: EASE }}
+          >
+            <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#5E5B6E] mb-2">Process colour</p>
+            <div className="flex gap-1.5">
+              {[['C', '#00AEEF'], ['M', '#EC008C'], ['Y', '#FFDE00'], ['K', '#0D0C14']].map(([l, c]) => (
+                <motion.span key={l} className="grid place-items-center w-9 h-9 rounded-lg text-[13px] font-black"
+                  style={{ background: c, color: l === 'Y' ? '#0D0C14' : '#fff' }}
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 2.4, repeat: Infinity, delay: ['C', 'M', 'Y', 'K'].indexOf(l) * 0.18, ease: 'easeInOut' }}
+                >
+                  {l}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Spinning badge */}
+          <motion.div
+            className="absolute -top-6 -right-2 md:-right-6 w-28 h-28 md:w-32 md:h-32"
+            initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4, duration: 0.8, ease: EASE }}
+          >
+            <motion.svg viewBox="0 0 100 100" className="w-full h-full" animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}>
+              <defs><path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+              <circle cx="50" cy="50" r="49" fill="#FFDE00" />
+              <text fontSize="10.5" fontWeight="800" letterSpacing="2.2" fill="#0D0C14">
+                <textPath href="#badge-circle">PRINTED IN {BUSINESS.city.toUpperCase()} • QUOTES ON WHATSAPP •</textPath>
+              </text>
+            </motion.svg>
+            <ArrowUpRight className="absolute inset-0 m-auto" size={30} color="#0D0C14" strokeWidth={2.5} />
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Scroll cue */}
+      <motion.div
+        className="hidden md:flex absolute bottom-7 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-white/40 text-[10px] tracking-[0.3em] uppercase"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
+      >
+        Scroll
+        <motion.span className="block w-px h-10 bg-white/40 origin-top" animate={{ scaleY: [0, 1, 0], y: [0, 0, 20] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }} />
+      </motion.div>
+    </section>
+  );
+}
+
+function Ticker() {
+  return (
+    <section className="relative py-10 md:py-14 overflow-hidden" style={{ background: '#F5F3EE' }} aria-label="What we print">
+      <div style={{ transform: 'rotate(-2.5deg)', margin: '0 -2%' }}>
+        <Marquee speed={34} className="py-4 md:py-5" style={{ background: '#FFDE00' }}>
+          {TICKER.map((t) => (
+            <span key={t} className="font-display flex items-center gap-6 md:gap-10 pr-6 md:pr-10 text-[#0D0C14] whitespace-nowrap"
+              style={{ fontWeight: 900, fontSize: 'clamp(26px, 4vw, 52px)', letterSpacing: '-0.03em' }}>
+              {t}
+              <span className="inline-block w-4 h-4 md:w-5 md:h-5 rounded-full" style={{ background: '#EC008C' }} />
+            </span>
+          ))}
+        </Marquee>
+      </div>
+      <div className="-mt-3" style={{ transform: 'rotate(1.5deg)', margin: '0 -2%' }}>
+        <Marquee speed={46} className="py-3" style={{ background: '#0D0C14', ['--marquee-speed' as string]: '46s' }}>
+          {TICKER.slice().reverse().map((t) => (
+            <span key={t} className="flex items-center gap-6 pr-6 text-white/85 text-[13px] md:text-[15px] font-bold tracking-[0.2em] uppercase whitespace-nowrap">
+              {t}
+              <span style={{ color: '#00AEEF' }}>✦</span>
+            </span>
+          ))}
+        </Marquee>
+      </div>
+    </section>
+  );
+}
+
+function Categories() {
+  return (
+    <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-16 md:pt-24 pb-20 md:pb-28">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+        <div>
+          <Reveal><Eyebrow>Categories</Eyebrow></Reveal>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+            <WordReveal inView lines={['Everything', 'your brand [prints.]']} accent="#EC008C" />
+          </h2>
+        </div>
+        <Reveal delay={0.2}>
+          <Link to="/products" className="btn btn-ghost">All products <ArrowRight size={16} /></Link>
+        </Reveal>
+      </div>
+
+      <Stagger className="grid grid-cols-2 md:grid-cols-6 gap-3 md:gap-5">
+        {CATEGORIES.map((cat, i) => {
+          // Bento rows on desktop: 4+2 | 2+2+2 | 2+4 | 3+3
+          const span = ['md:col-span-4', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-3'][i] ?? 'md:col-span-2';
+          return (
+            <StaggerItem key={cat.slug} className={`${span} ${i === 0 ? 'col-span-2' : ''}`}>
+              <CategoryTile cat={cat} wide={i === 0} />
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
+    </section>
+  );
+}
+
+function InMotion() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1.3, 1]);
+  const cardScale = useTransform(scrollYProgress, [0, 0.35], [0.9, 1]);
+
+  return (
+    <section ref={ref} className="relative px-3 md:px-6" style={{ background: '#F5F3EE' }}>
+      <motion.div className="relative overflow-hidden h-[78vh] md:h-[92vh] rounded-[24px] md:rounded-[32px]" style={{ scale: cardScale }}>
+        <motion.div className="absolute inset-0" style={{ scale: videoScale }}>
+          <InMotionVideo src="/in-motion.mp4" poster="/in-motion-poster.webp" className="absolute inset-0 w-full h-full object-cover" />
+        </motion.div>
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.35) 50%, rgba(13,12,20,0.15) 100%)' }} />
+        <div className="absolute inset-0 flex items-end">
+          <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12 pb-12 md:pb-20 text-white">
+            <Reveal><Eyebrow dark>In motion</Eyebrow></Reveal>
+            <h2 className="font-display mt-5" style={{ fontWeight: 900, fontSize: 'clamp(44px, 8vw, 128px)', lineHeight: 0.88, letterSpacing: '-0.045em' }}>
+              <WordReveal inView lines={['Straight off', 'our [press.]']} accent="#FFDE00" />
+            </h2>
+            <Reveal delay={0.25} className="mt-7 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+              <p className="text-white/70 text-[16px] md:text-[18px] max-w-md">
+                Banners, flex and posters, printed in our own shop and ready for your brand.
+              </p>
+              <Link to="/solutions" className="btn btn-ghost-dark self-start">See what we make <ArrowRight size={16} /></Link>
+            </Reveal>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-20 md:py-32">
+      <div className="max-w-3xl">
+        <Reveal><Eyebrow>How it works</Eyebrow></Reveal>
+        <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <WordReveal inView lines={['From file', 'to [finish.]']} accent="#2D24B5" />
+        </h2>
+      </div>
+
+      <div className="relative mt-14 md:mt-20">
+        <CmykBar height={4} className="hidden md:flex absolute top-[30px] left-0" />
+        <Stagger className="grid sm:grid-cols-2 md:grid-cols-4 gap-5 md:gap-8">
+          {STEPS.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <StaggerItem key={s.title}>
+                <div className="relative group">
+                  <span className="relative z-10 grid place-items-center w-[64px] h-[64px] rounded-2xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+                    style={{ background: '#0D0C14', color: s.color === '#ffffff' ? '#fff' : s.color, boxShadow: `0 0 0 6px #F5F3EE` }}>
+                    <Icon size={26} />
+                  </span>
+                  <p className="mt-7 text-[12px] font-bold tracking-[0.18em] uppercase text-[#5E5B6E]">Step 0{i + 1}</p>
+                  <h3 className="font-display mt-2 text-[#0D0C14]" style={{ fontWeight: 800, fontSize: 24, letterSpacing: '-0.02em' }}>{s.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#5E5B6E]">{s.desc}</p>
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
+
+function Bestsellers() {
+  const scroller = useRef<HTMLDivElement>(null);
+  const nudge = (dir: number) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.8, behavior: 'smooth' });
+
+  return (
+    <section className="relative overflow-hidden py-20 md:py-28 text-white" style={{ background: '#0D0C14' }}>
+      <div className="max-w-[1320px] mx-auto px-5 md:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
+        <div>
+          <Reveal><Eyebrow dark>Popular right now</Eyebrow></Reveal>
+          <h2 className="font-display mt-5" style={{ fontWeight: 900, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+            <WordReveal inView lines={['Fresh off', 'the [line.]']} accent="#EC008C" />
+          </h2>
+        </div>
+        <div className="flex gap-2">
+          {[-1, 1].map((d) => (
+            <button key={d} onClick={() => nudge(d)} aria-label={d < 0 ? 'Previous' : 'Next'}
+              className="grid place-items-center w-12 h-12 rounded-full border border-white/20 hover:bg-white hover:text-[#0D0C14] transition-colors active:scale-95">
+              <ArrowRight size={18} style={{ transform: d < 0 ? 'rotate(180deg)' : undefined }} />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div ref={scroller} className="hide-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 bestseller-row"
+        onKeyDown={(e) => { if (e.key === 'ArrowRight') nudge(1); if (e.key === 'ArrowLeft') nudge(-1); }} tabIndex={0} aria-label="Popular products">
+        {BESTSELLERS.map((p, i) => (
+          <motion.div key={p.slug} className="snap-start shrink-0 w-[74vw] sm:w-[44vw] md:w-[340px] min-w-0"
+            initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: i * 0.06, ease: EASE }}>
+            <Link to={`/category/${p.categorySlug}/${p.slug}`} className="group block">
+              <div className="aspect-[4/5] rounded-[22px] overflow-hidden ring-1 ring-white/12 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
+                <PrintArt category={p.categorySlug} title={p.name} seed={p.slug} size="lg" />
+              </div>
+              <div className="flex items-start justify-between gap-3 mt-5">
+                <div>
+                  <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/45">{CATEGORY_VISUALS[p.categorySlug].short}</p>
+                  <h3 className="font-display mt-1.5 text-[20px]" style={{ fontWeight: 800, letterSpacing: '-0.02em' }}>{p.name}</h3>
+                </div>
+                <span className="shrink-0 grid place-items-center w-10 h-10 rounded-full bg-white/10 group-hover:bg-[#EC008C] transition-colors duration-300">
+                  <ArrowUpRight size={18} />
+                </span>
+              </div>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function WhyUs() {
+  return (
+    <section className="relative overflow-hidden py-20 md:py-32 text-white" style={{ background: '#2D24B5' }}>
+      <div className="absolute inset-0 halftone pointer-events-none" style={{ color: 'rgba(255,255,255,0.12)', WebkitMaskImage: 'radial-gradient(circle at 85% 15%, black, transparent 55%)', maskImage: 'radial-gradient(circle at 85% 15%, black, transparent 55%)' }} />
+      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-20 items-start">
+        <div className="md:sticky md:top-32">
+          <Reveal><Eyebrow dark>Why us</Eyebrow></Reveal>
+          <h2 className="font-display mt-5" style={{ fontWeight: 900, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+            <WordReveal inView lines={['Built for', 'brands that', '[mean] [it.]']} accent="#FFDE00" />
+          </h2>
+          <Reveal delay={0.3}>
+            <Link to="/about" className="btn btn-ghost-dark mt-10">Our story <ArrowRight size={16} /></Link>
+          </Reveal>
+        </div>
+        <Stagger className="grid sm:grid-cols-2 gap-4 md:gap-5">
+          {WHY.map((w, i) => {
+            const Icon = w.icon;
+            return (
+              <StaggerItem key={w.title} className={i % 2 === 1 ? 'sm:mt-12' : ''}>
+                <div className="group h-full rounded-[22px] p-7 md:p-8 transition-colors duration-500 hover:bg-white hover:text-[#0D0C14]" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}>
+                  <span className="grid place-items-center w-12 h-12 rounded-xl transition-transform duration-500 group-hover:rotate-12" style={{ background: ['#00AEEF', '#EC008C', '#FFDE00', '#0D0C14'][i], color: i === 2 ? '#0D0C14' : '#fff' }}>
+                    <Icon size={22} />
+                  </span>
+                  <h3 className="font-display mt-8 text-[22px]" style={{ fontWeight: 800, letterSpacing: '-0.02em' }}>{w.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed opacity-70">{w.desc}</p>
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
+      </div>
+    </section>
+  );
+}
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
-
   return (
     <div className="bg-background text-on-surface">
-
       <LogoIntro />
-
-      {/* ══════════════════════════════════════════════════
-          HERO — full-width grid, text left / video right
-          Video right-column breaks to viewport edge.
-          Gradient on video left-edge merges both halves.
-      ══════════════════════════════════════════════════ */}
-      <section
-        className="grid grid-cols-1 md:grid-cols-[42fr_58fr] md:min-h-[90vh]"
-        style={{
-          background:          '#F8F6F2',
-          backgroundImage:     `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E")`,
-        }}
-      >
-
-        {/* ── Left: text — dynamically padded to stay aligned with
-            the global max-w-[1280px] grid across all viewports       ── */}
-        <div className="hero-text flex items-center">
-          <div style={{ maxWidth: 560, width: '100%' }}>
-
-            <motion.p
-              className="font-label-caps text-label-caps mb-4 uppercase tracking-widest"
-              style={{ color: '#682c1d' }}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              Premium Print · Branding · Advertising
-            </motion.p>
-
-            <motion.h1
-              className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6"
-              style={{ color: '#2a1710' }}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              Print.{' '}
-              <em style={{ fontStyle: 'italic', color: '#682c1d' }}>Brand.</em>{' '}
-              Ad.{' '}
-              Event.
-            </motion.h1>
-
-            <motion.p
-              className="font-body-lg text-body-lg mb-10 max-w-md"
-              style={{ color: '#6b5c54' }}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.18, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              Premium printing and branding solutions for businesses across India.
-            </motion.p>
-
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 mb-14"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.30, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 font-button text-button text-white rounded-full transition-opacity hover:opacity-90"
-                style={{ background: '#ec2c24' }}
-              >
-                Get a Custom Quote
-              </Link>
-              <Link
-                to="/products"
-                className="inline-flex items-center justify-center px-8 py-4 font-button text-button rounded-full border transition-colors"
-                style={{ border: '1.5px solid #682c1d', color: '#682c1d' }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(104,44,29,0.06)')}
-                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-              >
-                Explore Products
-              </Link>
-            </motion.div>
-
-            {/* Trust indicators */}
-            <motion.div
-              className="flex flex-wrap gap-6 md:gap-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-            >
-              <div className="flex items-center gap-2">
-                <Building2 size={14} style={{ color: '#8a6a5a' }} />
-                <span className="font-label-caps text-label-caps" style={{ color: '#8a6a5a' }}>500+ BUSINESSES SERVED</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Truck size={14} style={{ color: '#8a6a5a' }} />
-                <span className="font-label-caps text-label-caps" style={{ color: '#8a6a5a' }}>50,000+ ORDERS DELIVERED</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Star size={14} style={{ color: '#8a6a5a' }} fill="#8a6a5a" />
-                <span className="font-label-caps text-label-caps" style={{ color: '#8a6a5a' }}>4.9 RATING</span>
-              </div>
-            </motion.div>
-
-          </div>
-        </div>
-
-        {/* ── Right: video — sharp edges, fills full column height ── */}
-        <motion.div
-          className="relative overflow-hidden aspect-[4/3] md:aspect-auto"
-          style={{ position: 'relative', overflow: 'hidden' }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.1, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
-        >
-          {/* Video — autoplay, muted, loop, no controls */}
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/hero-poster.webp"
-            aria-hidden="true"
-            style={{
-              position:        'absolute',
-              inset:           0,
-              width:           '100%',
-              height:          '100%',
-              objectFit:       'cover',
-              objectPosition:  'center 20%',
-              display:         'block',
-            }}
-            className="hero-video"
-          >
-            <source src="/Hero_Animation.mp4" type="video/mp4" />
-          </video>
-
-        </motion.div>
-
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          SHOP BY SOLUTION — 120px above, 80px title gap
-      ══════════════════════════════════════════════════ */}
-      <section className="px-5 md:px-16 py-16 md:py-20 max-w-[1280px] mx-auto relative" style={{ zIndex: 0 }}>
-
-        <div className="mb-10 flex justify-between items-end">
-          <div>
-            <span className="font-label-caps text-label-caps text-secondary mb-3 block uppercase">
-              Categories
-            </span>
-            <h2 className="font-headline-md text-headline-md text-primary">Browse by Solution</h2>
-          </div>
-          <Link
-            to="/products"
-            className="font-button text-button text-primary border-b border-primary pb-1 hidden md:flex items-center gap-1"
-          >
-            All Collections <MoveRight size={14} className="ml-1" />
-          </Link>
-        </div>
-
-        {/* 3-col grid, portrait cards — smaller than 2-col */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-8">
-          {SOLUTION_CATEGORIES.map((cat) => (
-            <Link key={cat.title} to={cat.to} className="group cursor-pointer flex flex-col">
-              {/* Display-case card — matches product card style */}
-              <div className="bg-white rounded-xl overflow-hidden aspect-square flex items-center justify-center p-6 border border-transparent group-hover:border-[#dca87c] group-hover:shadow-[0_6px_28px_rgba(0,0,0,0.09)] transition-all duration-300">
-                <img loading="lazy"
-                  src={cat.img}
-                  alt={cat.title}
-                  className="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-400 ease-out"
-                />
-              </div>
-              <div className="pt-4 text-center">
-                <h3 className="font-semibold text-[15px] leading-snug transition-colors duration-200" style={{ color: '#2a1710' }}>
-                  {cat.title}
-                </h3>
-                <p className="text-[13px] mt-1" style={{ color: '#6b5c54' }}>Browse category</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          IN MOTION — the press at work, full-bleed loop
-      ══════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden" style={{ background: '#3d1a11' }}>
-        <div className="relative h-[340px] md:h-[480px]">
-          <InMotionVideo
-            src="/in-motion.mp4"
-            poster="/in-motion-poster.webp"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(90deg, rgba(61,26,17,0.92) 0%, rgba(61,26,17,0.6) 45%, rgba(61,26,17,0.1) 100%)' }}
-          />
-          <div className="relative h-full max-w-[1280px] mx-auto px-5 md:px-16 flex items-center">
-            <motion.div
-              className="max-w-[460px]"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <span className="font-label-caps text-label-caps mb-3 block uppercase" style={{ color: '#dca87c' }}>
-                In Motion
-              </span>
-              <h2 className="font-headline-md text-headline-md mb-4" style={{ color: '#ffffff' }}>
-                Straight off our press
-              </h2>
-              <p className="font-body-md text-body-md mb-8" style={{ color: 'rgba(255,255,255,0.78)' }}>
-                Banners, flex and posters, printed in our own shop and ready for your brand.
-              </p>
-              <Link
-                to="/solutions"
-                className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase"
-                style={{ color: '#ffffff' }}
-              >
-                See what we make <ArrowRight size={14} />
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          FEATURED PRODUCTS — editorial, not a grid
-          One large showcase + two compact below
-      ══════════════════════════════════════════════════ */}
-      <section className="bg-surface-container-lowest border-y border-soft-separator py-16 md:py-20">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-16">
-
-          <div className="mb-10 text-center">
-            <span className="font-label-caps text-label-caps text-secondary mb-3 block uppercase">
-              Featured
-            </span>
-            <h2 className="font-headline-md text-headline-md text-primary">Craftsmanship in Detail</h2>
-          </div>
-
-          {/* Hero product — editorial 60/40 */}
-          <div className="grid md:grid-cols-[3fr_2fr] gap-8 md:gap-14 items-center mb-10 md:mb-14">
-            <div className="aspect-[4/3] overflow-hidden bg-surface-container">
-              <img loading="lazy"
-                src={FEATURED_PRODUCTS[0].img}
-                alt={FEATURED_PRODUCTS[0].title}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <div className="space-y-6">
-              <p className="font-label-caps text-label-caps text-secondary">{FEATURED_PRODUCTS[0].category}</p>
-              <h3 className="font-headline-md text-headline-md text-primary">{FEATURED_PRODUCTS[0].title}</h3>
-              <p className="font-body-lg text-body-lg text-on-surface-variant">{FEATURED_PRODUCTS[0].desc}</p>
-              <Link
-                to={FEATURED_PRODUCTS[0].to}
-                className="inline-flex items-center gap-2 font-button text-button text-primary border-b border-primary pb-1 group"
-              >
-                Get a Quote <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Two secondary products — smaller, horizontal */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-            {FEATURED_PRODUCTS.slice(1).map((p) => (
-              <Link key={p.title} to={p.to} className="flex gap-6 group items-start">
-                <div className="w-28 h-28 md:w-32 md:h-32 flex-shrink-0 bg-surface-container overflow-hidden">
-                  <img loading="lazy"
-                    src={p.img}
-                    alt={p.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="space-y-2 pt-1">
-                  <p className="font-label-caps text-label-caps text-secondary">{p.category}</p>
-                  <h4 className="font-headline-sm text-headline-sm text-primary">{p.title}</h4>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">{p.desc}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          RECENT WORK — portfolio grid
-      ══════════════════════════════════════════════════ */}
-      <section className="px-5 md:px-16 py-16 md:py-20 max-w-[1280px] mx-auto">
-
-        <div className="mb-10 flex justify-between items-end">
-          <div>
-            <span className="font-label-caps text-label-caps text-secondary mb-3 block uppercase">
-              Portfolio
-            </span>
-            <h2 className="font-headline-md text-headline-md text-primary">Recent Work</h2>
-          </div>
-          <Link
-            to="/solutions"
-            className="font-button text-button text-primary border-b border-primary pb-1 hidden md:flex items-center gap-1"
-          >
-            View All <MoveRight size={14} className="ml-1" />
-          </Link>
-        </div>
-
-        {/* Large item + two smaller stacked */}
-        <div className="grid grid-cols-1 md:grid-cols-[3fr_2fr] gap-6">
-          {/* Large */}
-          <div className="group overflow-hidden bg-surface-container">
-            <div className="aspect-[4/3] overflow-hidden">
-              <img loading="lazy"
-                src={PORTFOLIO_ITEMS[0].img}
-                alt={PORTFOLIO_ITEMS[0].title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <div className="pt-5">
-              <h3 className="font-body-md text-body-md font-semibold text-primary">{PORTFOLIO_ITEMS[0].title}</h3>
-              <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">{PORTFOLIO_ITEMS[0].desc}</p>
-            </div>
-          </div>
-
-          {/* Two smaller stacked */}
-          <div className="flex flex-col gap-6">
-            {PORTFOLIO_ITEMS.slice(1).map((item) => (
-              <div key={item.title} className="group overflow-hidden bg-surface-container flex-1">
-                <div className="aspect-[3/2] overflow-hidden">
-                  <img loading="lazy"
-                    src={item.img}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="pt-4">
-                  <h3 className="font-body-md text-body-md font-semibold text-primary">{item.title}</h3>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          WHY BHOOMIKA — 2×2, room to breathe
-      ══════════════════════════════════════════════════ */}
-      <section className="py-16 md:py-20" style={{ background: '#325850' }}>
-        <div className="px-5 md:px-16 max-w-[1280px] mx-auto">
-
-          <div className="mb-10">
-            <span className="font-label-caps text-label-caps mb-3 block uppercase" style={{ color: '#dca87c' }}>Why Us</span>
-            <h2 className="font-headline-md text-headline-md" style={{ color: '#ffffff' }}>Built for serious brands</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {WHY_FEATURES.map((f) => (
-              <div
-                key={f.title}
-                className="p-10 border transition-colors"
-                style={{ borderColor: 'rgba(255,255,255,0.15)' }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = '#dca87c')}
-                onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)')}
-              >
-                <h3 className="font-headline-sm text-headline-sm mb-4" style={{ color: '#ffffff' }}>{f.title}</h3>
-                <p className="font-body-md text-body-md" style={{ color: 'rgba(255,255,255,0.70)' }}>{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          FEATURED PROJECTS — dark visual break
-      ══════════════════════════════════════════════════ */}
-      <section className="bg-primary text-on-primary py-16 md:py-20">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-16">
-
-          <div className="mb-10">
-            <span className="font-label-caps text-label-caps opacity-60 mb-3 block uppercase">Portfolio</span>
-            <h2 className="font-headline-md text-headline-md">Featured Projects</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
-            <div className="relative aspect-video overflow-hidden">
-              <img loading="lazy"
-                src="https://loremflickr.com/800/450/restaurant,neon,signage,glow?lock=40"
-                alt="Empire Kitchen — Restaurant Frontage"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-8">
-                <div>
-                  <h4 className="font-headline-sm text-headline-sm mb-1">Empire Kitchen — Restaurant Frontage</h4>
-                  <p className="font-body-sm text-body-sm opacity-80">
-                    LED glow boards &amp; full exterior signage installation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-10">
-              <div className="border-l-2 border-secondary-fixed-dim pl-8 py-2 space-y-3">
-                <h3 className="font-headline-sm text-headline-sm">Precision Output</h3>
-                <p className="opacity-70 font-body-md text-body-md">
-                  From artwork prepress to on-site installation, every detail is executed with
-                  industrial-grade precision — no exceptions.
-                </p>
-              </div>
-              <div className="border-l-2 border-secondary-fixed-dim pl-8 py-2 space-y-3">
-                <h3 className="font-headline-sm text-headline-sm">Consistent Branding</h3>
-                <p className="opacity-70 font-body-md text-body-md">
-                  Color-matched across every substrate — business cards to billboard banners —
-                  so your brand stays locked and recognisable.
-                </p>
-              </div>
-              <Link
-                to="/solutions"
-                className="text-on-primary font-button text-button flex items-center gap-2 group"
-              >
-                VIEW ALL PROJECTS
-                <MoveRight size={18} className="group-hover:translate-x-2 transition-transform" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════
-          BULK CTA — full breathing room before footer
-      ══════════════════════════════════════════════════ */}
-      <section className="px-5 md:px-16 py-16 md:py-20 max-w-[1280px] mx-auto text-center">
-        <div className="bg-surface-container-low p-12 md:p-24 relative overflow-hidden">
-          <div className="relative z-10">
-            <span className="font-label-caps text-label-caps text-secondary mb-4 block uppercase">Enterprise</span>
-            <h2 className="font-headline-md text-headline-md text-primary mb-6">
-              Need printing at scale?
-            </h2>
-            <p className="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">
-              Get a customised quotation and a dedicated account manager for your enterprise requirements.
-            </p>
-            <Link
-              to="/contact"
-              className="text-white px-10 py-4 font-button text-button rounded-full hover:opacity-90 transition-all inline-block"
-              style={{ background: '#ec2c24' }}
-            >
-              Request a Bulk Quote
-            </Link>
-          </div>
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/10 rounded-full blur-3xl" />
-        </div>
-      </section>
-
+      <Hero />
+      <Ticker />
+      <Categories />
+      <InMotion />
+      <Process />
+      <Bestsellers />
+      <WhyUs />
     </div>
   );
 }

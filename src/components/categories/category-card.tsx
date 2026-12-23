@@ -59,7 +59,7 @@ export function CategoryCard({ category, className, featured = false }: Category
           className="absolute inset-0 flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           style={{ background: 'rgba(67,56,202,0.08)' }}
         >
-          <span className="text-xs font-bold text-white uppercase tracking-wide bg-[#F97316] px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-white uppercase tracking-wide bg-[#EC008C] px-3 py-1 rounded-full">
             Browse Category
           </span>
         </div>

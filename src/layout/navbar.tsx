@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu, X, ChevronDown, ArrowRight,
   Building2, Megaphone, MapPin, CalendarDays, Briefcase, Shirt, Layers,
@@ -61,296 +61,223 @@ const PRODUCTS_MEGA: ProductCat[] = [
   },
 ];
 
-// ── Shared link style ─────────────────────────────────────────────────────────
-const NAV_BASE: React.CSSProperties = {
-  fontFamily:    'Inter, sans-serif',
-  fontWeight:    700,
-  fontSize:      '12.5px',
-  letterSpacing: '0.10em',
-  textTransform: 'uppercase',
-  color:         '#5a3020',
-  transition:    'color 0.15s',
-};
-const NAV_ACTIVE: React.CSSProperties = { ...NAV_BASE, color: '#ec2c24' };
-
 // ── Component ──────────────────────────────────────────────────────────────────
 
+const NAV_LINKS = [
+  { label: 'Portfolio', to: '/solutions' },
+  { label: 'About',     to: '/about' },
+  { label: 'Contact',   to: '/contact' },
+];
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function Logo({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link to="/" className="flex items-center gap-3 shrink-0" onClick={onClick}>
+      <span className="grid place-items-center w-10 h-10 rounded-xl bg-white overflow-hidden">
+        <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
+      </span>
+      <span className="font-display text-white leading-none" style={{ fontWeight: 800, fontSize: 15, letterSpacing: '0.02em' }}>
+        BHOOMIKA<span style={{ color: '#EC008C' }}>.</span>
+        <span className="block text-[10px] tracking-[0.32em] font-semibold mt-1" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'Inter, sans-serif' }}>DIGITAL</span>
+      </span>
+    </Link>
+  );
+}
+
 export default function Navbar() {
-  const [drawerOpen, setDrawerOpen]   = useState(false);
-  const [activeMenu, setActiveMenu]   = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [megaOpen, setMegaOpen]     = useState(false);
+  const [scrolled, setScrolled]     = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Close menus whenever the page changes
+  useEffect(() => { setDrawerOpen(false); setMegaOpen(false); }, [location.pathname]);
+
+  // Stop the page scrolling behind the full-screen phone menu
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [drawerOpen]);
 
   return (
     <>
-      {/* ── Header ──────────────────────────────────────────────────── */}
       <header
-        className="fixed top-0 w-full z-50"
+        className="fixed top-0 w-full z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500"
         style={{
-          background:      'rgba(248,246,242,0.96)',
-          backdropFilter:  'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          borderBottom:    '1px solid rgba(104,44,29,0.10)',
+          background: scrolled || megaOpen ? 'rgba(13,12,20,0.82)' : 'rgba(13,12,20,0.55)',
+          backdropFilter: 'blur(18px) saturate(1.4)',
+          WebkitBackdropFilter: 'blur(18px) saturate(1.4)',
+          boxShadow: scrolled ? '0 10px 30px -12px rgba(0,0,0,0.5)' : 'none',
         }}
-        onMouseLeave={() => setActiveMenu(null)}
+        onMouseLeave={() => setMegaOpen(false)}
       >
-        <div className="flex items-center justify-between px-5 md:px-16 h-[68px] max-w-[1400px] mx-auto">
+        <div className="flex items-center justify-between px-5 md:px-12 h-[72px] max-w-[1400px] mx-auto">
+          <Logo />
 
-          {/* ── Logo ── */}
-          <Link
-            to="/"
-            className="flex items-center gap-3 shrink-0"
-            onClick={() => setActiveMenu(null)}
-          >
-            {/* Logo image — no colour invert on light bg */}
-            <img src="/logo.jpg" alt="Bhoomika Digital" className="h-10 w-auto" />
-            <span style={{
-              fontFamily:    'Inter, sans-serif',
-              fontWeight:    800,
-              fontSize:      '15px',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color:         '#2a1710',
-              whiteSpace:    'nowrap',
-              lineHeight:    1,
-            }}>
-              Bhoomika Digital
-            </span>
-          </Link>
-
-          {/* ── Desktop nav — flat uppercase links ── */}
-          <nav className="hidden md:flex items-center gap-8" onMouseLeave={() => setActiveMenu(null)}>
-
-            {/* Products — has mega menu */}
+          <nav className="hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] text-white/80">
             <button
-              style={activeMenu === 'products' ? NAV_ACTIVE : NAV_BASE}
-              className="flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0"
-              onMouseEnter={() => setActiveMenu('products')}
-              onClick={() => { navigate('/products'); setActiveMenu(null); }}
-              onFocus={() => setActiveMenu('products')}
+              className={`link-sweep flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer hover:text-white transition-colors ${megaOpen || location.pathname.startsWith('/products') || location.pathname.startsWith('/category') ? 'active text-white' : ''}`}
+              onMouseEnter={() => setMegaOpen(true)}
+              onFocus={() => setMegaOpen(true)}
+              onClick={() => { navigate('/products'); setMegaOpen(false); }}
             >
               Products
-              <ChevronDown
-                size={11}
-                style={{ marginTop: 1, transition: 'transform 0.2s' }}
-                className={activeMenu === 'products' ? 'rotate-180' : ''}
-              />
+              <ChevronDown size={13} className={`transition-transform duration-300 ${megaOpen ? 'rotate-180' : ''}`} />
             </button>
-
-            <NavLink
-              to="/solutions"
-              style={({ isActive }) => isActive ? NAV_ACTIVE : NAV_BASE}
-              onMouseEnter={() => setActiveMenu(null)}
-            >
-              Portfolio
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              style={({ isActive }) => isActive ? NAV_ACTIVE : NAV_BASE}
-              onMouseEnter={() => setActiveMenu(null)}
-            >
-              About
-            </NavLink>
-
-            <NavLink
-              to="/contact"
-              style={({ isActive }) => isActive ? NAV_ACTIVE : NAV_BASE}
-              onMouseEnter={() => setActiveMenu(null)}
-            >
-              Contact Us
-            </NavLink>
+            {NAV_LINKS.map(({ label, to }) => (
+              <NavLink
+                key={to}
+                to={to}
+                onMouseEnter={() => setMegaOpen(false)}
+                className={({ isActive }) => `link-sweep hover:text-white transition-colors ${isActive ? 'active text-white' : ''}`}
+              >
+                {label}
+              </NavLink>
+            ))}
           </nav>
 
-          {/* ── Right actions ── */}
-          <div className="flex items-center gap-4">
-            {/* Desktop CTA */}
-            <Link
-              to="/contact"
-              onClick={() => setActiveMenu(null)}
-              className="hidden md:inline-flex h-10 items-center gap-2 px-6 text-white hover:opacity-90 transition-opacity"
-              style={{
-                background:    '#ec2c24',
-                fontFamily:    'Inter, sans-serif',
-                fontWeight:    700,
-                fontSize:      '12px',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                borderRadius:  '4px',
-              }}
-            >
-              Get a Quote
-              <ArrowRight size={12} />
+          <div className="flex items-center gap-3">
+            <Link to="/contact" className="btn btn-primary hidden md:inline-flex" style={{ height: 42, padding: '0 20px', fontSize: 13 }}>
+              Get a quote <ArrowRight size={15} />
             </Link>
-
-            {/* Mobile hamburger */}
             <button
               onClick={() => setDrawerOpen(true)}
-              className="md:hidden"
-              style={{ color: '#2a1710' }}
+              className="md:hidden grid place-items-center w-11 h-11 rounded-full text-white"
+              style={{ background: 'rgba(255,255,255,0.08)' }}
               aria-label="Open menu"
             >
-              <Menu size={22} />
+              <Menu size={20} />
             </button>
           </div>
         </div>
 
-        {/* ── Products Mega-Menu ─────────────────────────────────────── */}
+        {/* ── Products mega menu ── */}
         <AnimatePresence>
-          {activeMenu === 'products' && (
+          {megaOpen && (
             <motion.div
-              className="absolute top-full left-0 w-full border-b shadow-[0_16px_48px_rgba(0,0,0,0.10)]"
-              style={{
-                background:   'rgba(248,246,242,0.99)',
-                borderColor:  'rgba(104,44,29,0.10)',
-              }}
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.16, ease: [0.4, 0, 0.2, 1] }}
-              onMouseEnter={() => setActiveMenu('products')}
+              className="absolute top-full left-0 w-full overflow-hidden"
+              style={{ background: 'rgba(13,12,20,0.96)', borderTop: '1px solid rgba(255,255,255,0.06)' }}
+              initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+              animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+              exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+              transition={{ duration: 0.45, ease: EASE }}
+              onMouseEnter={() => setMegaOpen(true)}
             >
-              <div className="max-w-[1400px] mx-auto px-5 md:px-16 py-10">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10">
-                  {[...PRODUCTS_MEGA, null].map((cat, idx) => {
-                    const showDivider = (idx + 1) % 4 !== 0 && idx < PRODUCTS_MEGA.length;
-                    const isFirstInRow = idx % 4 === 0;
-
-                    if (!cat) {
-                      return (
-                        <div key="cta" className="ml-8 flex flex-col justify-center bg-surface-container-low rounded-xl px-6 py-5">
-                          <p className="text-xs text-on-surface-variant leading-relaxed mb-3">
-                            Can't find what you're looking for?
-                          </p>
-                          <Link
-                            to="/contact"
-                            onClick={() => setActiveMenu(null)}
-                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-secondary transition-colors"
-                          >
-                            Talk to us <ArrowRight size={13} />
-                          </Link>
-                        </div>
-                      );
-                    }
-
-                    const Icon = cat.icon;
-                    return (
-                      <div
-                        key={cat.title}
-                        className={`${showDivider ? 'border-r border-soft-separator/60' : ''} ${isFirstInRow ? 'pl-0' : 'pl-8'} pr-8`}
-                      >
-                        <Link
-                          to={cat.to}
-                          onClick={() => setActiveMenu(null)}
-                          className="group flex items-center gap-2 mb-4"
-                        >
-                          <Icon size={14} className="text-primary shrink-0" strokeWidth={2} />
-                          <span className="text-sm font-semibold text-primary group-hover:text-secondary transition-colors leading-none">
-                            {cat.title}
-                          </span>
-                        </Link>
-                        <ul className="space-y-2.5">
-                          {cat.items.map((item) => (
-                            <li key={item}>
-                              <Link
-                                to={cat.to}
-                                onClick={() => setActiveMenu(null)}
-                                className="text-xs text-on-surface-variant hover:text-primary hover:translate-x-1 transition-all duration-150 inline-block leading-snug"
-                              >
-                                {item}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <motion.div
+                className="max-w-[1400px] mx-auto px-12 py-10 grid grid-cols-4 gap-x-10 gap-y-9"
+                initial="hidden" animate="show"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.08 } } }}
+              >
+                {PRODUCTS_MEGA.map((cat) => {
+                  const Icon = cat.icon;
+                  return (
+                    <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
+                      <Link to={cat.to} onClick={() => setMegaOpen(false)} className="group flex items-center gap-2.5 mb-4">
+                        <span className="grid place-items-center w-8 h-8 rounded-lg transition-colors duration-300 group-hover:bg-[#EC008C]" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                          <Icon size={15} className="text-white" />
+                        </span>
+                        <span className="text-[14px] font-bold text-white">{cat.title}</span>
+                      </Link>
+                      <ul className="space-y-2 pl-[42px]">
+                        {cat.items.map((item) => (
+                          <li key={item}>
+                            <Link to={cat.to} onClick={() => setMegaOpen(false)}
+                              className="text-[13px] text-white/55 hover:text-white inline-block transition-[color,transform] duration-300 hover:translate-x-1">
+                              {item}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  );
+                })}
+                <motion.div
+                  variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
+                  className="relative overflow-hidden rounded-2xl p-6 flex flex-col justify-between"
+                  style={{ background: 'linear-gradient(135deg, #2D24B5, #EC008C)' }}
+                >
+                  <p className="font-display text-white text-[22px] leading-[1.05]" style={{ fontWeight: 800 }}>Something custom in mind?</p>
+                  <Link to="/contact" onClick={() => setMegaOpen(false)} className="inline-flex items-center gap-2 text-white font-semibold text-sm mt-6">
+                    Talk to us <ArrowRight size={15} />
+                  </Link>
+                </motion.div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
-      {/* ── Mobile backdrop ──────────────────────────────────────────── */}
+      {/* ── Phone menu: full screen, links slide in one by one ── */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
-            className="fixed inset-0 z-50 bg-black/30"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setDrawerOpen(false)}
-          />
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto"
+            style={{ background: '#0D0C14' }}
+            initial={{ clipPath: 'circle(0% at calc(100% - 40px) 36px)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 40px) 36px)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 40px) 36px)' }}
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            <span className="ink-blob m" style={{ width: 260, height: 260, top: -80, right: -60, opacity: 0.35 }} />
+            <span className="ink-blob c" style={{ width: 220, height: 220, bottom: 40, left: -80, opacity: 0.3 }} />
+            <div className="relative flex items-center justify-between px-5 h-[72px]">
+              <Logo onClick={() => setDrawerOpen(false)} />
+              <button onClick={() => setDrawerOpen(false)} className="grid place-items-center w-11 h-11 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.08)' }} aria-label="Close menu">
+                <X size={20} />
+              </button>
+            </div>
+
+            <motion.nav
+              className="relative flex-1 px-6 pt-6 pb-10"
+              initial="hidden" animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
+            >
+              {[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, ...NAV_LINKS].map(({ label, to }) => (
+                <motion.div key={to} variants={{ hidden: { opacity: 0, x: -30 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}>
+                  <Link to={to} onClick={() => setDrawerOpen(false)}
+                    className="font-display block py-2 text-white text-[40px] leading-[1.05]" style={{ fontWeight: 900, letterSpacing: '-0.03em' }}>
+                    {label}
+                  </Link>
+                </motion.div>
+              ))}
+
+              <motion.p variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }} className="pt-8 pb-3 text-[11px] font-bold tracking-[0.18em] uppercase text-white/40">
+                Browse by category
+              </motion.p>
+              <div className="grid grid-cols-2 gap-2">
+                {PRODUCTS_MEGA.map((cat) => {
+                  const Icon = cat.icon;
+                  return (
+                    <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
+                      <Link to={cat.to} onClick={() => setDrawerOpen(false)}
+                        className="flex items-center gap-2.5 h-full p-3 rounded-xl text-[13px] font-semibold text-white/85 active:scale-[0.97] transition-transform"
+                        style={{ background: 'rgba(255,255,255,0.06)' }}>
+                        <Icon size={16} className="shrink-0" style={{ color: '#00AEEF' }} />
+                        {cat.title}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }} className="pt-8">
+                <Link to="/contact" onClick={() => setDrawerOpen(false)} className="btn btn-primary w-full">
+                  Get a quote <ArrowRight size={16} />
+                </Link>
+              </motion.div>
+            </motion.nav>
+          </motion.div>
         )}
       </AnimatePresence>
-
-      {/* ── Mobile drawer ────────────────────────────────────────────── */}
-      <aside
-        className={`fixed top-0 left-0 bottom-0 z-[60] w-[280px] flex flex-col shadow-2xl transition-transform duration-300 ease-out ${
-          drawerOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
-        style={{ background: '#F8F6F2', borderRight: '1px solid rgba(104,44,29,0.10)' }}
-      >
-        <div className="flex items-center justify-between px-5 h-[68px] border-b" style={{ borderColor: 'rgba(104,44,29,0.10)' }}>
-          <Link to="/" onClick={() => setDrawerOpen(false)} className="flex items-center gap-2">
-            <img src="/logo.jpg" alt="Bhoomika Digital" className="h-9 w-auto" />
-            <span style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#2a1710' }}>
-              Bhoomika Digital
-            </span>
-          </Link>
-          <button onClick={() => setDrawerOpen(false)} className="p-1" style={{ color: '#5a3020' }} aria-label="Close menu">
-            <X size={20} />
-          </button>
-        </div>
-
-        <nav className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
-          {[
-            { label: 'Products',  to: '/products' },
-            { label: 'Portfolio', to: '/solutions' },
-            { label: 'About',     to: '/about' },
-            { label: 'Contact Us', to: '/contact' },
-          ].map(({ label, to }) => (
-            <Link
-              key={label} to={to}
-              onClick={() => setDrawerOpen(false)}
-              className="flex items-center h-11 px-3 rounded-lg transition-colors"
-              style={{ fontWeight: 700, fontSize: '12px', letterSpacing: '0.10em', textTransform: 'uppercase', color: '#5a3020' }}
-              onMouseEnter={e => (e.currentTarget.style.background = 'rgba(104,44,29,0.07)')}
-              onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-            >
-              {label}
-            </Link>
-          ))}
-
-          <p className="px-3 pt-6 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase" style={{ color: '#9a8478' }}>
-            Browse by category
-          </p>
-          {PRODUCTS_MEGA.map((cat) => {
-            const Icon = cat.icon;
-            return (
-              <Link
-                key={cat.title}
-                to={cat.to}
-                onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-3 h-10 px-3 rounded-lg text-[13px] font-medium hover:bg-[rgba(104,44,29,0.07)] transition-colors"
-                style={{ color: '#2a1710' }}
-              >
-                <Icon size={15} className="text-primary shrink-0" />
-                {cat.title}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="px-4 pb-8 pt-3 border-t" style={{ borderColor: 'rgba(104,44,29,0.10)' }}>
-          <Link
-            to="/contact" onClick={() => setDrawerOpen(false)}
-            className="flex items-center justify-center h-11 text-white hover:opacity-90 transition-opacity"
-            style={{ background: '#ec2c24', fontWeight: 700, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', borderRadius: 4 }}
-          >
-            Get a Quote
-          </Link>
-        </div>
-      </aside>
     </>
   );
 }
