@@ -142,7 +142,7 @@ export default function ProductPage() {
             <div className="aspect-[4/5] rounded-[22px] overflow-hidden group" style={{ rotate: '-2deg' }}>
               {product.image
                 ? <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                : <PrintArt category={category.slug} title={product.name} seed={product.slug} size="lg" />}
+                : <PrintArt plain category={category.slug} title={product.name} seed={product.slug} size="lg" />}
             </div>
           </div>
         }
@@ -153,7 +153,7 @@ export default function ProductPage() {
         {/* ── LEFT: what you can choose ── */}
         <Reveal className="lg:sticky lg:top-28">
           <Eyebrow>At a glance</Eyebrow>
-          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(30px, 3.6vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
+          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(30px, 3.6vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
             Made to your spec.
           </h2>
           <dl className="mt-8 divide-y divide-[#DCD8D0] border-y border-[#DCD8D0]">
@@ -165,7 +165,7 @@ export default function ProductPage() {
             ))}
           </dl>
           <div className="mt-6 flex items-start gap-3 rounded-2xl p-4 bg-white border border-[#DCD8D0]">
-            <span className="grid place-items-center w-9 h-9 shrink-0 rounded-xl" style={{ background: '#FFDE00' }}><Sparkles size={17} color="#0D0C14" /></span>
+            <span className="grid place-items-center w-9 h-9 shrink-0 rounded-xl" style={{ background: '#F4D64A' }}><Sparkles size={17} color="#0D0C14" /></span>
             <p className="text-[13px] leading-relaxed text-[#5E5B6E]">
               <span className="font-semibold text-[#0D0C14]">No design yet?</span> Our team can create one for you. Just mention it in the instructions.
             </p>
@@ -175,7 +175,7 @@ export default function ProductPage() {
         {/* ── RIGHT: configurator ── */}
         <Reveal delay={0.1}>
           <div className="rounded-[28px] bg-white border border-[#DCD8D0] p-5 md:p-8 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]">
-            <p className="text-[12px] font-bold tracking-[0.16em] uppercase text-[#5E5B6E]">Configure</p>
+            <p className="text-[12px] font-medium tracking-[0.16em] uppercase text-[#5E5B6E]">Configure</p>
             <div className="mt-5 space-y-4">
               {opts?.sizes && opts.sizes.length > 0 && (
                 <OptionRow label="Size">
@@ -262,10 +262,10 @@ export default function ProductPage() {
                     'w-full flex items-center gap-3 px-4 py-4 border-2 rounded-2xl text-sm font-medium transition-all duration-300',
                     designFileName
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#EC008C] hover:bg-[#EC008C]/[0.04]'
+                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#D4007E] hover:bg-[#D4007E]/[0.04]'
                   )}
                 >
-                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#EC008C]'} />
+                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#D4007E]'} />
                   <span className="flex-1 text-left truncate">{designFileName || 'Add your artwork file'}</span>
                   {designFileName && <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />}
                 </button>
@@ -287,7 +287,7 @@ export default function ProductPage() {
             {/* Summary */}
             <div className="mt-6 rounded-2xl overflow-hidden" style={{ background: '#0D0C14' }}>
               <div className="px-5 pt-5 pb-4 text-white">
-                <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-white/45">Quote summary</p>
+                <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-white/45">Quote summary</p>
                 <motion.div layout className="mt-3 space-y-2">
                   {summaryRows.map(({ label, value }) => (
                     <motion.div layout key={label} className="flex items-start gap-3 text-[13px]">
@@ -316,7 +316,7 @@ export default function ProductPage() {
       {related.length > 0 && (
         <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-28">
           <div className="flex items-end justify-between gap-6 mb-8">
-            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
+            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
               More in {CATEGORY_VISUALS[category.slug].short.toLowerCase()}
             </h2>
             <Link to={`/category/${category.slug}`} className="hidden sm:inline-flex btn btn-ghost">View all <ArrowRight size={16} /></Link>
@@ -348,10 +348,10 @@ export default function ProductPage() {
             {/* Modal header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-soft-separator/60">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest mb-0.5" style={{ color: '#14121F' }}>
+                <p className="text-xs font-medium uppercase tracking-widest mb-0.5" style={{ color: '#14121F' }}>
                   {product.name}
                 </p>
-                <h2 className="text-lg font-bold text-on-surface">Request a Quote</h2>
+                <h2 className="text-lg font-semibold text-on-surface">Request a Quote</h2>
               </div>
               {!submitted && (
                 <button
@@ -369,7 +369,7 @@ export default function ProductPage() {
                 <div className="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
                   <CheckCircle size={28} className="text-emerald-500" />
                 </div>
-                <h3 className="text-xl font-bold text-on-surface mb-2">Almost done</h3>
+                <h3 className="text-xl font-semibold text-on-surface mb-2">Almost done</h3>
                 <p className="text-on-surface-variant text-sm leading-relaxed mb-1">
                   We've opened {contactMethod === 'Email' ? 'your email app' : 'WhatsApp'} with your enquiry filled in. Press send there and our team will get back to you with a quotation.
                 </p>
@@ -395,7 +395,7 @@ export default function ProductPage() {
               <form onSubmit={handleSubmitQuote} className="px-6 py-5 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Full Name <span style={{ color: '#EC008C' }}>*</span>
+                    Full Name <span style={{ color: '#D4007E' }}>*</span>
                   </label>
                   <input
                     type="text"
@@ -421,7 +421,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Phone Number <span style={{ color: '#EC008C' }}>*</span>
+                    Phone Number <span style={{ color: '#D4007E' }}>*</span>
                   </label>
                   <input
                     type="tel"
@@ -434,7 +434,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Email Address <span style={{ color: '#EC008C' }}>*</span>
+                    Email Address <span style={{ color: '#D4007E' }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -470,7 +470,7 @@ export default function ProductPage() {
 
                 {/* Auto-included config summary */}
                 <div className="rounded-xl bg-surface-container-low border border-soft-separator/60 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant/75 mb-2">Your configuration</p>
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-on-surface-variant/75 mb-2">Your configuration</p>
                   <div className="space-y-1">
                     {summaryRows.map(({ label, value }) => (
                       <div key={label} className="flex gap-2 text-xs text-on-surface-variant">
@@ -482,13 +482,13 @@ export default function ProductPage() {
                 </div>
 
                 {formError && (
-                  <p className="text-xs font-medium" style={{ color: '#EC008C' }}>{formError}</p>
+                  <p className="text-xs font-medium" style={{ color: '#D4007E' }}>{formError}</p>
                 )}
 
                 <button
                   type="submit"
                   className="w-full h-11 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                  style={{ background: '#EC008C' }}
+                  style={{ background: '#D4007E' }}
                 >
                   <Send size={15} />
                   {contactMethod === 'Email' ? 'Send by Email' : 'Send on WhatsApp'}

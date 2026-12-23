@@ -20,18 +20,18 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[420px]' }: { cat
           </div>
         ) : (
           <div className="absolute inset-0 pb-[26%] md:pb-[100px]">
-            <PrintArt category={cat.slug} title={cat.subcategories[0]?.name ?? cat.name} seed={cat.slug} />
+            <PrintArt plain category={cat.slug} title={cat.subcategories[0]?.name ?? cat.name} seed={cat.slug} />
           </div>
         )}
         <div className="absolute left-0 right-0 bottom-0 p-3.5 md:p-6 flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] md:text-[11px] font-bold tracking-[0.16em] uppercase opacity-70">{cat.subcategories.length} products</p>
-            <h3 className="font-display mt-1 md:mt-1.5 text-[14px] md:text-[24px]" style={{ fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
+            <p className="text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase opacity-70">{cat.subcategories.length} products</p>
+            <h3 className="font-display mt-1 md:mt-1.5 text-[14px] md:text-[24px]" style={{ fontWeight: 600, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
               {cat.name}
             </h3>
           </div>
           <span className="hidden md:grid shrink-0 place-items-center w-12 h-12 rounded-full transition-transform duration-500 group-hover:rotate-45"
-            style={{ background: v.accent, color: v.accent === '#FFDE00' ? '#0D0C14' : '#fff' }}>
+            style={{ background: 'rgba(255,255,255,0.92)', color: '#0D0C14' }}>
             <ArrowUpRight size={20} />
           </span>
         </div>

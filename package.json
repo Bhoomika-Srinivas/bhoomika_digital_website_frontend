@@ -11,6 +11,8 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@hookform/resolvers": "^5.4.0",
     "axios": "^1.16.1",
     "class-variance-authority": "^0.7.1",

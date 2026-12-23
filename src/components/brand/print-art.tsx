@@ -12,6 +12,8 @@ interface PrintArtProps {
   seed?: string;
   className?: string;
   size?: 'sm' | 'lg';
+  /** Keep the category colour as the background (no tone variation) */
+  plain?: boolean;
 }
 
 const longest = (t: string) => Math.max(...t.split(/\s+/).map((w) => w.length));
@@ -22,7 +24,7 @@ function hash(s: string) {
   return Math.abs(h);
 }
 
-export function PrintArt({ category, title, seed, className, size = 'sm' }: PrintArtProps) {
+export function PrintArt({ category, title, seed, className, size = 'sm', plain = false }: PrintArtProps) {
   const v = visualFor(category);
   const Icon = v.icon;
   const h = hash(seed ?? title);
@@ -33,8 +35,8 @@ export function PrintArt({ category, title, seed, className, size = 'sm' }: Prin
   // Three sheet layouts so a grid of products doesn't look like one tile repeated
   const layout = (h >> 2) % 3; // 0 portrait, 1 landscape, 2 stacked
   // Background: the category colour, ink, or paper, so neighbours differ
-  const tone = (h >> 4) % 3;
-  const alt = v.bg === '#0D0C14' ? '#2D24B5' : '#0D0C14';
+  const tone = plain ? 0 : (h >> 4) % 3;
+  const alt = v.bg === '#0D0C14' ? '#1D2747' : '#0D0C14';
   const bg = tone === 1 ? alt : tone === 2 ? '#E7E3DA' : v.bg;
   const dots = tone === 0 ? v.accent : v.bg === '#0D0C14' ? v.accent : v.bg;
   const fg = tone === 1 ? '#ffffff' : tone === 2 ? '#0D0C14' : v.ink;
@@ -51,7 +53,7 @@ export function PrintArt({ category, title, seed, className, size = 'sm' }: Prin
         className="absolute inset-0 halftone"
         style={{
           color: dots,
-          opacity: 0.55,
+          opacity: 0.32,
           WebkitMaskImage: `radial-gradient(circle at ${dotX}% ${dotY}%, black 0%, transparent 55%)`,
           maskImage: `radial-gradient(circle at ${dotX}% ${dotY}%, black 0%, transparent 55%)`,
         }}
@@ -86,14 +88,14 @@ export function PrintArt({ category, title, seed, className, size = 'sm' }: Prin
             style={{
               background: '#FBFAF7',
               color: '#0D0C14',
-              boxShadow: '0 18px 40px -18px rgba(0,0,0,0.55)',
+              boxShadow: '0 14px 30px -18px rgba(0,0,0,0.45)',
               padding: '11%',
             }}
           >
             <div className="flex items-center justify-between">
-              <Icon size={big ? 24 : 16} strokeWidth={2} style={{ color: v.bg === '#0D0C14' ? '#2D24B5' : ['#FFDE00', '#BFEAFA'].includes(v.bg) ? v.accent : v.bg }} />
+              <Icon size={big ? 24 : 16} strokeWidth={2} style={{ color: v.bg === '#0D0C14' ? '#2D24B5' : ['#E8CF6A', '#D5E6EC'].includes(v.bg) ? v.accent : v.bg }} />
               <div className="flex gap-[3px]">
-                {['#00AEEF', '#EC008C', '#FFDE00', '#0D0C14'].map((c) => (
+                {['#4CC3F0', '#D4007E', '#F4D64A', '#0D0C14'].map((c) => (
                   <span key={c} style={{ background: c, width: big ? 8 : 5, height: big ? 8 : 5 }} />
                 ))}
               </div>
@@ -101,9 +103,8 @@ export function PrintArt({ category, title, seed, className, size = 'sm' }: Prin
             <p
               className="font-display"
               style={{
-                fontWeight: 900,
-                fontStretch: '100%',
-                fontSize: `clamp(9px, ${longest(title) > 9 ? 9.5 : 11.5}cqw, 40px)`,
+                fontWeight: 600,
+                                fontSize: `clamp(9px, ${longest(title) > 9 ? 9.5 : 11.5}cqw, 40px)`,
                 lineHeight: 1,
                 letterSpacing: '-0.02em',
                 overflowWrap: 'break-word',

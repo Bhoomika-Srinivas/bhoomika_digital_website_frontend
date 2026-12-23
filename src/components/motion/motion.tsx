@@ -67,7 +67,7 @@ export function StaggerItem({ children, className, style }: { children: ReactNod
  * Pass lines as an array; wrap a word in [brackets] to paint it with `accent`.
  */
 export function WordReveal({
-  lines, className, style, delay = 0, accent = '#EC008C', inView = false,
+  lines, className, style, delay = 0, accent = '#D4007E', inView = false,
 }: {
   lines: string[]; className?: string; style?: CSSProperties; delay?: number; accent?: string; inView?: boolean;
 }) {
@@ -83,8 +83,9 @@ export function WordReveal({
             const isAccent = word.startsWith('[') && word.endsWith(']');
             const text = isAccent ? word.slice(1, -1) : word;
             return (
-              <span key={wi} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '0.08em', marginBottom: '-0.08em' }}>
+              <span key={wi} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '0.12em', marginBottom: '-0.12em', paddingRight: isAccent ? '0.08em' : undefined }}>
                 <motion.span
+                  className={isAccent ? 'font-accent' : undefined}
                   style={{ display: 'inline-block', color: isAccent ? accent : undefined }}
                   variants={{
                     hidden: { y: '110%', rotate: 4 },
@@ -129,7 +130,7 @@ export function Parallax({ children, offset = 60, className, style }: { children
 
 /** Four process-colour bars that draw in from the left. */
 export function CmykBar({ className, height = 6 }: { className?: string; height?: number }) {
-  const colors = ['#00AEEF', '#EC008C', '#FFDE00', '#0D0C14'];
+  const colors = ['#4CC3F0', '#D4007E', '#F4D64A', '#0D0C14'];
   return (
     <motion.div
       className={`flex w-full ${className ?? ''}`}
@@ -155,11 +156,11 @@ export function CmykBar({ className, height = 6 }: { className?: string; height?
 /** Small eyebrow label with a CMYK dot cluster in front of it. */
 export function Eyebrow({ children, dark = false, className }: { children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.16em] ${className ?? ''}`}
+    <span className={`inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.18em] ${className ?? ''}`}
       style={{ color: dark ? 'rgba(255,255,255,0.7)' : '#5E5B6E' }}>
       <span className="flex gap-1" aria-hidden="true">
-        {['#00AEEF', '#EC008C', '#FFDE00'].map((c) => (
-          <span key={c} className="w-2 h-2 rounded-full" style={{ background: c }} />
+        {['#4CC3F0', '#D4007E', '#F4D64A'].map((c) => (
+          <span key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />
         ))}
       </span>
       {children}

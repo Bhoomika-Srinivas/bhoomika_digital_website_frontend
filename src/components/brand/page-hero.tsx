@@ -21,7 +21,7 @@ interface PageHeroProps {
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent = '#EC008C', bg = '#0D0C14' }: PageHeroProps) {
+export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent = '#D4007E', bg = '#0D0C14' }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden text-white grain" style={{ background: bg }}>
       <InkBlobs dim />
@@ -46,7 +46,7 @@ export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent
           </motion.div>
           <h1
             className="font-display mt-6"
-            style={{ fontWeight: 900, fontSize: aside ? 'clamp(40px, 5.6vw, 80px)' : 'clamp(42px, 7vw, 96px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}
+            style={{ fontWeight: 600, fontSize: aside ? 'clamp(40px, 5.6vw, 80px)' : 'clamp(42px, 7vw, 96px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}
           >
             <WordReveal lines={title} accent={accent} delay={0.1} />
           </h1>

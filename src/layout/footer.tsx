@@ -46,8 +46,8 @@ export default function Footer() {
       {showCta && <div className="relative max-w-[1280px] mx-auto px-5 md:px-16 pt-20 md:pt-28 pb-14">
         <div className="relative">
           <Eyebrow dark>Have something to print?</Eyebrow>
-          <h2 className="font-display mt-6 text-white" style={{ fontWeight: 900, fontSize: 'clamp(40px, 7vw, 104px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={["Let's make it", '[impossible] to miss.']} accent="#00AEEF" />
+          <h2 className="font-display mt-6 text-white" style={{ fontWeight: 600, fontSize: 'clamp(40px, 7vw, 104px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+            <WordReveal inView lines={["Let's make it", '[impossible] to miss.']} accent="#4CC3F0" />
           </h2>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={whatsappLink("Hi, I'd like a quote for a print job.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -69,7 +69,7 @@ export default function Footer() {
               <span className="grid place-items-center w-10 h-10 rounded-xl bg-white overflow-hidden">
                 <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
               </span>
-              <span className="font-display text-[16px] tracking-[0.02em]" style={{ fontWeight: 800 }}>{BUSINESS.name}</span>
+              <span className="font-display text-[16px] tracking-[0.02em]" style={{ fontWeight: 600 }}>{BUSINESS.name}</span>
             </Link>
             <p className="text-[14px] leading-relaxed text-white/55 max-w-xs mb-6">
               Printing, signage and brand-building for businesses, from a single visiting card to a full shopfront.
@@ -77,16 +77,16 @@ export default function Footer() {
             <ul className="space-y-3 text-[14px] text-white/70">
               <li>
                 <a href={PHONE_HREF} className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
-                  <Phone size={15} style={{ color: '#00AEEF' }} /> {BUSINESS.phoneDisplay}
+                  <Phone size={15} style={{ color: '#4CC3F0' }} /> {BUSINESS.phoneDisplay}
                 </a>
               </li>
               <li>
                 <a href={mailtoLink()} className="inline-flex items-center gap-2.5 hover:text-white transition-colors break-all">
-                  <Mail size={15} style={{ color: '#EC008C' }} /> {BUSINESS.email}
+                  <Mail size={15} style={{ color: '#D4007E' }} /> {BUSINESS.email}
                 </a>
               </li>
               <li className="inline-flex items-center gap-2.5">
-                <MapPin size={15} style={{ color: '#FFDE00' }} /> {BUSINESS.city}, {BUSINESS.region}
+                <MapPin size={15} style={{ color: '#F4D64A' }} /> {BUSINESS.city}, {BUSINESS.region}
               </li>
             </ul>
           </div>
@@ -94,7 +94,7 @@ export default function Footer() {
           {/* ── Link columns ── */}
           {FOOTER_COLS.map((col) => (
             <div key={col.heading}>
-              <h4 className="text-[12px] font-bold uppercase tracking-[0.16em] text-white/40 mb-5">{col.heading}</h4>
+              <h4 className="text-[12px] font-medium uppercase tracking-[0.16em] text-white/40 mb-5">{col.heading}</h4>
               <ul className="space-y-3">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -112,9 +112,8 @@ export default function Footer() {
         <div className="mt-16 select-none" aria-hidden="true">
           <p className="font-display leading-[0.8] whitespace-nowrap"
             style={{
-              fontWeight: 900, fontSize: 'clamp(40px, 11.5vw, 168px)', letterSpacing: '-0.05em',
-              background: 'linear-gradient(90deg, #00AEEF, #2D24B5 35%, #EC008C 70%, #FFDE00)',
-              WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', opacity: 0.9,
+              fontWeight: 600, fontSize: 'clamp(56px, 16.5vw, 240px)', letterSpacing: '-0.05em',
+              color: 'rgba(255,255,255,0.07)',
             }}>
             BHOOMIKA
           </p>
@@ -133,7 +132,7 @@ export default function Footer() {
             ].map(({ href, label, Icon, ext }) => (
               <a key={label} href={href} aria-label={label}
                 {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="grid place-items-center w-10 h-10 rounded-full text-white/70 hover:text-white hover:bg-[#EC008C] transition-colors duration-300"
+                className="grid place-items-center w-10 h-10 rounded-full text-white/70 hover:text-white hover:bg-[#D4007E] transition-colors duration-300"
                 style={{ border: '1px solid rgba(255,255,255,0.14)' }}>
                 <Icon size={17} />
               </a>

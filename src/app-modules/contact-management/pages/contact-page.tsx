@@ -29,7 +29,7 @@ const FIELD =
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={htmlFor} className="text-[12px] font-bold tracking-[0.08em] uppercase text-[#5E5B6E]">{label}</label>
+      <label htmlFor={htmlFor} className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#5E5B6E]">{label}</label>
       {children}
     </div>
   );
@@ -55,8 +55,8 @@ export default function ContactPage() {
 
   const quick = [
     { icon: MessageCircle, label: 'WhatsApp', value: BUSINESS.phoneDisplay, href: whatsappLink("Hi, I'd like to enquire about your printing services."), bg: '#25D366', ext: true },
-    { icon: Phone,         label: 'Call',     value: BUSINESS.phoneDisplay, href: PHONE_HREF,  bg: '#00AEEF' },
-    { icon: Mail,          label: 'Email',    value: BUSINESS.email,        href: mailtoLink(), bg: '#EC008C' },
+    { icon: Phone,         label: 'Call',     value: BUSINESS.phoneDisplay, href: PHONE_HREF,  bg: '#4CC3F0' },
+    { icon: Mail,          label: 'Email',    value: BUSINESS.email,        href: mailtoLink(), bg: '#D4007E' },
   ];
 
   return (
@@ -64,7 +64,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get in touch"
         title={["Let's talk", '[print.]']}
-        accent="#EC008C"
+        accent="#D4007E"
         intro="Tell us what you need and we'll reply with options and a price, usually within one business day."
       />
 
@@ -76,7 +76,7 @@ export default function ContactPage() {
             className="rounded-[28px] bg-white border border-[#DCD8D0] p-5 md:p-10 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]"
             onSubmit={(e) => { e.preventDefault(); window.open(waLink, '_blank', 'noopener,noreferrer'); }}
           >
-            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 900, fontSize: 'clamp(26px, 3vw, 38px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
+            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(26px, 3vw, 38px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
               Send an enquiry
             </h2>
             <p className="mt-2 text-[14px] text-[#5E5B6E]">Fill in what you can. Your message opens in WhatsApp or your email app, ready to send.</p>
@@ -122,7 +122,7 @@ export default function ContactPage() {
                       <Icon size={21} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-bold tracking-[0.14em] uppercase text-[#5E5B6E]">{q.label}</span>
+                      <span className="block text-[11px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">{q.label}</span>
                       <span className="block font-semibold text-[15px] text-[#0D0C14] truncate">{q.value}</span>
                     </span>
                     <ArrowUpRight size={18} className="text-[#0D0C14] transition-transform duration-500 group-hover:rotate-45" />
@@ -134,16 +134,16 @@ export default function ContactPage() {
 
           <Reveal delay={0.15}>
             <div className="relative overflow-hidden rounded-[24px] p-6 text-white" style={{ background: '#0D0C14' }}>
-              <div className="absolute inset-0 halftone pointer-events-none" style={{ color: 'rgba(0,174,239,0.35)', WebkitMaskImage: 'radial-gradient(circle at 100% 0%, black, transparent 60%)', maskImage: 'radial-gradient(circle at 100% 0%, black, transparent 60%)' }} />
+              <div className="absolute inset-0 halftone pointer-events-none" style={{ color: 'rgba(76,195,240,0.35)', WebkitMaskImage: 'radial-gradient(circle at 100% 0%, black, transparent 60%)', maskImage: 'radial-gradient(circle at 100% 0%, black, transparent 60%)' }} />
               <div className="relative flex items-start gap-3">
-                <MapPin size={20} style={{ color: '#FFDE00' }} className="mt-0.5 shrink-0" />
+                <MapPin size={20} style={{ color: '#F4D64A' }} className="mt-0.5 shrink-0" />
                 <div>
-                  <p className="font-display text-[22px]" style={{ fontWeight: 900, letterSpacing: '-0.02em' }}>Visit the shop</p>
+                  <p className="font-display text-[22px]" style={{ fontWeight: 600, letterSpacing: '-0.02em' }}>Visit the shop</p>
                   <p className="mt-1 text-white/65 text-[14px]">{BUSINESS.city}, {BUSINESS.region}</p>
                 </div>
               </div>
               <div className="relative mt-5 flex items-start gap-3">
-                <Clock size={20} style={{ color: '#00AEEF' }} className="mt-0.5 shrink-0" />
+                <Clock size={20} style={{ color: '#4CC3F0' }} className="mt-0.5 shrink-0" />
                 <div className="text-[14px] text-white/75 leading-relaxed">
                   <p>{BUSINESS.hours.weekdays}</p>
                   <p>{BUSINESS.hours.sunday}</p>

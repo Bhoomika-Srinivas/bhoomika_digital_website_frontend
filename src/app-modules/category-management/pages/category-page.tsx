@@ -37,7 +37,7 @@ export default function CategoryPage() {
   if (!category) return <NotFound />;
 
   const v = CATEGORY_VISUALS[category.slug];
-  const accent = v.bg === '#0D0C14' ? v.accent : v.bg === '#FFDE00' ? '#FFDE00' : v.bg;
+  const accent = v.bg === '#0D0C14' ? v.accent : v.bg === '#F4D64A' ? '#F4D64A' : v.bg;
   const tabs = [
     { slug: null as string | null, name: 'All', count: allProducts.length },
     ...category.subcategories
@@ -50,7 +50,7 @@ export default function CategoryPage() {
       <PageHero
         eyebrow={`${allProducts.length} products`}
         title={heroLines(category.name)}
-        accent={accent === '#2D24B5' ? '#00AEEF' : accent}
+        accent={accent === '#2D24B5' ? '#4CC3F0' : accent}
         intro={category.description + '.'}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, { label: category.name }]}
         actions={
@@ -68,7 +68,7 @@ export default function CategoryPage() {
               {v.cover ? (
                 <div className="w-full h-full p-[6%]"><img src={v.cover} alt="" className="w-full h-full object-cover rounded-xl bg-white" /></div>
               ) : (
-                <PrintArt category={category.slug} title={category.subcategories[0]?.name ?? category.name} seed={category.slug + 'hero'} size="lg" />
+                <PrintArt plain category={category.slug} title={category.subcategories[0]?.name ?? category.name} seed={category.slug + 'hero'} size="lg" />
               )}
             </div>
           </div>
