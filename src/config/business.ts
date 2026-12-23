@@ -4,9 +4,9 @@
 
 export const BUSINESS = {
   name: 'Bhoomika Digital',
-  whatsappNumber: '919972077888', // country code + number, digits only
-  phoneDisplay: '+91 99720 77888',
-  email: 'hello@bhoomikadigital.com',
+  whatsappNumber: '919731624441', // country code + number, digits only
+  phoneDisplay: '+91 97316 24441',
+  email: 'bhoomikadigital@gmail.com',
   city: 'Davanagere',
   region: 'Karnataka',
   hours: { weekdays: 'Mon – Sat: 9am – 7pm', sunday: 'Sunday: Closed' },
