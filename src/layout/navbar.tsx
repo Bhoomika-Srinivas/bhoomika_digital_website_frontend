@@ -77,7 +77,7 @@ function Logo({ onClick }: { onClick?: () => void }) {
       <span className="grid place-items-center w-10 h-10 rounded-xl bg-white overflow-hidden">
         <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
       </span>
-      <span className="font-display text-white leading-none" style={{ fontWeight: 600, fontSize: 15, letterSpacing: '0.02em' }}>
+      <span className="font-display text-white leading-none" style={{ fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
         BHOOMIKA<span style={{ color: '#D4007E' }}>.</span>
         <span className="block text-[10px] tracking-[0.32em] font-semibold mt-1" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-body)' }}>DIGITAL</span>
       </span>
@@ -205,7 +205,7 @@ export default function Navbar() {
                   className="relative overflow-hidden rounded-2xl p-6 flex flex-col justify-between"
                   style={{ background: 'linear-gradient(135deg, #2D24B5, #D4007E)' }}
                 >
-                  <p className="font-display text-white text-[22px] leading-[1.05]" style={{ fontWeight: 600 }}>Something custom in mind?</p>
+                  <p className="font-display text-white text-[22px] leading-[1.05]" style={{ fontWeight: 700 }}>Something custom in mind?</p>
                   <Link to="/contact" onClick={() => setMegaOpen(false)} className="inline-flex items-center gap-2 text-white font-semibold text-sm mt-6">
                     Talk to us <ArrowRight size={15} />
                   </Link>
@@ -244,7 +244,7 @@ export default function Navbar() {
               {[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, ...NAV_LINKS].map(({ label, to }) => (
                 <motion.div key={to} variants={{ hidden: { opacity: 0, x: -30 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}>
                   <Link to={to} onClick={() => setDrawerOpen(false)}
-                    className="font-display block py-2 text-white text-[40px] leading-[1.05]" style={{ fontWeight: 600, letterSpacing: '-0.03em' }}>
+                    className="font-display block py-2 text-white text-[40px] leading-[1.05]" style={{ fontWeight: 700, letterSpacing: '-0.03em' }}>
                     {label}
                   </Link>
                 </motion.div>

@@ -62,7 +62,7 @@ export default function CategoryPage() {
           </>
         }
         aside={
-          <div className="crop-marks text-white/50 max-w-[460px] md:ml-auto">
+          <div className="crop-marks text-white/50 max-w-[340px] md:ml-auto">
             <CropMarks />
             <div className="aspect-[5/4] rounded-[22px] overflow-hidden" style={{ background: v.bg, rotate: '2deg' }}>
               {v.cover ? (

@@ -26,7 +26,7 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[420px]' }: { cat
         <div className="absolute left-0 right-0 bottom-0 p-3.5 md:p-6 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase opacity-70">{cat.subcategories.length} products</p>
-            <h3 className="font-display mt-1 md:mt-1.5 text-[14px] md:text-[24px]" style={{ fontWeight: 600, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
+            <h3 className="font-display mt-1 md:mt-1.5 text-[14px] md:text-[24px]" style={{ fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
               {cat.name}
             </h3>
           </div>

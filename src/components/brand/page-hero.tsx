@@ -25,7 +25,7 @@ export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent
   return (
     <section className="relative overflow-hidden text-white grain" style={{ background: bg }}>
       <InkBlobs dim />
-      <div className={`relative max-w-[1280px] mx-auto px-5 md:px-16 pt-[120px] md:pt-[150px] pb-16 md:pb-24 grid gap-12 items-center ${aside ? 'md:grid-cols-[1.15fr_0.85fr]' : ''}`}>
+      <div className={`relative max-w-[1280px] mx-auto px-5 md:px-16 pt-[100px] md:pt-[120px] pb-10 md:pb-14 grid gap-10 items-center ${aside ? 'md:grid-cols-[1.15fr_0.85fr]' : ''}`}>
         <div>
           {crumbs && (
             <motion.nav
@@ -45,14 +45,14 @@ export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent
             <Eyebrow dark>{eyebrow}</Eyebrow>
           </motion.div>
           <h1
-            className="font-display mt-6"
-            style={{ fontWeight: 600, fontSize: aside ? 'clamp(40px, 5.6vw, 80px)' : 'clamp(42px, 7vw, 96px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}
+            className="font-display mt-5"
+            style={{ fontWeight: 700, fontSize: aside ? 'clamp(32px, 3.8vw, 56px)' : 'clamp(34px, 4.6vw, 64px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}
           >
             <WordReveal lines={title} accent={accent} delay={0.1} />
           </h1>
           {intro && (
             <motion.p
-              className="mt-7 text-[17px] md:text-[19px] leading-relaxed text-white/65 max-w-xl"
+              className="mt-5 text-[16px] md:text-[17px] leading-relaxed text-white/65 max-w-xl"
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
             >
               {intro}
@@ -60,7 +60,7 @@ export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent
           )}
           {actions && (
             <motion.div
-              className="mt-9 flex flex-wrap gap-3"
+              className="mt-7 flex flex-wrap gap-3"
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
             >
               {actions}
@@ -69,6 +69,7 @@ export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent
         </div>
         {aside && (
           <motion.div
+            className="hidden md:block"
             initial={{ opacity: 0, scale: 0.94, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 1.1, delay: 0.25, ease: EASE }}

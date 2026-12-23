@@ -46,7 +46,7 @@ export default function Footer() {
       {showCta && <div className="relative max-w-[1280px] mx-auto px-5 md:px-16 pt-20 md:pt-28 pb-14">
         <div className="relative">
           <Eyebrow dark>Have something to print?</Eyebrow>
-          <h2 className="font-display mt-6 text-white" style={{ fontWeight: 600, fontSize: 'clamp(40px, 7vw, 104px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-6 text-white" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={["Let's make it", '[impossible] to miss.']} accent="#4CC3F0" />
           </h2>
           <div className="mt-10 flex flex-wrap gap-3">
@@ -69,7 +69,7 @@ export default function Footer() {
               <span className="grid place-items-center w-10 h-10 rounded-xl bg-white overflow-hidden">
                 <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
               </span>
-              <span className="font-display text-[16px] tracking-[0.02em]" style={{ fontWeight: 600 }}>{BUSINESS.name}</span>
+              <span className="font-display text-[16px] tracking-[0.02em]" style={{ fontWeight: 700 }}>{BUSINESS.name}</span>
             </Link>
             <p className="text-[14px] leading-relaxed text-white/55 max-w-xs mb-6">
               Printing, signage and brand-building for businesses, from a single visiting card to a full shopfront.
@@ -112,7 +112,7 @@ export default function Footer() {
         <div className="mt-16 select-none" aria-hidden="true">
           <p className="font-display leading-[0.8] whitespace-nowrap"
             style={{
-              fontWeight: 600, fontSize: 'clamp(56px, 16.5vw, 240px)', letterSpacing: '-0.05em',
+              fontWeight: 700, fontSize: 'clamp(44px, 11.6vw, 170px)', letterSpacing: '-0.05em',
               color: 'rgba(255,255,255,0.07)',
             }}>
             BHOOMIKA
