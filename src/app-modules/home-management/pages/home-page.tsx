@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Building2, Truck, Star, MoveRight, ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
+import InMotionVideo from '@/components/shared/in-motion-video';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -284,6 +285,49 @@ export default function HomePage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════
+          IN MOTION — the press at work, full-bleed loop
+      ══════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden" style={{ background: '#3d1a11' }}>
+        <div className="relative h-[340px] md:h-[480px]">
+          <InMotionVideo
+            src="/in-motion.mp4"
+            poster="/in-motion-poster.webp"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(90deg, rgba(61,26,17,0.92) 0%, rgba(61,26,17,0.6) 45%, rgba(61,26,17,0.1) 100%)' }}
+          />
+          <div className="relative h-full max-w-[1280px] mx-auto px-5 md:px-16 flex items-center">
+            <motion.div
+              className="max-w-[460px]"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <span className="font-label-caps text-label-caps mb-3 block uppercase" style={{ color: '#dca87c' }}>
+                In Motion
+              </span>
+              <h2 className="font-headline-md text-headline-md mb-4" style={{ color: '#ffffff' }}>
+                Straight off our press
+              </h2>
+              <p className="font-body-md text-body-md mb-8" style={{ color: 'rgba(255,255,255,0.78)' }}>
+                Banners, flex and posters, printed in our own shop and ready for your brand.
+              </p>
+              <Link
+                to="/solutions"
+                className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase"
+                style={{ color: '#ffffff' }}
+              >
+                See what we make <ArrowRight size={14} />
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </section>
 
