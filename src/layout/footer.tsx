@@ -1,96 +1,42 @@
 import { Link } from 'react-router-dom';
-import { Camera, Share2, Mail } from 'lucide-react';
+import { BrandMark } from '@/components/brand/brand-mark';
+import { SITE, whatsappLink } from '@/config/site';
+import { CATEGORIES } from '@/shared/data/categories';
 
-const FOOTER_COLS = [
-  {
-    heading: 'Products',
-    links: [
-      { label: 'Business Cards',      to: '/category/business-stationery' },
-      { label: 'Brochures',           to: '/category/marketing-promotional' },
-      { label: 'Marketing Collateral', to: '/category/marketing-promotional' },
-      { label: 'Packaging',           to: '/category/corporate-office-branding' },
-    ],
-  },
-  {
-    heading: 'Solutions',
-    links: [
-      { label: 'Corporate Branding',  to: '/category/corporate-office-branding' },
-      { label: 'Event & Exhibition',  to: '/category/exhibition-event' },
-      { label: 'Retail Signage',      to: '/category/signage-glow-boards' },
-      { label: 'Custom Apparel',      to: '/category/apparel-accessories' },
-    ],
-  },
-  {
-    heading: 'Company',
-    links: [
-      { label: 'Our Story',     to: '/about' },
-      { label: 'Studio Quality', to: '/about' },
-      { label: 'Sustainability', to: '/about' },
-      { label: 'Careers',       to: '/about' },
-    ],
-  },
-  {
-    heading: 'Contact',
-    links: [
-      { label: 'Help Center',     to: '/contact' },
-      { label: 'Live Chat',       to: '/contact' },
-      { label: 'Request a Quote', to: '/contact' },
-      { label: 'Studio Locations', to: '/contact' },
-    ],
-  },
-];
+const LINK = 'inline-flex min-h-11 items-center text-[16px] text-white/85 underline-offset-4 hover:text-white hover:underline md:min-h-9';
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-surface-container-lowest border-t border-soft-separator pt-24 pb-12">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-16">
-
-        {/* ── Link columns ─────────────────────────── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
-          {FOOTER_COLS.map((col) => (
-            <div key={col.heading}>
-              <h4 className="font-button text-button text-primary mb-6">{col.heading}</h4>
-              <ul className="space-y-3">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <Link
-                      to={l.to}
-                      className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+    <footer className="bg-[#2a1710] pb-24 text-white md:pb-10">
+      <div className="wrap pt-16 md:pt-20">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1.6fr_0.8fr]">
+          <div>
+            <BrandMark className="h-16 text-accent" />
+            <p className="mt-5 max-w-[30ch] text-[17px] leading-relaxed text-white/85">Printing, signage and branding for businesses across India.</p>
+            <div className="mt-5 flex flex-col items-start">
+              {SITE.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className={LINK}>{p.label}</a>)}
+              <a href={whatsappLink('Hi Bhoomika Digital, I would like to enquire about printing.')} target="_blank" rel="noopener noreferrer" className={LINK}>WhatsApp</a>
+              {SITE.email && <a href={`mailto:${SITE.email}`} className={LINK}>{SITE.email}</a>}
             </div>
-          ))}
-        </div>
-
-        {/* ── Bottom bar ───────────────────────────── */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-soft-separator gap-4">
-          <div className="flex items-center gap-6">
-            <span className="font-headline-sm text-primary text-sm font-bold tracking-tight opacity-50">
-              BHOOMIKA DIGITAL
-            </span>
-            <p className="font-body-sm text-body-sm text-on-surface-variant opacity-60">
-              &copy; {year} Bhoomika Digital. All rights reserved.
-            </p>
           </div>
-
-          <div className="flex gap-6">
-            <a href="#" className="text-on-surface-variant hover:text-primary transition-colors" aria-label="Share">
-              <Share2 size={20} />
-            </a>
-            <a href="#" className="text-on-surface-variant hover:text-primary transition-colors" aria-label="Instagram">
-              <Camera size={20} />
-            </a>
-            <a href="mailto:hello@bhoomika.digital" className="text-on-surface-variant hover:text-primary transition-colors" aria-label="Email">
-              <Mail size={20} />
-            </a>
-          </div>
+          <nav aria-label="Product categories">
+            <h2 className="text-[16px] font-semibold text-accent">Products</h2>
+            <ul className="mt-2 sm:columns-2">
+              {CATEGORIES.map((c) => <li key={c.slug}><Link to={`/category/${c.slug}`} className={LINK}>{c.name}</Link></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="Company">
+            <h2 className="text-[16px] font-semibold text-accent">Company</h2>
+            <ul className="mt-2">
+              <li><Link to="/solutions" className={LINK}>Solutions</Link></li>
+              <li><Link to="/about" className={LINK}>About</Link></li>
+              <li><Link to="/contact" className={LINK}>Contact</Link></li>
+            </ul>
+          </nav>
         </div>
+        <p className="mt-14 border-t border-white/20 pt-6 text-[14px] text-white/75">
+          © {new Date().getFullYear()} {SITE.name}. {SITE.hours}.
+        </p>
       </div>
     </footer>
   );

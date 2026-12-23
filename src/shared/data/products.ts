@@ -1396,5 +1396,6 @@ export const PRODUCTS: Product[] = [
 export const getProductsByCategory = (categorySlug: string): Product[] =>
   PRODUCTS.filter((p) => p.categorySlug === categorySlug);
 
-export const getProductBySlug = (slug: string): Product | undefined =>
-  PRODUCTS.find((p) => p.slug === slug);
+/** Some slugs exist in two categories, so pass the category when it is known. */
+export const getProductBySlug = (slug: string, categorySlug?: string): Product | undefined =>
+  PRODUCTS.find((p) => p.slug === slug && (!categorySlug || p.categorySlug === categorySlug));

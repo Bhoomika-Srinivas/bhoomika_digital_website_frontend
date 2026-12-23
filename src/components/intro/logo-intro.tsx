@@ -69,7 +69,7 @@ export default function LogoIntro() {
           {/* Background */}
           <motion.div
             className="absolute inset-0"
-            style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 42%, #1e1c6a 0%, #13104a 50%, #07060f 100%)' }}
+            style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 42%, #682c1d 0%, #3d1a11 55%, #1d0c07 100%)' }}
             animate={{ opacity: isMorphing ? 0 : 1 }}
             transition={{ duration: 0.65, ease: [0.4, 0, 0.2, 1] }}
           />
@@ -79,7 +79,7 @@ export default function LogoIntro() {
             className="absolute rounded-full pointer-events-none"
             style={{
               width: 480, height: 480,
-              background: 'radial-gradient(circle, rgba(59,53,200,0.25) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(220,168,124,0.25) 0%, transparent 70%)',
               filter: 'blur(48px)',
             }}
             animate={{ opacity: isSplitting || isMorphing ? 0 : 0.9, scale: isSplitting ? 1.6 : 1 }}
@@ -105,7 +105,7 @@ export default function LogoIntro() {
             {/* Glow ring */}
             <motion.div
               className="absolute inset-0 pointer-events-none"
-              style={{ boxShadow: '0 0 56px 18px rgba(59,53,200,0.4)', borderRadius: 12 }}
+              style={{ boxShadow: '0 0 56px 18px rgba(220,168,124,0.4)', borderRadius: 12 }}
               animate={{ opacity: isSplitting || isMorphing ? 0 : 1 }}
               transition={{ duration: 0.3 }}
             />
