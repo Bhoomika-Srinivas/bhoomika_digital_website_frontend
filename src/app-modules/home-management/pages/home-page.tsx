@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MessageCircle, Upload, Palette, Printer, PackageCheck, Zap, Gem, PenTool, Boxes } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
-import InMotionVideo from '@/components/shared/in-motion-video';
+import { WorkGallery } from '@/components/brand/work-gallery';
 import { PrintArt } from '@/components/brand/print-art';
 import { CategoryTile } from '@/components/brand/category-tile';
 import { CATEGORIES } from '@/shared/data/categories';
@@ -53,25 +53,25 @@ function Hero() {
     <section ref={ref} className="relative overflow-hidden text-white grain" style={{ background: '#0D0C14' }}>
       <InkBlobs />
 
-      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 pt-[112px] md:pt-[140px] pb-16 md:pb-24 grid md:grid-cols-[1.05fr_0.95fr] gap-14 md:gap-10 items-center md:min-h-[100svh]">
+      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 pt-[100px] md:pt-[124px] pb-12 md:pb-16 grid md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-12 items-center">
         <motion.div style={{ y: textY }}>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
             <Eyebrow dark>Print · Branding · Signage — {BUSINESS.city}</Eyebrow>
           </motion.div>
 
-          <h1 className="font-display mt-7" style={{ fontWeight: 600, fontSize: 'clamp(56px, 9.4vw, 148px)', lineHeight: 0.86, letterSpacing: '-0.05em' }}>
+          <h1 className="font-display mt-6" style={{ fontWeight: 700, fontSize: 'clamp(40px, 5.4vw, 80px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
             <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#4CC3F0" delay={0.15} />
           </h1>
 
           <motion.p
-            className="mt-8 text-[17px] md:text-[20px] leading-relaxed text-white/65 max-w-[30rem]"
+            className="mt-6 text-[16px] md:text-[18px] leading-relaxed text-white/65 max-w-[30rem]"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
           >
             Cards, banners, glow boards and everything in between, printed with colour that pops off the page.
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-col sm:flex-row gap-3"
+            className="mt-8 flex flex-col sm:flex-row gap-3"
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
           >
             <Link to="/contact" className="btn btn-primary">Get a custom quote <ArrowRight size={17} /></Link>
@@ -79,7 +79,7 @@ function Hero() {
           </motion.div>
 
           <motion.div
-            className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[12px] font-medium tracking-[0.12em] uppercase text-white/50"
+            className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[12px] font-medium tracking-[0.12em] uppercase text-white/50"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}
           >
             <span className="inline-flex items-center gap-2"><MessageCircle size={14} style={{ color: '#4CC3F0' }} /> Quotes on WhatsApp</span>
@@ -96,9 +96,9 @@ function Hero() {
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
         >
-          <div className="crop-marks text-white/60" style={{ rotate: '-2deg' }}>
+          <div className="crop-marks text-white/60 max-w-[300px] md:max-w-[400px] mx-auto md:ml-auto md:mr-6" style={{ rotate: '-2deg' }}>
             <CropMarks />
-            <div className="relative overflow-hidden rounded-[22px] aspect-[4/5] md:aspect-[4/5]" style={{ boxShadow: '0 40px 80px -40px rgba(0,0,0,0.7)' }}>
+            <div className="relative overflow-hidden rounded-[22px] aspect-[4/5]" style={{ boxShadow: '0 40px 80px -40px rgba(0,0,0,0.7)' }}>
               <video
                 autoPlay muted loop playsInline poster="/hero-poster.webp" aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover"
@@ -146,14 +146,6 @@ function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll cue */}
-      <motion.div
-        className="hidden md:flex absolute bottom-7 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-white/40 text-[10px] tracking-[0.3em] uppercase"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
-      >
-        Scroll
-        <motion.span className="block w-px h-10 bg-white/40 origin-top" animate={{ scaleY: [0, 1, 0], y: [0, 0, 20] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }} />
-      </motion.div>
     </section>
   );
 }
@@ -165,7 +157,7 @@ function Ticker() {
         <Marquee speed={40} className="py-5 md:py-6" style={{ background: '#0D0C14' }}>
           {TICKER.map((t, i) => (
             <span key={t} className="flex items-center gap-6 md:gap-10 pr-6 md:pr-10 text-white whitespace-nowrap"
-              style={{ fontSize: 'clamp(24px, 3.4vw, 46px)', letterSpacing: '-0.03em', fontWeight: 500 }}>
+              style={{ fontSize: 'clamp(20px, 2.6vw, 34px)', letterSpacing: '-0.03em', fontWeight: 500 }}>
               <span className={i % 2 ? 'font-accent' : ''} style={i % 2 ? { color: '#F4D64A' } : undefined}>{t}</span>
               <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: ['#4CC3F0', '#D4007E', '#F4D64A'][i % 3] }} />
             </span>
@@ -182,7 +174,7 @@ function Categories() {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
         <div>
           <Reveal><Eyebrow>Categories</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Everything', 'your brand [prints.]']} accent="#D4007E" />
           </h2>
         </div>
@@ -206,34 +198,26 @@ function Categories() {
   );
 }
 
-function InMotion() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1.3, 1]);
-  const cardScale = useTransform(scrollYProgress, [0, 0.35], [0.9, 1]);
-
+function Work() {
   return (
-    <section ref={ref} className="relative px-3 md:px-6" style={{ background: '#F5F3EE' }}>
-      <motion.div className="relative overflow-hidden h-[78vh] md:h-[92vh] rounded-[24px] md:rounded-[32px]" style={{ scale: cardScale }}>
-        <motion.div className="absolute inset-0" style={{ scale: videoScale }}>
-          <InMotionVideo src="/in-motion.mp4" poster="/in-motion-poster.webp" className="absolute inset-0 w-full h-full object-cover" />
-        </motion.div>
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.35) 50%, rgba(13,12,20,0.15) 100%)' }} />
-        <div className="absolute inset-0 flex items-end">
-          <div className="w-full max-w-[1320px] mx-auto px-5 md:px-12 pb-12 md:pb-20 text-white">
-            <Reveal><Eyebrow dark>In motion</Eyebrow></Reveal>
-            <h2 className="font-display mt-5" style={{ fontWeight: 600, fontSize: 'clamp(44px, 8vw, 128px)', lineHeight: 0.88, letterSpacing: '-0.045em' }}>
-              <WordReveal inView lines={['Straight off', 'our [press.]']} accent="#F4D64A" />
+    <section className="relative overflow-hidden text-white pt-6 md:pt-10 pb-20 md:pb-28" style={{ background: '#0D0C14' }}>
+      <div className="max-w-[1320px] mx-auto px-3 md:px-12">
+        <div className="px-2 md:px-0 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
+          <div>
+            <Reveal><Eyebrow dark>Our work</Eyebrow></Reveal>
+            <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
+              <WordReveal inView lines={['Work that', '[speaks.]']} accent="#F4D64A" />
             </h2>
-            <Reveal delay={0.25} className="mt-7 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
-              <p className="text-white/70 text-[16px] md:text-[18px] max-w-md">
-                Banners, flex and posters, printed in our own shop and ready for your brand.
-              </p>
-              <Link to="/solutions" className="btn btn-ghost-dark self-start">See what we make <ArrowRight size={16} /></Link>
+            <Reveal delay={0.2}>
+              <p className="mt-5 text-white/60 text-[16px] md:text-[18px] max-w-md">From visiting cards to building-size banners, printed in our own shop.</p>
             </Reveal>
           </div>
+          <Reveal delay={0.25}>
+            <Link to="/solutions" className="btn btn-ghost-dark">Full portfolio <ArrowRight size={16} /></Link>
+          </Reveal>
         </div>
-      </motion.div>
+        <WorkGallery />
+      </div>
     </section>
   );
 }
@@ -243,7 +227,7 @@ function Process() {
     <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-20 md:py-32">
       <div className="max-w-3xl">
         <Reveal><Eyebrow>How it works</Eyebrow></Reveal>
-        <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+        <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
           <WordReveal inView lines={['From file', 'to [finish.]']} accent="#2D24B5" />
         </h2>
       </div>
@@ -261,7 +245,7 @@ function Process() {
                     <Icon size={26} />
                   </span>
                   <p className="mt-7 text-[12px] font-medium tracking-[0.18em] uppercase text-[#5E5B6E]">Step 0{i + 1}</p>
-                  <h3 className="font-display mt-2 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 24, letterSpacing: '-0.02em' }}>{s.title}</h3>
+                  <h3 className="font-display mt-2 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 24, letterSpacing: '-0.02em' }}>{s.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#5E5B6E]">{s.desc}</p>
                 </div>
               </StaggerItem>
@@ -282,7 +266,7 @@ function Bestsellers() {
       <div className="max-w-[1320px] mx-auto px-5 md:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
         <div>
           <Reveal><Eyebrow dark>Popular right now</Eyebrow></Reveal>
-          <h2 className="font-display mt-5" style={{ fontWeight: 600, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Fresh off', 'the [line.]']} accent="#D4007E" />
           </h2>
         </div>
@@ -309,7 +293,7 @@ function Bestsellers() {
               <div className="flex items-start justify-between gap-3 mt-5">
                 <div>
                   <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-white/45">{CATEGORY_VISUALS[p.categorySlug].short}</p>
-                  <h3 className="font-display mt-1.5 text-[20px]" style={{ fontWeight: 600, letterSpacing: '-0.02em' }}>{p.name}</h3>
+                  <h3 className="font-display mt-1.5 text-[20px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{p.name}</h3>
                 </div>
                 <span className="shrink-0 grid place-items-center w-10 h-10 rounded-full bg-white/10 group-hover:bg-[#D4007E] transition-colors duration-300">
                   <ArrowUpRight size={18} />
@@ -330,7 +314,7 @@ function WhyUs() {
       <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-20 items-start">
         <div className="md:sticky md:top-32">
           <Reveal><Eyebrow dark>Why us</Eyebrow></Reveal>
-          <h2 className="font-display mt-5" style={{ fontWeight: 600, fontSize: 'clamp(38px, 6vw, 84px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Built for', 'brands that', '[mean] [it.]']} accent="#F4D64A" />
           </h2>
           <Reveal delay={0.3}>
@@ -346,7 +330,7 @@ function WhyUs() {
                   <span className="grid place-items-center w-12 h-12 rounded-xl transition-transform duration-500 group-hover:rotate-12" style={{ background: ['#4CC3F0', '#D4007E', '#F4D64A', '#0D0C14'][i], color: i === 2 ? '#0D0C14' : '#fff' }}>
                     <Icon size={22} />
                   </span>
-                  <h3 className="font-display mt-8 text-[22px]" style={{ fontWeight: 600, letterSpacing: '-0.02em' }}>{w.title}</h3>
+                  <h3 className="font-display mt-8 text-[22px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{w.title}</h3>
                   <p className="mt-3 text-[15px] leading-relaxed opacity-70">{w.desc}</p>
                 </div>
               </StaggerItem>
@@ -365,9 +349,9 @@ export default function HomePage() {
     <div className="bg-background text-on-surface">
       <LogoIntro />
       <Hero />
+      <Work />
       <Ticker />
       <Categories />
-      <InMotion />
       <Process />
       <Bestsellers />
       <WhyUs />

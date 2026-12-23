@@ -66,7 +66,7 @@ export default function AboutPage() {
         accent="#F4D64A"
         intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every card, board and banner we make carries your brand's ambition."
         aside={
-          <div className="crop-marks text-white/50 max-w-[440px] md:ml-auto">
+          <div className="crop-marks text-white/50 max-w-[320px] md:ml-auto">
             <CropMarks />
             <div className="aspect-[4/5] rounded-[22px] overflow-hidden bg-white" style={{ rotate: '2deg' }}>
               <img src="/business-stationery-cover.webp" alt="" className="w-full h-full object-cover bg-white" />
@@ -81,7 +81,7 @@ export default function AboutPage() {
           {STATS.map((s) => (
             <StaggerItem key={s.label} className="bg-[#F5F3EE] p-6 md:p-9">
               <span className="block w-8 h-1.5 rounded-full mb-6" style={{ background: s.color }} />
-              <p className="font-display text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(26px, 4.6vw, 64px)', lineHeight: 0.9, letterSpacing: '-0.04em' }}>
+              <p className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(24px, 3.4vw, 48px)', lineHeight: 0.9, letterSpacing: '-0.04em' }}>
                 <Counter to={s.to} suffix={s.suffix} decimal={s.decimal} />
               </p>
               <p className="mt-3 text-[12px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">{s.label}</p>
@@ -94,7 +94,7 @@ export default function AboutPage() {
       <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-32 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
         <div>
           <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#D4007E" />
           </h2>
           <div className="mt-8 space-y-5">
@@ -112,7 +112,7 @@ export default function AboutPage() {
             </div>
             <div className="absolute -bottom-6 -left-4 md:-left-8 rounded-2xl px-5 py-4 text-white shadow-2xl" style={{ background: '#0D0C14' }}>
               <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: '#F4D64A' }}>Est. in {BUSINESS.city}</p>
-              <p className="font-display mt-1 text-[24px]" style={{ fontWeight: 600, letterSpacing: '-0.02em' }}>Since 2014</p>
+              <p className="font-display mt-1 text-[24px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Since 2014</p>
             </div>
           </div>
         </Parallax>
@@ -122,7 +122,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden py-20 md:py-28 text-white" style={{ background: '#0D0C14' }}>
         <div className="max-w-[1320px] mx-auto px-5 md:px-12">
           <Reveal><Eyebrow dark>What we do</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 600, fontSize: 'clamp(36px, 5vw, 72px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#4CC3F0" />
           </h2>
           <Stagger className="border-t border-white/12">
@@ -132,7 +132,7 @@ export default function AboutPage() {
                   <span className="absolute inset-0 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" style={{ background: c.color }} />
                   <span className={`relative text-[13px] font-medium tracking-[0.12em] text-white/40 ${c.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]/60' : 'group-hover:text-white/80'} md:pl-4 transition-colors`}>0{i + 1}</span>
                   <span className="relative">
-                    <span className={`font-display block transition-all duration-500 group-hover:translate-x-2 ${c.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]' : ''}`} style={{ fontWeight: 600, fontSize: 'clamp(22px, 3.6vw, 52px)', lineHeight: 1, letterSpacing: '-0.03em' }}>{c.title}</span>
+                    <span className={`font-display block transition-all duration-500 group-hover:translate-x-2 ${c.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]' : ''}`} style={{ fontWeight: 700, fontSize: 'clamp(20px, 2.6vw, 36px)', lineHeight: 1, letterSpacing: '-0.03em' }}>{c.title}</span>
                     <span className={`block mt-2 text-[14px] text-white/50 transition-colors ${c.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]/70' : 'group-hover:text-white/85'}`}>{c.desc}</span>
                   </span>
                   <ArrowUpRight className={`relative md:mr-4 transition-transform duration-500 group-hover:rotate-45 ${c.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]' : ''}`} size={28} />
@@ -150,13 +150,13 @@ export default function AboutPage() {
             <div className="aspect-[3/4] rounded-[24px] overflow-hidden bg-white">
               <img loading="lazy" src={BUSINESS.founderPhoto || '/logo.jpg'} alt={`${BUSINESS.founderName}, founder of ${BUSINESS.name}`} className="w-full h-full object-cover object-top" />
             </div>
-            <p className="font-display mt-5 text-[20px] text-[#0D0C14]" style={{ fontWeight: 600 }}>{BUSINESS.founderName}</p>
+            <p className="font-display mt-5 text-[20px] text-[#0D0C14]" style={{ fontWeight: 700 }}>{BUSINESS.founderName}</p>
             <p className="mt-1 text-[12px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">Founder, {BUSINESS.name}</p>
           </Reveal>
           <div>
             <Reveal><Eyebrow>A message from our founder</Eyebrow></Reveal>
             <Reveal delay={0.1}>
-              <blockquote className="font-display mt-6 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(22px, 2.6vw, 34px)', lineHeight: 1.25, letterSpacing: '-0.02em' }}>
+              <blockquote className="font-display mt-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 34px)', lineHeight: 1.25, letterSpacing: '-0.02em' }}>
                 Print is not just paper and ink. It is the first physical handshake between a brand and its customer. We built Bhoomika Digital to make that moment extraordinary — for every business, at every scale.
               </blockquote>
             </Reveal>

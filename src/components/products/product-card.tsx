@@ -28,7 +28,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </span>
       </div>
       <div className="pt-4 px-0.5">
-        <h3 className="font-display text-[15px] md:text-[17px] text-[#0D0C14] leading-tight" style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>
+        <h3 className="font-display text-[15px] md:text-[17px] text-[#0D0C14] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
           {product.name}
         </h3>
         {FEATURES.shop ? (

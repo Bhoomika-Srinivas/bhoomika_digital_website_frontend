@@ -15,10 +15,10 @@ function Notice({ code, title, text }: { code: string; title: string; text: stri
       <InkBlobs />
       <div className="relative w-full max-w-[1280px] mx-auto px-5 md:px-16 pt-32 pb-24">
         <p className="font-display leading-none" style={{
-          fontWeight: 600, fontSize: 'clamp(120px, 24vw, 320px)', letterSpacing: '-0.06em',
+          fontWeight: 700, fontSize: 'clamp(96px, 16vw, 200px)', letterSpacing: '-0.06em',
           color: 'rgba(255,255,255,0.12)',
         }}>{code}</p>
-        <h1 className="font-display mt-2" style={{ fontWeight: 600, fontSize: 'clamp(32px, 5vw, 64px)', letterSpacing: '-0.03em', lineHeight: 1 }}>
+        <h1 className="font-display mt-2" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3.4vw, 44px)', letterSpacing: '-0.03em', lineHeight: 1 }}>
           <WordReveal lines={[title]} />
         </h1>
         <p className="mt-5 text-white/60 max-w-md">{text}</p>

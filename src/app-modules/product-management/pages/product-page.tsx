@@ -137,7 +137,7 @@ export default function ProductPage() {
           </>
         }
         aside={
-          <div className="crop-marks text-white/50 max-w-[440px] md:ml-auto">
+          <div className="crop-marks text-white/50 max-w-[320px] md:ml-auto">
             <CropMarks />
             <div className="aspect-[4/5] rounded-[22px] overflow-hidden group" style={{ rotate: '-2deg' }}>
               {product.image
@@ -153,7 +153,7 @@ export default function ProductPage() {
         {/* ── LEFT: what you can choose ── */}
         <Reveal className="lg:sticky lg:top-28">
           <Eyebrow>At a glance</Eyebrow>
-          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(30px, 3.6vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
+          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
             Made to your spec.
           </h2>
           <dl className="mt-8 divide-y divide-[#DCD8D0] border-y border-[#DCD8D0]">
@@ -316,7 +316,7 @@ export default function ProductPage() {
       {related.length > 0 && (
         <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-28">
           <div className="flex items-end justify-between gap-6 mb-8">
-            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 600, fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
+            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
               More in {CATEGORY_VISUALS[category.slug].short.toLowerCase()}
             </h2>
             <Link to={`/category/${category.slug}`} className="hidden sm:inline-flex btn btn-ghost">View all <ArrowRight size={16} /></Link>

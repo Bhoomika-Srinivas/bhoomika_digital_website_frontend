@@ -103,7 +103,7 @@ export function PrintArt({ category, title, seed, className, size = 'sm', plain 
             <p
               className="font-display"
               style={{
-                fontWeight: 600,
+                fontWeight: 700,
                                 fontSize: `clamp(9px, ${longest(title) > 9 ? 9.5 : 11.5}cqw, 40px)`,
                 lineHeight: 1,
                 letterSpacing: '-0.02em',
