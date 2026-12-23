@@ -9,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Fades and lifts its content in once it scrolls into view. */
 export function Reveal({
-  children, delay = 0, y = 32, className, style, as = 'div',
+  children, delay = 0, y = 18, className, style, as = 'div',
 }: {
   children: ReactNode; delay?: number; y?: number; className?: string; style?: CSSProperties;
   as?: 'div' | 'section' | 'li' | 'span';
@@ -22,7 +22,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </M>
@@ -31,11 +31,11 @@ export function Reveal({
 
 const staggerParent: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.06, delayChildren: 0.03 } },
 };
 const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 36, scale: 0.98 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: EASE } },
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
 /** A grid or list whose children enter one after another. Wrap each child in <StaggerItem>. */
@@ -76,7 +76,7 @@ export function WordReveal({
     : { initial: 'hidden', animate: 'show' };
   return (
     <motion.span className={className} style={{ display: 'block', ...style }} {...trigger}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: delay } } }}>
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: delay } } }}>
       {lines.map((line, li) => (
         <span key={li} style={{ display: 'block' }}>
           {line.split(' ').map((word, wi) => {
@@ -88,8 +88,8 @@ export function WordReveal({
                   className={isAccent ? 'font-accent' : undefined}
                   style={{ display: 'inline-block', color: isAccent ? accent : undefined }}
                   variants={{
-                    hidden: { y: '110%', rotate: 4 },
-                    show: { y: '0%', rotate: 0, transition: { duration: 1, ease: EASE } },
+                    hidden: { y: '105%' },
+                    show: { y: '0%', transition: { duration: 0.8, ease: EASE } },
                   }}
                 >
                   {text}
@@ -101,18 +101,6 @@ export function WordReveal({
         </span>
       ))}
     </motion.span>
-  );
-}
-
-/** Endless horizontal ticker. Content is doubled so the loop is seamless. */
-export function Marquee({ children, speed = 38, className, style }: { children: ReactNode; speed?: number; className?: string; style?: CSSProperties }) {
-  return (
-    <div className={`marquee overflow-hidden ${className ?? ''}`} style={style} aria-hidden="true">
-      <div className="marquee-track" style={{ ['--marquee-speed' as string]: `${speed}s` }}>
-        <div className="flex shrink-0 items-center">{children}</div>
-        <div className="flex shrink-0 items-center">{children}</div>
-      </div>
-    </div>
   );
 }
 
@@ -153,40 +141,12 @@ export function CmykBar({ className, height = 6 }: { className?: string; height?
   );
 }
 
-/** Small eyebrow label with a CMYK dot cluster in front of it. */
+/** Small uppercase label above a heading. */
 export function Eyebrow({ children, dark = false, className }: { children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.18em] ${className ?? ''}`}
-      style={{ color: dark ? 'rgba(255,255,255,0.7)' : '#5E5B6E' }}>
-      <span className="flex gap-1" aria-hidden="true">
-        {['#4CC3F0', '#D4007E', '#F4D64A'].map((c) => (
-          <span key={c} className="w-1.5 h-1.5 rounded-full" style={{ background: c }} />
-        ))}
-      </span>
+    <span className={`inline-block text-[12px] font-medium uppercase tracking-[0.18em] ${className ?? ''}`}
+      style={{ color: dark ? 'rgba(255,255,255,0.6)' : '#5E5B6E' }}>
       {children}
     </span>
-  );
-}
-
-/** Corner registration marks around a block, like the trim marks on a print sheet. */
-export function CropMarks({ className }: { className?: string }) {
-  return (
-    <>
-      {['tl', 'tr', 'bl', 'br'].map((p) => (
-        <span key={p} className={`cm ${p} ${className ?? ''}`} aria-hidden="true" />
-      ))}
-    </>
-  );
-}
-
-/** Drifting process-colour blobs for dark backdrops. */
-export function InkBlobs({ dim = false }: { dim?: boolean }) {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true" style={{ opacity: dim ? 0.55 : 1 }}>
-      <span className="ink-blob c" style={{ width: '38vw', height: '38vw', top: '-12%', left: '-8%' }} />
-      <span className="ink-blob m" style={{ width: '34vw', height: '34vw', bottom: '-18%', right: '8%' }} />
-      <span className="ink-blob y" style={{ width: '22vw', height: '22vw', top: '30%', right: '-6%' }} />
-      <span className="ink-blob v" style={{ width: '30vw', height: '30vw', bottom: '-10%', left: '25%' }} />
-    </div>
   );
 }

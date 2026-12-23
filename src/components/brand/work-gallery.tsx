@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Maximize2, Play, X } from 'lucide-react';
 import InMotionVideo from '@/components/shared/in-motion-video';
 
-// Big bento gallery of the shop's work. Each tile wipes in as it scrolls into
+// Big bento gallery of the shop's work. Each tile fades in as it scrolls into
 // view; tapping one opens it full size, with arrows and Esc to move or close.
 
 export interface WorkItem {
@@ -55,10 +55,10 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[300px]' }
             type="button"
             onClick={() => setOpen(i)}
             className={`group relative overflow-hidden rounded-[18px] md:rounded-[26px] bg-[#17151F] text-left ${it.span}`}
-            initial={{ opacity: 0, y: 48 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, delay: (i % 3) * 0.08, ease: EASE }}
+            transition={{ duration: 0.7, delay: (i % 3) * 0.06, ease: EASE }}
             aria-label={`Open ${it.title}`}
           >
             {it.video ? (
@@ -67,16 +67,6 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[300px]' }
               <img src={it.src} alt={it.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover bg-white transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
             )}
             <span className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.75) 0%, rgba(13,12,20,0) 45%)' }} />
-            {/* Colour curtain that lifts off the tile as it comes into view */}
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-0 origin-top pointer-events-none"
-              style={{ background: ['#26208F', '#A3155F', '#0E6E96'][i % 3] }}
-              initial={{ scaleY: 1 }}
-              whileInView={{ scaleY: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1, delay: 0.15 + (i % 3) * 0.08, ease: EASE }}
-            />
             <span className="absolute left-3 right-3 bottom-3 md:left-6 md:right-6 md:bottom-5 flex items-end justify-between gap-3 text-white">
               <span className="min-w-0">
                 <span className="block text-[10px] md:text-[11px] font-medium tracking-[0.18em] uppercase text-white/70">{it.tag}</span>

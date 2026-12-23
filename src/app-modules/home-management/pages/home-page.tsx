@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MessageCircle, Upload, Palette, Printer, PackageCheck, Zap, Gem, PenTool, Boxes } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
 import { WorkGallery } from '@/components/brand/work-gallery';
 import { PrintArt } from '@/components/brand/print-art';
@@ -10,18 +10,11 @@ import { CATEGORIES } from '@/shared/data/categories';
 import { PRODUCTS } from '@/shared/data/products';
 import { CATEGORY_VISUALS } from '@/config/category-visuals';
 import { BUSINESS } from '@/config/business';
-import {
-  CmykBar, CropMarks, Eyebrow, InkBlobs, Marquee, Reveal, Stagger, StaggerItem, WordReveal,
-} from '@/components/motion/motion';
+import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
-
-const TICKER = [
-  'Visiting cards', 'Flex banners', 'Glow sign boards', 'Brochures', 'Standees', 'Letterheads',
-  'Vinyl prints', 'Certificates', 'Canopies', 'T-shirts', 'Acrylic boards', 'Frosted film',
-];
 
 const STEPS = [
   { icon: Upload,       color: '#4CC3F0', title: 'Send your idea',  desc: 'Share a file, a sketch or just a WhatsApp message with what you need.' },
@@ -31,138 +24,72 @@ const STEPS = [
 ];
 
 const WHY = [
-  { icon: Zap,     title: 'Fast turnaround', desc: 'We understand the speed of business. Quick production without cutting corners.' },
-  { icon: Gem,     title: 'Quality materials', desc: 'Good paper stocks, inks and finishes, picked for how and where your print will be used.' },
-  { icon: PenTool, title: 'Design support', desc: 'We review and tidy your files so they print sharp, or design from scratch.' },
-  { icon: Boxes,   title: 'Volume orders', desc: 'Custom quotes for bulk runs, branches and events, sized to your needs.' },
+  { icon: Zap,     title: 'Fast turnaround',   desc: 'Quick jobs without cutting corners.' },
+  { icon: Gem,     title: 'Quality materials', desc: 'Stocks, inks and finishes picked for where it will be used.' },
+  { icon: PenTool, title: 'Design support',    desc: 'We tidy your files or design from scratch.' },
+  { icon: Boxes,   title: 'Volume orders',     desc: 'Custom quotes for bulk runs, branches and events.' },
 ];
 
-const BESTSELLERS = ['letterheads', 'brochures-catalogues', 'flex-printing', '3d-led-acrylic', 'shape-cut-standees', 'canvas-frames', 'round-neck-tshirts', 'frosted-glass-film']
+const BESTSELLERS = ['letterheads', 'brochures-catalogues', 'custom-banners', 'awards', 'frosted-glass-film', 'acrylic-name-boards', 'vinyl-wallpapers', 'flyers-pamphlets', 'floor-graphics', 'custom-certificates']
   .map((slug) => PRODUCTS.find((p) => p.slug === slug))
   .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
 
 // ── Sections ──────────────────────────────────────────────────────────────────
 
 function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const videoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-
   return (
-    <section ref={ref} className="relative overflow-hidden text-white grain" style={{ background: '#0D0C14' }}>
-      <InkBlobs />
-
-      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 pt-[100px] md:pt-[124px] pb-12 md:pb-16 grid md:grid-cols-[1.15fr_0.85fr] gap-10 md:gap-12 items-center">
-        <motion.div style={{ y: textY }}>
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-            <Eyebrow dark>Print · Branding · Signage — {BUSINESS.city}</Eyebrow>
+    <section className="relative overflow-hidden text-white" style={{ background: '#0D0C14' }}>
+      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 pt-[100px] md:pt-[124px] pb-12 md:pb-16 grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-14 items-center">
+        <div>
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
+            <Eyebrow dark>Print · Branding · Signage · {BUSINESS.city}</Eyebrow>
           </motion.div>
 
           <h1 className="font-display mt-6" style={{ fontWeight: 700, fontSize: 'clamp(40px, 5.4vw, 80px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
-            <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#4CC3F0" delay={0.15} />
+            <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#4CC3F0" delay={0.1} />
           </h1>
 
           <motion.p
             className="mt-6 text-[16px] md:text-[18px] leading-relaxed text-white/65 max-w-[30rem]"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
           >
             Cards, banners, glow boards and everything in between, printed with colour that pops off the page.
           </motion.p>
 
           <motion.div
             className="mt-8 flex flex-col sm:flex-row gap-3"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
           >
             <Link to="/contact" className="btn btn-primary">Get a custom quote <ArrowRight size={17} /></Link>
-            <Link to="/products" className="btn btn-ghost-dark">Explore products</Link>
+            <Link to="/solutions" className="btn btn-ghost-dark">See our work</Link>
           </motion.div>
 
-          <motion.div
-            className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[12px] font-medium tracking-[0.12em] uppercase text-white/50"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }}
+          <motion.ul
+            className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] text-white/55"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }}
           >
-            <span className="inline-flex items-center gap-2"><MessageCircle size={14} style={{ color: '#4CC3F0' }} /> Quotes on WhatsApp</span>
-            <span className="inline-flex items-center gap-2"><PenTool size={14} style={{ color: '#D4007E' }} /> Design help included</span>
-            <span className="inline-flex items-center gap-2"><Boxes size={14} style={{ color: '#F4D64A' }} /> One card to bulk runs</span>
-          </motion.div>
-        </motion.div>
+            <li className="inline-flex items-center gap-2"><MessageCircle size={15} /> Quotes on WhatsApp</li>
+            <li className="inline-flex items-center gap-2"><PenTool size={15} /> Design help included</li>
+            <li className="inline-flex items-center gap-2"><Boxes size={15} /> One card to bulk runs</li>
+          </motion.ul>
+        </div>
 
-        {/* ── The banner animation, framed like a print on the cutting table ── */}
+        {/* The banner animation, shown plainly */}
         <motion.div
-          className="relative"
-          style={{ y: videoY }}
-          initial={{ opacity: 0, scale: 0.9, rotate: 4 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
         >
-          <div className="crop-marks text-white/60 max-w-[300px] md:max-w-[400px] mx-auto md:ml-auto md:mr-6" style={{ rotate: '-2deg' }}>
-            <CropMarks />
-            <div className="relative overflow-hidden rounded-[22px] aspect-[4/5]" style={{ boxShadow: '0 40px 80px -40px rgba(0,0,0,0.7)' }}>
-              <video
-                autoPlay muted loop playsInline poster="/hero-poster.webp" aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover"
-                style={{ objectPosition: '62% 30%' }}
-              >
-                <source src="/Hero_Animation.mp4" type="video/mp4" />
-              </video>
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 55%, rgba(13,12,20,0.55))' }} />
-            </div>
+          <div className="relative overflow-hidden rounded-[24px] aspect-[4/5] max-w-[340px] md:max-w-[460px] mx-auto md:mr-0">
+            <video
+              autoPlay muted loop playsInline poster="/hero-poster.webp" aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ objectPosition: '62% 30%' }}
+            >
+              <source src="/Hero_Animation.mp4" type="video/mp4" />
+            </video>
           </div>
-
-          {/* Floating CMYK swatch card */}
-          <motion.div
-            className="absolute -left-4 md:-left-10 bottom-10 rounded-2xl p-3.5 bg-white text-[#0D0C14] shadow-2xl"
-            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2, duration: 0.9, ease: EASE }}
-          >
-            <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#5E5B6E] mb-2">Process colour</p>
-            <div className="flex gap-1.5">
-              {[['C', '#4CC3F0'], ['M', '#D4007E'], ['Y', '#F4D64A'], ['K', '#0D0C14']].map(([l, c]) => (
-                <motion.span key={l} className="grid place-items-center w-9 h-9 rounded-lg text-[13px] font-black"
-                  style={{ background: c, color: l === 'Y' ? '#0D0C14' : '#fff' }}
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{ duration: 2.4, repeat: Infinity, delay: ['C', 'M', 'Y', 'K'].indexOf(l) * 0.18, ease: 'easeInOut' }}
-                >
-                  {l}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Spinning badge */}
-          <motion.div
-            className="absolute -top-6 -right-2 md:-right-6 w-28 h-28 md:w-32 md:h-32"
-            initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4, duration: 0.8, ease: EASE }}
-          >
-            <motion.svg viewBox="0 0 100 100" className="w-full h-full" animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}>
-              <defs><path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-              <circle cx="50" cy="50" r="49" fill="#F5F3EE" />
-              <text fontSize="10" fontWeight="500" letterSpacing="2.4" fill="#0D0C14">
-                <textPath href="#badge-circle">PRINTED IN {BUSINESS.city.toUpperCase()} • QUOTES ON WHATSAPP •</textPath>
-              </text>
-            </motion.svg>
-            <ArrowUpRight className="absolute inset-0 m-auto" size={30} color="#0D0C14" strokeWidth={2.5} />
-          </motion.div>
         </motion.div>
-      </div>
-
-    </section>
-  );
-}
-
-function Ticker() {
-  return (
-    <section className="relative py-12 md:py-16 overflow-hidden" style={{ background: '#F5F3EE' }} aria-label="What we print">
-      <div style={{ transform: 'rotate(-1.5deg)', margin: '0 -2%' }}>
-        <Marquee speed={40} className="py-5 md:py-6" style={{ background: '#0D0C14' }}>
-          {TICKER.map((t, i) => (
-            <span key={t} className="flex items-center gap-6 md:gap-10 pr-6 md:pr-10 text-white whitespace-nowrap"
-              style={{ fontSize: 'clamp(20px, 2.6vw, 34px)', letterSpacing: '-0.03em', fontWeight: 500 }}>
-              <span className={i % 2 ? 'font-accent' : ''} style={i % 2 ? { color: '#F4D64A' } : undefined}>{t}</span>
-              <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: ['#4CC3F0', '#D4007E', '#F4D64A'][i % 3] }} />
-            </span>
-          ))}
-        </Marquee>
       </div>
     </section>
   );
@@ -224,7 +151,7 @@ function Work() {
 
 function Process() {
   return (
-    <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-20 md:py-32">
+    <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-20 md:py-28">
       <div className="max-w-3xl">
         <Reveal><Eyebrow>How it works</Eyebrow></Reveal>
         <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
@@ -232,27 +159,23 @@ function Process() {
         </h2>
       </div>
 
-      <div className="relative mt-14 md:mt-20">
-        <CmykBar height={4} className="hidden md:flex absolute top-[30px] left-0" />
-        <Stagger className="grid sm:grid-cols-2 md:grid-cols-4 gap-5 md:gap-8">
-          {STEPS.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <StaggerItem key={s.title}>
-                <div className="relative group">
-                  <span className="relative z-10 grid place-items-center w-[64px] h-[64px] rounded-2xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
-                    style={{ background: '#0D0C14', color: s.color === '#ffffff' ? '#fff' : s.color, boxShadow: '0 0 0 6px #F5F3EE' }}>
-                    <Icon size={26} />
-                  </span>
-                  <p className="mt-7 text-[12px] font-medium tracking-[0.18em] uppercase text-[#5E5B6E]">Step 0{i + 1}</p>
-                  <h3 className="font-display mt-2 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 24, letterSpacing: '-0.02em' }}>{s.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[#5E5B6E]">{s.desc}</p>
+      <Stagger className="mt-12 md:mt-16 grid sm:grid-cols-2 md:grid-cols-4 gap-5 md:gap-8">
+        {STEPS.map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <StaggerItem key={s.title}>
+              <div className="border-t border-[#DCD8D0] pt-6">
+                <div className="flex items-center gap-3 text-[#0D0C14]">
+                  <Icon size={22} strokeWidth={1.8} />
+                  <p className="text-[12px] font-medium tracking-[0.18em] uppercase text-[#5E5B6E]">Step 0{i + 1}</p>
                 </div>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
-      </div>
+                <h3 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 22, letterSpacing: '-0.02em' }}>{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5E5B6E]">{s.desc}</p>
+              </div>
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
     </section>
   );
 }
@@ -262,8 +185,8 @@ function Bestsellers() {
   const nudge = (dir: number) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.8, behavior: 'smooth' });
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-28 text-white" style={{ background: '#0D0C14' }}>
-      <div className="max-w-[1320px] mx-auto px-5 md:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
+    <section className="relative overflow-hidden pt-4 md:pt-6 pb-20 md:pb-28 text-white" style={{ background: '#0D0C14' }}>
+      <div className="max-w-[1320px] mx-auto px-5 md:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-12">
         <div>
           <Reveal><Eyebrow dark>Popular right now</Eyebrow></Reveal>
           <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
@@ -280,23 +203,23 @@ function Bestsellers() {
         </div>
       </div>
 
-      <div ref={scroller} className="hide-scrollbar flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 bestseller-row"
+      <div ref={scroller} className="hide-scrollbar flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 bestseller-row"
         onKeyDown={(e) => { if (e.key === 'ArrowRight') nudge(1); if (e.key === 'ArrowLeft') nudge(-1); }} tabIndex={0} aria-label="Popular products">
         {BESTSELLERS.map((p, i) => (
-          <motion.div key={p.slug} className="snap-start shrink-0 w-[74vw] sm:w-[44vw] md:w-[340px] min-w-0"
-            initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: i * 0.06, ease: EASE }}>
+          <motion.div key={p.slug} className="snap-start shrink-0 w-[66vw] sm:w-[40vw] md:w-[280px] min-w-0"
+            initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.04, ease: EASE }}>
             <Link to={`/category/${p.categorySlug}/${p.slug}`} className="group block">
-              <div className="aspect-[4/5] rounded-[22px] overflow-hidden ring-1 ring-white/12 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
+              <div className="aspect-[4/5] rounded-[20px] overflow-hidden bg-white">
                 <PrintArt category={p.categorySlug} title={p.name} seed={p.slug} size="lg" />
               </div>
-              <div className="flex items-start justify-between gap-3 mt-5">
+              <div className="flex items-start justify-between gap-3 mt-4">
                 <div>
                   <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-white/45">{CATEGORY_VISUALS[p.categorySlug].short}</p>
-                  <h3 className="font-display mt-1.5 text-[20px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{p.name}</h3>
+                  <h3 className="font-display mt-1.5 text-[18px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{p.name}</h3>
                 </div>
-                <span className="shrink-0 grid place-items-center w-10 h-10 rounded-full bg-white/10 group-hover:bg-[#D4007E] transition-colors duration-300">
-                  <ArrowUpRight size={18} />
+                <span className="shrink-0 grid place-items-center w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#D4007E] transition-colors duration-300">
+                  <ArrowUpRight size={17} />
                 </span>
               </div>
             </Link>
@@ -309,29 +232,28 @@ function Bestsellers() {
 
 function WhyUs() {
   return (
-    <section className="relative overflow-hidden py-20 md:py-32 text-white" style={{ background: '#2D24B5' }}>
-      <div className="absolute inset-0 halftone pointer-events-none" style={{ color: 'rgba(255,255,255,0.12)', WebkitMaskImage: 'radial-gradient(circle at 85% 15%, black, transparent 55%)', maskImage: 'radial-gradient(circle at 85% 15%, black, transparent 55%)' }} />
-      <div className="relative max-w-[1320px] mx-auto px-5 md:px-12 grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-20 items-start">
-        <div className="md:sticky md:top-32">
-          <Reveal><Eyebrow dark>Why us</Eyebrow></Reveal>
-          <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Built for', 'brands that', '[mean] [it.]']} accent="#F4D64A" />
-          </h2>
-          <Reveal delay={0.3}>
-            <Link to="/about" className="btn btn-ghost-dark mt-10">Our story <ArrowRight size={16} /></Link>
+    <section className="py-20 md:py-28 text-white" style={{ background: '#2D24B5' }}>
+      <div className="max-w-[1320px] mx-auto px-5 md:px-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <Reveal><Eyebrow dark>Why us</Eyebrow></Reveal>
+            <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+              <WordReveal inView lines={['Built for brands', 'that [mean] [it.]']} accent="#F4D64A" />
+            </h2>
+          </div>
+          <Reveal delay={0.2}>
+            <Link to="/about" className="btn btn-ghost-dark">Our story <ArrowRight size={16} /></Link>
           </Reveal>
         </div>
-        <Stagger className="grid sm:grid-cols-2 gap-4 md:gap-5">
-          {WHY.map((w, i) => {
+        <Stagger className="mt-12 md:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {WHY.map((w) => {
             const Icon = w.icon;
             return (
-              <StaggerItem key={w.title} className={i % 2 === 1 ? 'sm:mt-12' : ''}>
-                <div className="group h-full rounded-[22px] p-7 md:p-8 transition-colors duration-500 hover:bg-white hover:text-[#0D0C14]" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}>
-                  <span className="grid place-items-center w-12 h-12 rounded-xl transition-transform duration-500 group-hover:rotate-12" style={{ background: ['#4CC3F0', '#D4007E', '#F4D64A', '#0D0C14'][i], color: i === 2 ? '#0D0C14' : '#fff' }}>
-                    <Icon size={22} />
-                  </span>
-                  <h3 className="font-display mt-8 text-[22px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{w.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed opacity-70">{w.desc}</p>
+              <StaggerItem key={w.title}>
+                <div className="h-full rounded-[20px] p-6 md:p-7" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.14)' }}>
+                  <Icon size={24} strokeWidth={1.8} style={{ color: '#F4D64A' }} />
+                  <h3 className="font-display mt-5 text-[20px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{w.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-white/70">{w.desc}</p>
                 </div>
               </StaggerItem>
             );
@@ -350,10 +272,9 @@ export default function HomePage() {
       <LogoIntro />
       <Hero />
       <Work />
-      <Ticker />
+      <Bestsellers />
       <Categories />
       <Process />
-      <Bestsellers />
       <WhyUs />
     </div>
   );

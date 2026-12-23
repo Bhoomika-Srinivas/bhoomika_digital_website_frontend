@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Mail, MessageCircle, Phone, MapPin, ArrowRight } from 'lucide-react';
-import { CmykBar, Eyebrow, InkBlobs, WordReveal } from '@/components/motion/motion';
+import { CmykBar, Eyebrow, WordReveal } from '@/components/motion/motion';
 import { BUSINESS, PHONE_HREF, mailtoLink, whatsappLink } from '@/config/business';
 
 const FOOTER_COLS = [
@@ -39,8 +39,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden text-white" style={{ background: '#0D0C14' }}>
-      <CmykBar height={5} />
-      <InkBlobs dim />
+      <CmykBar height={3} />
 
       {/* ── Big call to action ── */}
       {showCta && <div className="relative max-w-[1280px] mx-auto px-5 md:px-16 pt-20 md:pt-28 pb-14">
@@ -108,19 +107,8 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* ── Giant wordmark ── */}
-        <div className="mt-16 select-none" aria-hidden="true">
-          <p className="font-display leading-[0.8] whitespace-nowrap"
-            style={{
-              fontWeight: 700, fontSize: 'clamp(44px, 11.6vw, 170px)', letterSpacing: '-0.05em',
-              color: 'rgba(255,255,255,0.07)',
-            }}>
-            BHOOMIKA
-          </p>
-        </div>
-
         {/* ── Bottom bar ── */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 mt-8 border-t border-white/10 gap-4">
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 mt-14 border-t border-white/10 gap-4">
           <p className="text-[13px] text-white/45 text-center md:text-left">
             &copy; {year} {BUSINESS.name}. All rights reserved.
           </p>

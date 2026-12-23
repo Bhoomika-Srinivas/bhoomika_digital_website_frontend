@@ -134,7 +134,6 @@ export default function ContactPage() {
 
           <Reveal delay={0.15}>
             <div className="relative overflow-hidden rounded-[24px] p-6 text-white" style={{ background: '#0D0C14' }}>
-              <div className="absolute inset-0 halftone pointer-events-none" style={{ color: 'rgba(76,195,240,0.35)', WebkitMaskImage: 'radial-gradient(circle at 100% 0%, black, transparent 60%)', maskImage: 'radial-gradient(circle at 100% 0%, black, transparent 60%)' }} />
               <div className="relative flex items-start gap-3">
                 <MapPin size={20} style={{ color: '#F4D64A' }} className="mt-0.5 shrink-0" />
                 <div>

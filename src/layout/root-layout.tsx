@@ -3,7 +3,7 @@ import { Outlet, useLocation, Link, NavLink } from 'react-router-dom';
 import { MotionConfig, motion } from 'motion/react';
 import { LayoutGrid, FileText, MessageCircle, ArrowRight } from 'lucide-react';
 import { whatsappLink } from '@/config/business';
-import { InkBlobs, WordReveal } from '@/components/motion/motion';
+import { WordReveal } from '@/components/motion/motion';
 import Navbar from './navbar';
 import Footer from './footer';
 
@@ -12,7 +12,6 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 function Notice({ code, title, text }: { code: string; title: string; text: string }) {
   return (
     <section className="relative overflow-hidden text-white min-h-[80vh] flex items-center" style={{ background: '#0D0C14' }}>
-      <InkBlobs />
       <div className="relative w-full max-w-[1280px] mx-auto px-5 md:px-16 pt-32 pb-24">
         <p className="font-display leading-none" style={{
           fontWeight: 700, fontSize: 'clamp(96px, 16vw, 200px)', letterSpacing: '-0.06em',

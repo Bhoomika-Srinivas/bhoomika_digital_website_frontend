@@ -3,6 +3,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Rocket, Building2, Store, Megaphon
 import { WorkGallery, WORK, type WorkItem } from '@/components/brand/work-gallery';
 import { PageHero } from '@/components/brand/page-hero';
 import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
+import { ProductCard } from '@/components/products/product-card';
+import { PRODUCTS } from '@/shared/data/products';
+import { PRODUCT_PHOTOS } from '@/config/product-photos';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -25,6 +28,9 @@ const GALLERY: WorkItem[] = [
   { ...WORK[5], span: 'aspect-square md:aspect-auto md:col-span-6' },
 ];
 
+
+// Every product we have a real picture of
+const PIECES = PRODUCTS.filter((p) => PRODUCT_PHOTOS[p.slug]);
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -57,6 +63,24 @@ export default function SolutionsPage() {
         </div>
       </section>
 
+      {/* ── Pieces we print ── */}
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-16 md:pt-24">
+        <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <Reveal><Eyebrow>Up close</Eyebrow></Reveal>
+            <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(28px, 3.4vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+              Pieces we <span className="font-accent" style={{ color: '#D4007E' }}>print.</span>
+            </h2>
+          </div>
+          <Link to="/products" className="btn btn-ghost self-start md:self-auto">All products <ArrowRight size={16} /></Link>
+        </div>
+        <Stagger className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 md:gap-x-5 gap-y-8">
+          {PIECES.map((p) => (
+            <StaggerItem key={p.id}><ProductCard product={p} /></StaggerItem>
+          ))}
+        </Stagger>
+      </section>
+
       {/* ── Journeys ── */}
       <section id="journeys" className="max-w-[1320px] mx-auto px-5 md:px-12 py-20 md:py-28 scroll-mt-24">
         <div className="mb-12 md:mb-16">
@@ -67,7 +91,7 @@ export default function SolutionsPage() {
         </div>
 
         <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {JOURNEYS.map((j, i) => {
+          {JOURNEYS.map((j) => {
             const Icon = j.icon;
             return (
               <StaggerItem key={j.title}>
@@ -78,7 +102,6 @@ export default function SolutionsPage() {
                     <span className="grid place-items-center w-12 h-12 rounded-xl transition-colors duration-500 group-hover:bg-[#0D0C14]" style={{ background: 'rgba(255,255,255,0.08)', color: j.color }}>
                       <Icon size={22} />
                     </span>
-                    <span className="font-display text-white/20 group-hover:text-[#0D0C14]/40 transition-colors duration-500" style={{ fontWeight: 700, fontSize: 40, lineHeight: 1 }}>0{i + 1}</span>
                   </div>
                   <h3 className={`relative font-display mt-10 text-[26px] transition-colors duration-500 ${j.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]' : ''}`} style={{ fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1 }}>{j.title}</h3>
                   <p className={`relative mt-2 text-[14px] text-white/55 transition-colors duration-500 ${j.color === '#F4D64A' ? 'group-hover:text-[#0D0C14]/70' : 'group-hover:text-white/85'}`}>{j.subtitle}</p>

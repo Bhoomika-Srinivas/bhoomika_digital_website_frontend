@@ -8,8 +8,7 @@ import { ProductCard } from '@/components/products/product-card';
 import { BUSINESS, whatsappLink } from '@/config/business';
 import { CATEGORY_VISUALS } from '@/config/category-visuals';
 import { PageHero } from '@/components/brand/page-hero';
-import { PrintArt } from '@/components/brand/print-art';
-import { CropMarks } from '@/components/motion/motion';
+import { categoryPicture, photoFor } from '@/config/product-photos';
 import { NotFound } from '@/layout/root-layout';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -28,7 +27,11 @@ export default function CategoryPage() {
   const [activeSubcat, setActiveSubcat] = useState<string | null>(null);
 
   const category = useMemo(() => getCategoryBySlug(categorySlug ?? ''), [categorySlug]);
-  const allProducts = useMemo(() => getProductsByCategory(categorySlug ?? ''), [categorySlug]);
+  // Products with a real picture come first, so the page opens on actual work
+  const allProducts = useMemo(
+    () => [...getProductsByCategory(categorySlug ?? '')].sort((a, b) => Number(Boolean(photoFor(b.slug))) - Number(Boolean(photoFor(a.slug)))),
+    [categorySlug],
+  );
   const filtered = useMemo(
     () => (!activeSubcat ? allProducts : allProducts.filter((p) => p.subcategorySlug === activeSubcat)),
     [allProducts, activeSubcat]
@@ -38,6 +41,7 @@ export default function CategoryPage() {
 
   const v = CATEGORY_VISUALS[category.slug];
   const accent = v.bg === '#0D0C14' ? v.accent : v.bg === '#F4D64A' ? '#F4D64A' : v.bg;
+  const pic = categoryPicture(category.slug);
   const tabs = [
     { slug: null as string | null, name: 'All', count: allProducts.length },
     ...category.subcategories
@@ -61,18 +65,11 @@ export default function CategoryPage() {
             <Link to="/contact" className="btn btn-ghost-dark">Send an enquiry <ArrowRight size={16} /></Link>
           </>
         }
-        aside={
-          <div className="crop-marks text-white/50 max-w-[340px] md:ml-auto">
-            <CropMarks />
-            <div className="aspect-[5/4] rounded-[22px] overflow-hidden" style={{ background: v.bg, rotate: '2deg' }}>
-              {v.cover ? (
-                <div className="w-full h-full p-[6%]"><img src={v.cover} alt="" className="w-full h-full object-cover rounded-xl bg-white" /></div>
-              ) : (
-                <PrintArt plain category={category.slug} title={category.subcategories[0]?.name ?? category.name} seed={category.slug + 'hero'} size="lg" />
-              )}
-            </div>
+        aside={pic ? (
+          <div className="aspect-[5/4] max-w-[380px] md:ml-auto rounded-[22px] overflow-hidden bg-white">
+            <img src={pic} alt={category.name} className="w-full h-full object-cover" />
           </div>
-        }
+        ) : undefined}
       />
 
       {/* ── Filter chips ── */}
@@ -106,8 +103,8 @@ export default function CategoryPage() {
               <motion.div
                 key={product.id}
                 layout
-                initial={{ opacity: 0, y: 30, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.6, delay: Math.min(i * 0.05, 0.4), ease: EASE }}
               >

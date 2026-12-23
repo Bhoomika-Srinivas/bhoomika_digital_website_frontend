@@ -227,8 +227,6 @@ export default function Navbar() {
             exit={{ clipPath: 'circle(0% at calc(100% - 40px) 36px)' }}
             transition={{ duration: 0.6, ease: EASE }}
           >
-            <span className="ink-blob m" style={{ width: 260, height: 260, top: -80, right: -60, opacity: 0.35 }} />
-            <span className="ink-blob c" style={{ width: 220, height: 220, bottom: 40, left: -80, opacity: 0.3 }} />
             <div className="relative flex items-center justify-between px-5 h-[72px]">
               <Logo onClick={() => setDrawerOpen(false)} />
               <button onClick={() => setDrawerOpen(false)} className="grid place-items-center w-11 h-11 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.08)' }} aria-label="Close menu">
