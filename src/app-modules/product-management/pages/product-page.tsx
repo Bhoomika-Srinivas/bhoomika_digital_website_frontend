@@ -6,10 +6,10 @@ import { getCategoryBySlug } from '@/shared/data/categories';
 import { cn } from '@/lib/utils';
 
 const SELECT =
-  'w-full h-11 pl-4 pr-10 border border-slate-200 rounded-xl text-sm text-slate-900 bg-white outline-none focus:border-[#13273F] focus:ring-2 focus:ring-[#13273F]/10 transition-all cursor-pointer';
+  'w-full h-11 pl-4 pr-10 border border-slate-200 rounded-xl text-sm text-slate-900 bg-white outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all cursor-pointer';
 
 const INPUT =
-  'w-full h-11 px-4 border border-slate-200 rounded-xl text-sm text-slate-900 bg-white outline-none focus:border-[#13273F] focus:ring-2 focus:ring-[#13273F]/10 transition-all placeholder:text-slate-400';
+  'w-full h-11 px-4 border border-slate-200 rounded-xl text-sm text-slate-900 bg-white outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all placeholder:text-slate-400';
 
 export default function ProductPage() {
   const { categorySlug, productSlug } = useParams<{
@@ -55,7 +55,7 @@ export default function ProductPage() {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-6">
         <h1 className="text-2xl font-bold text-slate-900">Product not found</h1>
-        <Link to="/" className="text-sm font-semibold text-[#13273F] hover:underline underline-offset-4">
+        <Link to="/" className="text-sm font-semibold hover:underline underline-offset-4" style={{ color: '#682c1d' }}>
           Return home
         </Link>
       </div>
@@ -116,7 +116,7 @@ export default function ProductPage() {
                   <svg className="w-full h-full absolute inset-0 opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                       <pattern id="lines-product" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                        <line x1="0" y1="0" x2="0" y2="16" stroke="#13273F" strokeWidth="1.5" />
+                        <line x1="0" y1="0" x2="0" y2="16" stroke="#682c1d" strokeWidth="1.5" />
                       </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#lines-product)" />
@@ -144,7 +144,7 @@ export default function ProductPage() {
                   className={cn(
                     'flex-1 h-16 rounded-xl border-2 transition-all text-xs font-medium bg-slate-50',
                     activeThumb === i
-                      ? 'border-[#13273F] text-[#13273F] bg-slate-100'
+                      ? 'border-[#682c1d] text-[#682c1d] bg-slate-100'
                       : 'border-slate-100 text-slate-400 hover:border-slate-200'
                   )}
                 >
@@ -157,22 +157,22 @@ export default function ProductPage() {
             <div className="mt-6 space-y-2">
               {opts?.sizes && (
                 <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#8B1010] mt-1.5 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
                   <span>Available sizes: {opts.sizes.join(', ')}</span>
                 </div>
               )}
               {opts?.materials && (
                 <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#8B1010] mt-1.5 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
                   <span>Materials: {opts.materials.join(' · ')}</span>
                 </div>
               )}
               <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#8B1010] mt-1.5 flex-shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
                 <span>Custom quotation — pricing tailored to your specifications</span>
               </div>
               <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#8B1010] mt-1.5 flex-shrink-0" />
+                <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
                 <span>Minimum Order Quantity (MOQ): {opts?.quantities?.[0] ?? 1} pcs</span>
               </div>
             </div>
@@ -181,7 +181,7 @@ export default function ProductPage() {
           {/* ── RIGHT: Configurator ─────────────────────── */}
           <div className="flex-1">
             {/* Header */}
-            <p className="text-xs font-bold uppercase tracking-widest text-[#8B1010] mb-2">
+            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#682c1d' }}>
               {category.name}
             </p>
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{product.name}</h1>
@@ -268,10 +268,10 @@ export default function ProductPage() {
                     'w-full flex items-center gap-3 px-4 py-3.5 border-2 rounded-xl text-sm font-medium transition-all',
                     designFileName
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                      : 'border-dashed border-slate-300 text-slate-600 hover:border-[#13273F] hover:bg-slate-50'
+                      : 'border-dashed border-slate-300 text-slate-600 hover:border-[#682c1d] hover:bg-slate-50'
                   )}
                 >
-                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#8B1010]'} />
+                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : ''} style={designFileName ? {} : { color: '#682c1d' }} />
                   <span className="flex-1 text-left truncate">
                     {designFileName ? designFileName : 'Click to upload your artwork file'}
                   </span>
@@ -279,7 +279,7 @@ export default function ProductPage() {
                 </button>
                 <p className="text-xs text-slate-400 mt-1.5">Accepted: PDF, AI, PSD, PNG, JPG, SVG, EPS</p>
                 <div className="mt-2.5 flex items-start gap-2 px-3 py-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                  <span className="text-[#8B1010] text-xs font-bold mt-px">✓</span>
+                  <span className="text-xs font-bold mt-px" style={{ color: '#682c1d' }}>✓</span>
                   <p className="text-xs text-slate-500 leading-relaxed">
                     <span className="font-semibold text-slate-700">Don't have a design?</span> Our in-house design team can create one for you — just mention it in special instructions.
                   </p>
@@ -294,14 +294,14 @@ export default function ProductPage() {
                   onChange={(e) => setCustomNote(e.target.value)}
                   rows={2}
                   placeholder="e.g. Pantone 185 C for logo, bleed already included…"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#13273F] focus:ring-2 focus:ring-[#13273F]/10 transition-all resize-none"
+                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all resize-none"
                 />
               </div>
             </div>
 
             {/* ── Quote Summary Panel ────────────────── */}
             <div className="mt-7 border border-slate-200 rounded-2xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-100" style={{ background: '#13273F' }}>
+              <div className="px-5 py-3.5 border-b border-slate-100" style={{ background: '#682c1d' }}>
                 <p className="text-xs font-bold uppercase tracking-widest text-white/70">
                   Quote Summary
                 </p>
@@ -320,14 +320,14 @@ export default function ProductPage() {
                   <p className="text-xs text-slate-500 leading-relaxed">
                     Submit your requirements and our team will provide a customised quotation.
                   </p>
-                  <p className="text-xs font-semibold mt-1" style={{ color: '#8B1010' }}>
+                  <p className="text-xs font-semibold mt-1" style={{ color: '#682c1d' }}>
                     Response within 1 business day.
                   </p>
                 </div>
                 <button
                   onClick={() => setShowModal(true)}
                   className="w-full h-11 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#8B1010' }}
+                  style={{ background: '#ec2c24' }}
                 >
                   Request Quote
                 </button>
@@ -356,7 +356,7 @@ export default function ProductPage() {
             {/* Modal header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#8B1010] mb-0.5">
+                <p className="text-xs font-bold uppercase tracking-widest mb-0.5" style={{ color: '#682c1d' }}>
                   {product.name}
                 </p>
                 <h2 className="text-lg font-bold text-slate-900">Request a Quote</h2>
@@ -387,7 +387,7 @@ export default function ProductPage() {
                 <button
                   onClick={() => { setShowModal(false); setSubmitted(false); }}
                   className="h-10 px-6 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#13273F' }}
+                  style={{ background: '#682c1d' }}
                 >
                   Done
                 </button>
@@ -397,7 +397,7 @@ export default function ProductPage() {
               <form onSubmit={handleSubmitQuote} className="px-6 py-5 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Full Name <span className="text-[#8B1010]">*</span>
+                    Full Name <span style={{ color: '#ec2c24' }}>*</span>
                   </label>
                   <input
                     type="text"
@@ -423,7 +423,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Phone Number <span className="text-[#8B1010]">*</span>
+                    Phone Number <span style={{ color: '#ec2c24' }}>*</span>
                   </label>
                   <input
                     type="tel"
@@ -436,7 +436,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Email Address <span className="text-[#8B1010]">*</span>
+                    Email Address <span style={{ color: '#ec2c24' }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -460,7 +460,7 @@ export default function ProductPage() {
                         className={cn(
                           'flex-1 h-9 rounded-xl text-xs font-semibold border transition-all',
                           contactMethod === method
-                            ? 'border-[#13273F] bg-[#13273F] text-white'
+                            ? 'border-[#682c1d] bg-[#682c1d] text-white'
                             : 'border-slate-200 text-slate-500 hover:border-slate-300 hover:bg-slate-50'
                         )}
                       >
@@ -484,13 +484,13 @@ export default function ProductPage() {
                 </div>
 
                 {formError && (
-                  <p className="text-xs text-[#8B1010] font-medium">{formError}</p>
+                  <p className="text-xs font-medium" style={{ color: '#ec2c24' }}>{formError}</p>
                 )}
 
                 <button
                   type="submit"
                   className="w-full h-11 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                  style={{ background: '#8B1010' }}
+                  style={{ background: '#ec2c24' }}
                 >
                   <Send size={15} />
                   Send Enquiry

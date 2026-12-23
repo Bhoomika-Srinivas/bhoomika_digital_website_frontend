@@ -8,24 +8,32 @@
 
 // ── Color palette ─────────────────────────────────────────────────────────────
 export const colors = {
-  primary:   '#4338CA',
-  primaryHover: '#3730A3',
-  accent:    '#F97316',
-  accentHover: '#EA6C0B',
+  primary:      '#682c1d',
+  primaryHover: '#4f1f12',
 
-  background: '#FFFFFF',
-  foreground: '#0F172A',
+  secondary:      '#325850',
+  secondaryHover: '#264840',
 
-  muted:          '#F8FAFC',
-  mutedForeground:'#64748B',
+  accent:      '#dca87c',
+  accentHover: '#bf9168',
 
-  border:  '#E2E8F0',
-  input:   '#E2E8F0',
-  ring:    '#4338CA',
+  cta:      '#ec2c24',
+  ctaHover: '#a32c21',
 
-  destructive: '#EF4444',
-  success:     '#16A34A',
-  warning:     '#F59E0B',
+  background: '#F8F6F2',
+  foreground: '#2a1710',
+
+  muted:          '#f5f2ed',
+  mutedForeground:'#6b5c54',
+
+  surface:  '#ffffff',
+  border:   '#c4bfa9',
+  input:    '#e0d8cf',
+  ring:     '#682c1d',
+
+  destructive: '#ec2c24',
+  success:     '#325850',
+  warning:     '#dca87c',
 } as const;
 
 // ── Radius scale ──────────────────────────────────────────────────────────────

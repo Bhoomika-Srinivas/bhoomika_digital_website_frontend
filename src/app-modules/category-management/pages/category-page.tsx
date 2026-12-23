@@ -63,7 +63,7 @@ export default function CategoryPage() {
       {/* ── Category hero — navy left + cover image right ────────── */}
       <div
         className="relative overflow-hidden"
-        style={{ background: '#13273F', minHeight: '320px' }}
+        style={{ background: '#682c1d', minHeight: '320px' }}
       >
         {/* Right: category cover image, fades left into navy */}
         <motion.div
@@ -81,7 +81,7 @@ export default function CategoryPage() {
           <div
             className="absolute inset-0"
             style={{
-              background: 'linear-gradient(to right, #13273F 0%, rgba(19,39,63,0.88) 22%, rgba(19,39,63,0.45) 48%, rgba(19,39,63,0.08) 72%, transparent 88%)',
+              background: 'linear-gradient(to right, #682c1d 0%, rgba(104,44,29,0.88) 22%, rgba(104,44,29,0.45) 48%, rgba(104,44,29,0.08) 72%, transparent 88%)',
             }}
           />
         </motion.div>
@@ -119,7 +119,7 @@ export default function CategoryPage() {
               <Link
                 to="/contact"
                 className="shrink-0 inline-flex items-center h-9 px-5 text-xs font-semibold rounded-full transition-opacity hover:opacity-90"
-                style={{ background: '#8B1010', color: '#fff' }}
+                style={{ background: '#ec2c24', color: '#fff' }}
               >
                 Get a Quote
               </Link>

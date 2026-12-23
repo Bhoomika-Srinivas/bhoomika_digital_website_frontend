@@ -5,13 +5,13 @@ import { ArrowRight, ArrowDown } from 'lucide-react';
 
 // ── Color system ───────────────────────────────────────────────────────────────
 const C = {
-  bg:     '#02152f',
-  card:   '#081B38',
-  border: 'rgba(255,255,255,0.05)',
-  red:    '#C1121F',
-  cream:  '#F5F1EB',
-  gold:   '#B89A5A',
-  muted:  'rgba(244,240,232,0.45)',
+  bg:     '#682c1d',
+  card:   '#3d1a11',
+  border: 'rgba(255,255,255,0.06)',
+  red:    '#ec2c24',
+  cream:  '#F8F6F2',
+  gold:   '#dca87c',
+  muted:  'rgba(248,246,242,0.45)',
 };
 
 // ── Data ──────────────────────────────────────────────────────────────────────
@@ -68,12 +68,12 @@ const JOURNEYS = [
 ];
 
 const GALLERY_IMAGES = [
-  { src: 'https://loremflickr.com/1200/800/printing,press,production,inkjet?lock=200', alt: 'Production floor', wide: true },
-  { src: 'https://loremflickr.com/600/800/business-card,luxury,premium,print?lock=201', alt: 'Premium business cards', wide: false },
-  { src: 'https://loremflickr.com/600/800/office,signage,acrylic,brand?lock=202', alt: 'Office signage', wide: false },
-  { src: 'https://loremflickr.com/1200/800/event,backdrop,exhibition,banner?lock=203', alt: 'Event backdrop', wide: true },
-  { src: 'https://loremflickr.com/600/800/glow,sign,neon,store,retail?lock=204', alt: 'Glow boards', wide: false },
-  { src: 'https://loremflickr.com/600/800/brochure,marketing,print,fold?lock=205', alt: 'Brochures', wide: false },
+  { src: 'https://loremflickr.com/1200/800/printing,press,production,inkjet?lock=200', alt: 'Production floor',       label: 'Production Floor',       category: 'FACILITY',   wide: true },
+  { src: 'https://loremflickr.com/600/800/business-card,luxury,premium,print?lock=201', alt: 'Premium business cards', label: 'Business Card Suite',    category: 'STATIONERY', wide: false },
+  { src: 'https://loremflickr.com/600/800/office,signage,acrylic,brand?lock=202', alt: 'Office signage',               label: 'Corporate Signage',      category: 'BRANDING',   wide: false },
+  { src: 'https://loremflickr.com/1200/800/event,backdrop,exhibition,banner?lock=203', alt: 'Event backdrop',           label: 'Event Backdrop Install', category: 'EVENTS',     wide: true },
+  { src: 'https://loremflickr.com/600/800/glow,sign,neon,store,retail?lock=204', alt: 'Glow boards',                   label: 'LED Glow Board',         category: 'SIGNAGE',    wide: false },
+  { src: 'https://loremflickr.com/600/800/brochure,marketing,print,fold?lock=205', alt: 'Brochures',                   label: 'Campaign Brochures',     category: 'MARKETING',  wide: false },
 ];
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -96,12 +96,12 @@ export default function SolutionsPage() {
       <section ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden flex items-center">
 
         <motion.div className="absolute inset-0" style={{ y: heroY }}>
-          <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 80% 20%, rgba(193,18,31,0.08), transparent 40%), #02152f' }} />
+          <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 80% 20%, rgba(236,44,36,0.10), transparent 40%), #682c1d' }} />
           {/* Subtle depth orbs — navy family only */}
           <div className="absolute w-[600px] h-[600px] rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(15,39,71,0.7) 0%, transparent 70%)', right: '-120px', top: '-120px' }} />
+            style={{ background: 'radial-gradient(circle, rgba(61,26,17,0.7) 0%, transparent 70%)', right: '-120px', top: '-120px' }} />
           <div className="absolute w-[400px] h-[400px] rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(161,18,23,0.08) 0%, transparent 70%)', left: '10%', bottom: '-60px' }} />
+            style={{ background: 'radial-gradient(circle, rgba(236,44,36,0.08) 0%, transparent 70%)', left: '10%', bottom: '-60px' }} />
         </motion.div>
 
         {/* Giant PRINT watermark */}
@@ -206,6 +206,33 @@ export default function SolutionsPage() {
       </section>
 
       {/* ══════════════════════════════════════════════════
+          STATS STRIP
+      ══════════════════════════════════════════════════ */}
+      <section style={{ background: C.cream, borderBottom: '1px solid rgba(104,44,29,0.10)' }}>
+        <div className="max-w-[1280px] mx-auto px-5 md:px-16 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { num: '500+',    label: 'Businesses Served' },
+              { num: '50,000+', label: 'Orders Delivered' },
+              { num: '6',       label: 'Product Categories' },
+              { num: '4.9★',    label: 'Average Rating' },
+            ].map((s, i) => (
+              <motion.div key={s.label}
+                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }}>
+                <p style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 700, color: C.bg, letterSpacing: '-0.03em', lineHeight: 1 }}>
+                  {s.num}
+                </p>
+                <p className="mt-1.5" style={{ fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#8a6a5a', fontFamily: 'Inter, sans-serif', fontWeight: 600 }}>
+                  {s.label}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════
           CHOOSE YOUR PATH — numbered journeys
       ══════════════════════════════════════════════════ */}
       <section id="journeys" className="py-[120px] px-5 md:px-16 max-w-[1280px] mx-auto">
@@ -237,12 +264,12 @@ export default function SolutionsPage() {
               <Link to={j.to}
                 className="group flex flex-col h-full p-8 transition-all duration-300 hover:-translate-y-1.5"
                 style={{
-                  background: '#081B38',
-                  border: '1px solid rgba(255,255,255,0.05)',
+                  background: '#2a1710',
+                  border: '1px solid rgba(255,255,255,0.06)',
                   borderRadius: '16px',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = '#C1121F')}
-                onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)')}
+                onMouseEnter={e => (e.currentTarget.style.borderColor = C.gold)}
+                onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)')}
               >
                 {/* Number */}
                 <span className="block mb-6 transition-colors duration-200 group-hover:opacity-100"
@@ -289,7 +316,7 @@ export default function SolutionsPage() {
       {/* ══════════════════════════════════════════════════
           GALLERY — dark gradient, red as accent only
       ══════════════════════════════════════════════════ */}
-      <section style={{ background: '#F5F1EB' }} className="py-[120px]">
+      <section style={{ background: '#F8F6F2' }} className="py-[120px]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-16">
 
           <div className="mb-20">
@@ -298,7 +325,7 @@ export default function SolutionsPage() {
               initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               Our Work
             </motion.span>
-            <motion.h2 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 'clamp(28px,3vw,40px)', fontWeight: 700, color: '#02152F', letterSpacing: '-0.02em' }}
+            <motion.h2 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 'clamp(28px,3vw,40px)', fontWeight: 700, color: '#2a1710', letterSpacing: '-0.02em' }}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
               See It In Print
             </motion.h2>
@@ -307,14 +334,26 @@ export default function SolutionsPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
             {GALLERY_IMAGES.map((img, idx) => (
               <motion.div key={idx}
-                className={`overflow-hidden rounded-xl${img.wide ? ' col-span-2' : ''}`}
+                className={`group relative overflow-hidden rounded-xl cursor-pointer${img.wide ? ' col-span-2' : ''}`}
                 initial={{ opacity: 0, scale: 0.94 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.7, delay: idx * 0.09, ease: [0.25, 0.1, 0.25, 1] }}>
                 <div className={`overflow-hidden${img.wide ? ' aspect-[16/9]' : ' aspect-[4/3]'}`}>
                   <img src={img.src} alt={img.alt}
-                    className="w-full h-full object-cover hover:scale-[1.05] transition-transform duration-700" />
+                    className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-700" />
+                </div>
+                {/* Hover reveal overlay */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 md:p-6"
+                  style={{ background: 'linear-gradient(to top, rgba(42,23,16,0.85) 0%, rgba(42,23,16,0.20) 60%, transparent 100%)' }}>
+                  <motion.div initial={{ y: 8 }} whileHover={{ y: 0 }} transition={{ duration: 0.25 }}>
+                    <span style={{ fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(220,168,124,0.90)', fontFamily: 'Inter, sans-serif', fontWeight: 700, textTransform: 'uppercase' }}>
+                      {img.category}
+                    </span>
+                    <p style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 'clamp(14px, 1.5vw, 18px)', fontWeight: 700, color: '#F8F6F2', lineHeight: 1.2, marginTop: '4px' }}>
+                      {img.label}
+                    </p>
+                  </motion.div>
                 </div>
               </motion.div>
             ))}
@@ -325,7 +364,7 @@ export default function SolutionsPage() {
       {/* ══════════════════════════════════════════════════
           WATCH THE CRAFT — videos
       ══════════════════════════════════════════════════ */}
-      <section className="py-[120px] px-5 md:px-16" style={{ background: '#02152F' }}>
+      <section className="py-[120px] px-5 md:px-16" style={{ background: '#3d1a11' }}>
         <div className="max-w-[1280px] mx-auto">
         <div className="mb-20">
           <motion.span className="block mb-3"
@@ -380,18 +419,18 @@ export default function SolutionsPage() {
       {/* ══════════════════════════════════════════════════
           CTA — cream, hits hard
       ══════════════════════════════════════════════════ */}
-      <section className="py-[120px] px-5 md:px-16" style={{ background: '#F5F1EB' }}>
+      <section className="py-[120px] px-5 md:px-16" style={{ background: '#F8F6F2' }}>
         <div className="max-w-[1280px] mx-auto text-center">
           <motion.span className="block mb-4"
             style={{ fontSize: '11px', letterSpacing: '0.1em', color: '#C1121F', fontFamily: 'Inter, sans-serif', fontWeight: 600, textTransform: 'uppercase' }}
             initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             Get Started
           </motion.span>
-          <motion.h2 className="mb-4" style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 'clamp(32px,4vw,52px)', fontWeight: 700, color: '#02152F', letterSpacing: '-0.02em' }}
+          <motion.h2 className="mb-4" style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 'clamp(32px,4vw,52px)', fontWeight: 700, color: '#2a1710', letterSpacing: '-0.02em' }}
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
             Not sure where to start?
           </motion.h2>
-          <motion.p className="mb-10 max-w-xl mx-auto" style={{ fontSize: '18px', color: 'rgba(2,21,47,0.6)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}
+          <motion.p className="mb-10 max-w-xl mx-auto" style={{ fontSize: '18px', color: 'rgba(42,23,16,0.6)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.18 }}>
             Let's find the right solution together.
           </motion.p>

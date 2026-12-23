@@ -5,6 +5,8 @@ import CategoryPage from '@/app-modules/category-management/pages/category-page'
 import ProductPage from '@/app-modules/product-management/pages/product-page';
 import SolutionsPage from '@/app-modules/solutions-management/pages/solutions-page';
 import ProductsPage from '@/app-modules/products-management/pages/products-page';
+import AboutPage from '@/app-modules/about-management/pages/about-page';
+import ContactPage from '@/app-modules/contact-management/pages/contact-page';
 
 export const router = createBrowserRouter([
   {
@@ -19,8 +21,8 @@ export const router = createBrowserRouter([
       { path: 'cart',      element: <ComingSoon title="Your Cart" /> },
       { path: 'checkout',  element: <ComingSoon title="Checkout" /> },
       { path: 'orders',    element: <ComingSoon title="My Orders" /> },
-      { path: 'about',     element: <ComingSoon title="About Us" /> },
-      { path: 'contact',   element: <ComingSoon title="Contact Us" /> },
+      { path: 'about',     element: <AboutPage /> },
+      { path: 'contact',   element: <ContactPage /> },
       { path: '*',         element: <ComingSoon title="Page Not Found" /> },
     ],
   },

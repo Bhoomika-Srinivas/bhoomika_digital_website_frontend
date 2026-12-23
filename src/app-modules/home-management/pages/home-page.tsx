@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Building2, Truck, Star, MoveRight, ArrowRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
@@ -105,7 +105,6 @@ const WHY_FEATURES = [
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
-  const reduceMotion = useReducedMotion();
 
   return (
     <div className="bg-background text-on-surface">
@@ -113,147 +112,152 @@ export default function HomePage() {
       <LogoIntro />
 
       {/* ══════════════════════════════════════════════════
-          HERO — split layout: text left, video right
+          HERO — full-width grid, text left / video right
+          Video right-column breaks to viewport edge.
+          Gradient on video left-edge merges both halves.
       ══════════════════════════════════════════════════ */}
       <section
-        className="relative"
         style={{
-          background: '#f0ece4',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E")`,
+          display:             'grid',
+          gridTemplateColumns: '42fr 58fr',
+          minHeight:           '90vh',
+          background:          '#F8F6F2',
+          backgroundImage:     `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E")`,
         }}
       >
-        <div className="max-w-[1280px] mx-auto px-5 md:px-16 pt-12 md:pt-16 pb-6 md:pb-8 min-h-[88vh] flex items-center">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center w-full">
 
-            {/* ── Left: text content ── */}
-            <div>
-              <motion.h1
-                className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6"
-                style={{ color: '#13273F' }}
-                initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                Print.{' '}
-                <em style={{ fontStyle: 'italic', color: '#8B1010' }}>Brand.</em>{' '}
-                Ad.{' '}
-                Event.
-              </motion.h1>
+        {/* ── Left: text — dynamically padded to stay aligned with
+            the global max-w-[1280px] grid across all viewports       ── */}
+        <div
+          style={{
+            display:       'flex',
+            alignItems:    'center',
+            // left pad = half of remaining space when viewport ≥ 1280px
+            paddingLeft:   'max(60px, calc(50vw - 560px))',
+            paddingRight:  'clamp(2rem, 5vw, 5rem)',
+            paddingTop:    '4rem',
+            paddingBottom: '4rem',
+          }}
+        >
+          <div style={{ maxWidth: 560, width: '100%' }}>
 
-              <motion.p
-                className="font-body-lg text-body-lg mb-10 max-w-md"
-                style={{ color: '#4a5568' }}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                Premium printing and branding solutions for businesses across India.
-              </motion.p>
-
-              <motion.div
-                className="flex flex-col sm:flex-row gap-4 mb-14"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.28, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center px-8 py-4 font-button text-button text-white rounded-full transition-opacity hover:opacity-90"
-                  style={{ background: '#8B1010' }}
-                >
-                  Get a Custom Quote
-                </Link>
-                <Link
-                  to="/products"
-                  className="inline-flex items-center justify-center px-8 py-4 font-button text-button rounded-full border transition-colors hover:bg-black/5"
-                  style={{ border: '1.5px solid #13273F', color: '#13273F' }}
-                >
-                  Explore Products
-                </Link>
-              </motion.div>
-
-              {/* Trust indicators */}
-              <motion.div
-                className="flex flex-wrap gap-6 md:gap-8"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.5 }}
-              >
-                <div className="flex items-center gap-2">
-                  <Building2 size={14} style={{ color: '#13273F' }} />
-                  <span className="font-label-caps text-label-caps" style={{ color: '#13273F', opacity: 0.6 }}>500+ BUSINESSES SERVED</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Truck size={14} style={{ color: '#13273F' }} />
-                  <span className="font-label-caps text-label-caps" style={{ color: '#13273F', opacity: 0.6 }}>50,000+ ORDERS DELIVERED</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Star size={14} style={{ color: '#13273F' }} fill="#13273F" />
-                  <span className="font-label-caps text-label-caps" style={{ color: '#13273F', opacity: 0.6 }}>4.9 RATING</span>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* ── Right: video card ── */}
-            <motion.div
-              initial={{ opacity: 0, x: 32 }}
-              animate={reduceMotion
-                ? { opacity: 1, x: 0 }
-                : { opacity: 1, x: 0, y: [0, -10, 0] }
-              }
-              transition={reduceMotion
-                ? { duration: 0.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }
-                : {
-                    opacity: { duration: 0.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] },
-                    x:       { duration: 0.9, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] },
-                    y:       { duration: 4, delay: 1.1, ease: 'easeInOut', repeat: Infinity, repeatType: 'loop' },
-                  }
-              }
-              className="relative"
-              style={{
-                rotate: '-1deg',
-                scale: 1.1,
-                marginTop: '-40px',
-                marginBottom: '-60px',
-                zIndex: 10,
-              }}
+            <motion.p
+              className="font-label-caps text-label-caps mb-4 uppercase tracking-widest"
+              style={{ color: '#682c1d' }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <motion.div
-                className="overflow-hidden"
-                style={{
-                  borderRadius: '28px',
-                  boxShadow: '0 12px 48px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.5)',
-                }}
-                whileHover={{
-                  scale: 1.025,
-                  y: -6,
-                  boxShadow: '0 24px 72px rgba(0,0,0,0.30), 0 8px 24px rgba(0,0,0,0.16), 0 0 0 1px rgba(255,255,255,0.65)',
-                  transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
-                }}
+              Premium Print · Branding · Advertising
+            </motion.p>
+
+            <motion.h1
+              className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6"
+              style={{ color: '#2a1710' }}
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.08, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              Print.{' '}
+              <em style={{ fontStyle: 'italic', color: '#682c1d' }}>Brand.</em>{' '}
+              Ad.{' '}
+              Event.
+            </motion.h1>
+
+            <motion.p
+              className="font-body-lg text-body-lg mb-10 max-w-md"
+              style={{ color: '#6b5c54' }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.18, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              Premium printing and branding solutions for businesses across India.
+            </motion.p>
+
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 mb-14"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.30, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center px-8 py-4 font-button text-button text-white rounded-full transition-opacity hover:opacity-90"
+                style={{ background: '#ec2c24' }}
               >
-                <video
-                  className="w-full h-full object-cover"
-                  style={{ aspectRatio: '16/10', display: 'block' }}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="none"
-                  poster="https://loremflickr.com/1280/720/printing,branding?lock=20"
-                >
-                  <source src="/hero.mp4" type="video/mp4" />
-                </video>
-              </motion.div>
+                Get a Custom Quote
+              </Link>
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center px-8 py-4 font-button text-button rounded-full border transition-colors"
+                style={{ border: '1.5px solid #682c1d', color: '#682c1d' }}
+                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(104,44,29,0.06)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+              >
+                Explore Products
+              </Link>
+            </motion.div>
+
+            {/* Trust indicators */}
+            <motion.div
+              className="flex flex-wrap gap-6 md:gap-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.5 }}
+            >
+              <div className="flex items-center gap-2">
+                <Building2 size={14} style={{ color: '#8a6a5a' }} />
+                <span className="font-label-caps text-label-caps" style={{ color: '#8a6a5a' }}>500+ BUSINESSES SERVED</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Truck size={14} style={{ color: '#8a6a5a' }} />
+                <span className="font-label-caps text-label-caps" style={{ color: '#8a6a5a' }}>50,000+ ORDERS DELIVERED</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Star size={14} style={{ color: '#8a6a5a' }} fill="#8a6a5a" />
+                <span className="font-label-caps text-label-caps" style={{ color: '#8a6a5a' }}>4.9 RATING</span>
+              </div>
             </motion.div>
 
           </div>
         </div>
+
+        {/* ── Right: video — sharp edges, fills full column height ── */}
+        <motion.div
+          style={{ position: 'relative', overflow: 'hidden' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.1, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          {/* Video — autoplay, muted, loop, no controls */}
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{
+              position:        'absolute',
+              inset:           0,
+              width:           '100%',
+              height:          '100%',
+              objectFit:       'cover',
+              objectPosition:  'center 20%',
+              display:         'block',
+              maskImage:       'linear-gradient(to right, transparent 0%, black 15%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%)',
+            }}
+          >
+            <source src="/Hero_Animation.mp4" type="video/mp4" />
+          </video>
+
+        </motion.div>
+
       </section>
 
       {/* ══════════════════════════════════════════════════
           SHOP BY SOLUTION — 120px above, 80px title gap
       ══════════════════════════════════════════════════ */}
-      <section className="bg-white px-5 md:px-16 py-16 md:py-20 max-w-[1280px] mx-auto relative" style={{ zIndex: 0 }}>
+      <section className="px-5 md:px-16 py-16 md:py-20 max-w-[1280px] mx-auto relative" style={{ zIndex: 0 }}>
 
         <div className="mb-10 flex justify-between items-end">
           <div>
@@ -275,7 +279,7 @@ export default function HomePage() {
           {SOLUTION_CATEGORIES.map((cat) => (
             <Link key={cat.title} to={cat.to} className="group cursor-pointer flex flex-col">
               {/* Display-case card — matches product card style */}
-              <div className="bg-[#f5f5f5] rounded-xl overflow-hidden aspect-square flex items-center justify-center p-6 group-hover:shadow-[0_6px_28px_rgba(0,0,0,0.11)] transition-shadow duration-300">
+              <div className="bg-white rounded-xl overflow-hidden aspect-square flex items-center justify-center p-6 border border-transparent group-hover:border-[#dca87c] group-hover:shadow-[0_6px_28px_rgba(0,0,0,0.09)] transition-all duration-300">
                 <img
                   src={cat.img}
                   alt={cat.title}
@@ -283,10 +287,10 @@ export default function HomePage() {
                 />
               </div>
               <div className="pt-4 text-center">
-                <h3 className="font-semibold text-[15px] text-slate-900 leading-snug group-hover:text-secondary transition-colors duration-200">
+                <h3 className="font-semibold text-[15px] leading-snug transition-colors duration-200" style={{ color: '#2a1710' }}>
                   {cat.title}
                 </h3>
-                <p className="text-[13px] text-slate-400 mt-1">Browse category</p>
+                <p className="text-[13px] mt-1" style={{ color: '#6b5c54' }}>Browse category</p>
               </div>
             </Link>
           ))}
@@ -412,23 +416,28 @@ export default function HomePage() {
       {/* ══════════════════════════════════════════════════
           WHY BHOOMIKA — 2×2, room to breathe
       ══════════════════════════════════════════════════ */}
-      <section className="px-5 md:px-16 py-16 md:py-20 max-w-[1280px] mx-auto">
+      <section className="py-16 md:py-20" style={{ background: '#325850' }}>
+        <div className="px-5 md:px-16 max-w-[1280px] mx-auto">
 
-        <div className="mb-10">
-          <span className="font-label-caps text-label-caps text-secondary mb-3 block uppercase">Why Us</span>
-          <h2 className="font-headline-md text-headline-md text-primary">Built for serious brands</h2>
-        </div>
+          <div className="mb-10">
+            <span className="font-label-caps text-label-caps mb-3 block uppercase" style={{ color: '#dca87c' }}>Why Us</span>
+            <h2 className="font-headline-md text-headline-md" style={{ color: '#ffffff' }}>Built for serious brands</h2>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {WHY_FEATURES.map((f) => (
-            <div
-              key={f.title}
-              className="p-10 border border-soft-separator hover:border-primary transition-colors"
-            >
-              <h3 className="font-headline-sm text-headline-sm text-primary mb-4">{f.title}</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant">{f.desc}</p>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {WHY_FEATURES.map((f) => (
+              <div
+                key={f.title}
+                className="p-10 border transition-colors"
+                style={{ borderColor: 'rgba(255,255,255,0.15)' }}
+                onMouseEnter={e => (e.currentTarget.style.borderColor = '#dca87c')}
+                onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)')}
+              >
+                <h3 className="font-headline-sm text-headline-sm mb-4" style={{ color: '#ffffff' }}>{f.title}</h3>
+                <p className="font-body-md text-body-md" style={{ color: 'rgba(255,255,255,0.70)' }}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -502,7 +511,8 @@ export default function HomePage() {
             </p>
             <Link
               to="/contact"
-              className="bg-primary text-on-primary px-12 py-5 font-button text-button hover:opacity-90 transition-all inline-block"
+              className="text-white px-12 py-5 font-button text-button hover:opacity-90 transition-all inline-block"
+              style={{ background: '#ec2c24' }}
             >
               Request Enterprise Quote
             </Link>

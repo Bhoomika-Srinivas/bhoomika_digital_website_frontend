@@ -6,48 +6,50 @@
 
 /* ── Color tokens (these DO work in @theme) ──────────────────── */
 @theme {
-  /* Pantone palette roles in dark mode:
-     Mystic Navy  #13273F  → primary brand / deep surfaces
-     Deep Red #8B1010 → CTA buttons / deep accent
-     Mother of Pearl #E6EAC9 → warm white / headings
-     Red Inferno  #4E0000  → destructive / bold accent
-     Moss Green   #7B8C3E  → outline / subtle tag colour
+  /* Palette roles — warm industrial:
+     Deep Brownish-Red  #682c1d → primary brand / navbar / dark overlays (60%)
+     Warm Taupe         #c4bfa9 → muted surfaces / borders             (60%)
+     Amber              #dca87c → accents / hover borders / stats      (30%)
+     Amber Dim          #bf9168 → accent hover states                  (30%)
+     Bright Red         #ec2c24 → CTA buttons only                     (10%)
+     Forest Green       #325850 → trust / Why-Us sections
+     Off-White          #F8F6F2 → page background / card fills
   */
-  --color-primary:                  #8B1010;
+  --color-primary:                  #682c1d;
   --color-primary-foreground:       #ffffff;
   --color-on-primary:               #ffffff;
-  --color-secondary:                #13273F;
-  --color-secondary-foreground:     #E6EAC9;
-  --color-on-secondary:             #E6EAC9;
-  --color-secondary-container:      #1E2F45;
-  --color-on-secondary-container:   #E6EAC9;
-  --color-secondary-fixed-dim:      #2A3E57;
-  --color-background:               #0F1014;
-  --color-surface:                  #16191F;
-  --color-on-surface:               #E6EAC9;
-  --color-on-surface-variant:       #9A8E80;
-  --color-surface-container:        #1E2128;
-  --color-surface-container-low:    #1A1D24;
-  --color-surface-container-lowest: #0F1014;
-  --color-paper-white:              #E6EAC9;
-  --color-soft-separator:           #2A2D35;
-  --color-outline:                  #7B8C3E;
-  --color-outline-variant:          #3A3D45;
+  --color-secondary:                #325850;
+  --color-secondary-foreground:     #ffffff;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #3d6b61;
+  --color-on-secondary-container:   #ffffff;
+  --color-secondary-fixed-dim:      #4a7d72;
+  --color-background:               #F8F6F2;
+  --color-surface:                  #ffffff;
+  --color-on-surface:               #2a1710;
+  --color-on-surface-variant:       #6b5c54;
+  --color-surface-container:        #f0ebe3;
+  --color-surface-container-low:    #f5f2ed;
+  --color-surface-container-lowest: #F8F6F2;
+  --color-paper-white:              #F8F6F2;
+  --color-soft-separator:           #e0d8cf;
+  --color-outline:                  #dca87c;
+  --color-outline-variant:          #ede0d1;
   /* shadcn/ui compat */
-  --color-foreground:               #E6EAC9;
-  --color-card:                     #1E2128;
-  --color-card-foreground:          #E6EAC9;
-  --color-popover:                  #1E2128;
-  --color-popover-foreground:       #E6EAC9;
-  --color-muted:                    #1A1D24;
-  --color-muted-foreground:         #9A8E80;
-  --color-accent:                   #8B1010;
-  --color-accent-foreground:        #ffffff;
-  --color-destructive:              #4E0000;
+  --color-foreground:               #2a1710;
+  --color-card:                     #ffffff;
+  --color-card-foreground:          #2a1710;
+  --color-popover:                  #ffffff;
+  --color-popover-foreground:       #2a1710;
+  --color-muted:                    #f5f2ed;
+  --color-muted-foreground:         #6b5c54;
+  --color-accent:                   #dca87c;
+  --color-accent-foreground:        #2a1710;
+  --color-destructive:              #ec2c24;
   --color-destructive-foreground:   #ffffff;
-  --color-border:                   #2A2D35;
-  --color-input:                    #2A2D35;
-  --color-ring:                     #8B1010;
+  --color-border:                   #c4bfa9;
+  --color-input:                    #e0d8cf;
+  --color-ring:                     #682c1d;
 }
 
 /* ── Custom utilities via @utility (supports md:, hover:, etc.) ─ */
@@ -169,14 +171,14 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #0F1014;
-    color: #E6EAC9;
+    background-color: #F8F6F2;
+    color: #2a1710;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #8B1010;
+    background-color: #682c1d;
     color: #ffffff;
   }
 }
