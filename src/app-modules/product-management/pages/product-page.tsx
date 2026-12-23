@@ -1,514 +1,133 @@
-import { useState, useMemo, useRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, Paperclip, ArrowLeft, X, CheckCircle, Send } from 'lucide-react';
-import { getProductBySlug } from '@/shared/data/products';
+import { useId, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ChevronRight, MessageCircle } from 'lucide-react';
+import { BrandPicker } from '@/components/brand/brand-picker';
+import { ProductPicture, ProductTile } from '@/components/products/product-tile';
+import { SITE, whatsappLink } from '@/config/site';
+import { NotFound } from '@/layout/not-found';
 import { getCategoryBySlug } from '@/shared/data/categories';
-import { cn } from '@/lib/utils';
+import { getProductBySlug, getProductsByCategory } from '@/shared/data/products';
+import type { Category, Product } from '@/shared/types/models';
+import { useBrand } from '@/store/brand-store';
+import { formatINR } from '@/utils';
 
-const SELECT =
-  'w-full h-11 pl-4 pr-10 border border-slate-200 rounded-xl text-sm text-slate-900 bg-white outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all cursor-pointer';
-
-const INPUT =
-  'w-full h-11 px-4 border border-slate-200 rounded-xl text-sm text-slate-900 bg-white outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all placeholder:text-slate-400';
-
-export default function ProductPage() {
-  const { categorySlug, productSlug } = useParams<{
-    categorySlug: string;
-    productSlug: string;
-  }>();
-  const navigate = useNavigate();
-
-  const product  = useMemo(() => getProductBySlug(productSlug ?? ''), [productSlug]);
-  const category = useMemo(() => getCategoryBySlug(categorySlug ?? ''), [categorySlug]);
-  const opts     = product?.options;
-
-  // Configuration state
-  const [selectedSize,     setSelectedSize]     = useState(opts?.sizes?.[0] ?? '');
-  const [selectedMaterial, setSelectedMaterial] = useState(opts?.materials?.[0] ?? '');
-  const [selectedFinish,   setSelectedFinish]   = useState(opts?.finishes?.[0] ?? '');
-  const [selectedPrintPos, setSelectedPrintPos] = useState(opts?.printPositions?.[0] ?? '');
-  const [selectedColor,    setSelectedColor]    = useState(opts?.colors?.[0] ?? '');
-  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>(() => {
-    const init: Record<string, string> = {};
-    if (opts?.variants) {
-      for (const [key, vals] of Object.entries(opts.variants)) init[key] = vals[0] ?? '';
-    }
-    return init;
-  });
-  const [quantity,       setQuantity]       = useState(opts?.quantities?.[0] ?? 1);
-  const [customNote,     setCustomNote]     = useState('');
-  const [designFileName, setDesignFileName] = useState('');
-  const [activeThumb,    setActiveThumb]    = useState(0);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // Modal state
-  const [showModal,       setShowModal]       = useState(false);
-  const [submitted,       setSubmitted]       = useState(false);
-  const [contactName,     setContactName]     = useState('');
-  const [contactCompany,  setContactCompany]  = useState('');
-  const [contactPhone,    setContactPhone]    = useState('');
-  const [contactEmail,    setContactEmail]    = useState('');
-  const [contactMethod,   setContactMethod]   = useState<'WhatsApp' | 'Phone Call' | 'Email'>('WhatsApp');
-  const [formError,       setFormError]       = useState('');
-
-  if (!product || !category) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-6">
-        <h1 className="text-2xl font-bold text-slate-900">Product not found</h1>
-        <Link to="/" className="text-sm font-semibold hover:underline underline-offset-4" style={{ color: '#682c1d' }}>
-          Return home
-        </Link>
+function Choice({ label, values, value, onChange }: { label: string; values: string[]; value: string; onChange: (v: string) => void }) {
+  const id = useId();
+  return (
+    <fieldset>
+      <legend className="mb-2.5 text-[15px] font-semibold">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {values.map((v) => (
+          <label key={v} className="cursor-pointer">
+            <input type="radio" name={id} checked={v === value} onChange={() => onChange(v)} className="peer sr-only" />
+            <span className="flex min-h-11 items-center rounded-md border-[1.5px] border-on-surface/25 bg-white px-4 text-[15px] font-medium hover:border-on-surface peer-checked:border-on-surface peer-checked:bg-on-surface peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-destructive">
+              {v}
+            </span>
+          </label>
+        ))}
       </div>
-    );
-  }
+    </fieldset>
+  );
+}
 
-  function handleSubmitQuote(e: React.FormEvent) {
-    e.preventDefault();
-    if (!contactName.trim() || !contactPhone.trim() || !contactEmail.trim()) {
-      setFormError('Please fill in your name, phone, and email.');
-      return;
-    }
-    setFormError('');
-    setSubmitted(true);
-  }
+function ProductDetails({ product, category }: { product: Product; category: Category }) {
+  const { options } = product;
+  const brand = useBrand((s) => s.name).trim();
 
-  const thumbLabels = ['Main view', 'Material', 'Finish', 'Size chart'];
+  const groups: [string, string[]][] = [
+    ['Size', options.sizes ?? []],
+    ['Material', options.materials ?? []],
+    ['Finish', options.finishes ?? []],
+    ['Print position', options.printPositions ?? []],
+    ['Colour', options.colors ?? []],
+    ...Object.entries(options.variants ?? {}),
+  ];
+  const choices = groups.filter(([, values]) => values.length > 0);
 
-  // Build summary rows for the quote panel
-  const summaryRows = [
-    { label: 'Product',  value: product.name },
-    selectedSize     && { label: 'Size',          value: selectedSize },
-    selectedMaterial && { label: 'Material',      value: selectedMaterial },
-    selectedFinish   && { label: 'Finish',         value: selectedFinish },
-    selectedPrintPos && { label: 'Print Position', value: selectedPrintPos },
-    selectedColor    && { label: 'Colour',         value: selectedColor },
-    ...Object.entries(selectedVariants).map(([k, v]) => v ? { label: k, value: v } : false),
-    { label: 'Quantity', value: `${quantity} pcs` },
-    designFileName   && { label: 'Artwork',        value: designFileName },
-    customNote.trim() && { label: 'Notes',         value: customNote.trim() },
-  ].filter(Boolean) as { label: string; value: string }[];
+  const [picked, setPicked] = useState<Record<string, string>>(() =>
+    Object.fromEntries(choices.map(([label, values]) => [label, values[0]]))
+  );
+  const [quantity, setQuantity] = useState(String(options.quantities[0] ?? 1));
+  const [note, setNote] = useState('');
+
+  const lines = [
+    'Hi Bhoomika Digital, I would like a quote.\n',
+    `Product: ${product.name}`,
+    ...choices.map(([label]) => `${label}: ${picked[label]}`),
+    `Quantity: ${quantity}`,
+  ];
+  if (brand) lines.push(`Business name: ${brand}`);
+  if (note.trim()) lines.push(`Notes: ${note.trim()}`);
+  const message = lines.join('\n');
+
+  const related = getProductsByCategory(category.slug).filter((p) => p.id !== product.id).slice(0, 4);
 
   return (
-    <div className="bg-white min-h-screen">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
+    <div className="wrap pb-20 pt-6 md:pt-8">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[15px] text-on-surface-variant">
+        <Link to="/products" className="underline-offset-4 hover:underline">Products</Link>
+        <ChevronRight size={14} aria-hidden />
+        <Link to={`/category/${category.slug}`} className="underline-offset-4 hover:underline">{category.name}</Link>
+      </nav>
 
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-xs text-slate-400 mb-8">
-          <Link to="/" className="hover:text-slate-700 transition-colors">Home</Link>
-          <ChevronRight size={12} />
-          <Link to={`/category/${categorySlug}`} className="hover:text-slate-700 transition-colors">
-            {category.name}
-          </Link>
-          <ChevronRight size={12} />
-          <span className="text-slate-700 font-medium">{product.name}</span>
-        </nav>
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="lg:sticky lg:top-[92px] lg:self-start">
+          <ProductPicture product={product} className="aspect-square rounded-lg lg:max-h-[calc(100svh-250px)] lg:w-full" />
+          <BrandPicker className="mt-6" />
+        </div>
 
-        <div className="flex flex-col lg:flex-row gap-12 xl:gap-16">
+        <div>
+          <h1 className="display-lg">{product.name}</h1>
+          <p className="mt-4 max-w-[54ch] text-[18px] leading-relaxed text-on-surface-variant">{product.description}</p>
+          <p className="mt-5 text-[18px]">
+            From <strong>{formatINR(product.basePrice)}</strong> {product.unit}. Your quotation depends on the options you choose.
+          </p>
 
-          {/* ── LEFT: Image gallery ─────────────────────── */}
-          <div className="lg:w-[44%] flex-shrink-0">
-            {/* Main image */}
-            <div className="relative aspect-[4/3] rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden flex items-center justify-center">
-              {product.image ? (
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-              ) : (
-                <>
-                  <svg className="w-full h-full absolute inset-0 opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <pattern id="lines-product" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                        <line x1="0" y1="0" x2="0" y2="16" stroke="#682c1d" strokeWidth="1.5" />
-                      </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#lines-product)" />
-                  </svg>
-                  <p className="relative text-sm font-medium text-slate-400 text-center px-8">
-                    {product.name}
-                    <br />
-                    <span className="text-xs font-normal text-slate-300">Product image coming soon</span>
-                  </p>
-                </>
-              )}
-              <div className="absolute bottom-3 left-3">
-                <span className="inline-block text-[10px] font-semibold bg-white/90 text-slate-500 px-2.5 py-1 rounded-full border border-slate-100 backdrop-blur-sm">
-                  {thumbLabels[activeThumb]}
-                </span>
-              </div>
-            </div>
-
-            {/* Thumbnail strip */}
-            <div className="flex gap-2.5 mt-3">
-              {thumbLabels.map((label, i) => (
-                <button
-                  key={label}
-                  onClick={() => setActiveThumb(i)}
-                  className={cn(
-                    'flex-1 h-16 rounded-xl border-2 transition-all text-xs font-medium bg-slate-50',
-                    activeThumb === i
-                      ? 'border-[#682c1d] text-[#682c1d] bg-slate-100'
-                      : 'border-slate-100 text-slate-400 hover:border-slate-200'
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {/* Feature bullets */}
-            <div className="mt-6 space-y-2">
-              {opts?.sizes && (
-                <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                  <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                  <span>Available sizes: {opts.sizes.join(', ')}</span>
-                </div>
-              )}
-              {opts?.materials && (
-                <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                  <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                  <span>Materials: {opts.materials.join(' · ')}</span>
-                </div>
-              )}
-              <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                <span>Custom quotation — pricing tailored to your specifications</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-sm text-slate-600">
-                <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: '#682c1d' }} />
-                <span>Minimum Order Quantity (MOQ): {opts?.quantities?.[0] ?? 1} pcs</span>
-              </div>
+          <div className="mt-9 space-y-7">
+            {choices.map(([label, values]) => (
+              <Choice key={label} label={label} values={values} value={picked[label]} onChange={(v) => setPicked((prev) => ({ ...prev, [label]: v }))} />
+            ))}
+            <Choice label="Quantity" values={options.quantities.map(String)} value={quantity} onChange={setQuantity} />
+            <div>
+              <label htmlFor="quote-note" className="mb-2.5 block text-[15px] font-semibold">Anything else? (optional)</label>
+              <textarea
+                id="quote-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)}
+                placeholder="Deadline, delivery place, exact quantity"
+                className="w-full rounded-md border-[1.5px] border-on-surface/25 bg-white px-4 py-3 text-[16px] placeholder:text-on-surface-variant"
+              />
             </div>
           </div>
 
-          {/* ── RIGHT: Configurator ─────────────────────── */}
-          <div className="flex-1">
-            {/* Header */}
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#682c1d' }}>
-              {category.name}
-            </p>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{product.name}</h1>
-            <p className="mt-3 text-slate-500 text-sm leading-relaxed max-w-lg">
-              {product.description}
-            </p>
-
-            <div className="mt-7 space-y-5">
-              {opts?.sizes && opts.sizes.length > 0 && (
-                <OptionRow label="Size">
-                  <select className={SELECT} value={selectedSize} onChange={(e) => setSelectedSize(e.target.value)}>
-                    {opts.sizes.map((s) => <option key={s}>{s}</option>)}
-                  </select>
-                </OptionRow>
-              )}
-
-              {opts?.materials && opts.materials.length > 0 && (
-                <OptionRow label="Material">
-                  <select className={SELECT} value={selectedMaterial} onChange={(e) => setSelectedMaterial(e.target.value)}>
-                    {opts.materials.map((m) => <option key={m}>{m}</option>)}
-                  </select>
-                </OptionRow>
-              )}
-
-              {opts?.finishes && opts.finishes.length > 0 && (
-                <OptionRow label="Finish">
-                  <select className={SELECT} value={selectedFinish} onChange={(e) => setSelectedFinish(e.target.value)}>
-                    {opts.finishes.map((f) => <option key={f}>{f}</option>)}
-                  </select>
-                </OptionRow>
-              )}
-
-              {opts?.printPositions && opts.printPositions.length > 0 && (
-                <OptionRow label="Print Position">
-                  <select className={SELECT} value={selectedPrintPos} onChange={(e) => setSelectedPrintPos(e.target.value)}>
-                    {opts.printPositions.map((p) => <option key={p}>{p}</option>)}
-                  </select>
-                </OptionRow>
-              )}
-
-              {opts?.colors && opts.colors.length > 0 && (
-                <OptionRow label="Colour">
-                  <select className={SELECT} value={selectedColor} onChange={(e) => setSelectedColor(e.target.value)}>
-                    {opts.colors.map((c) => <option key={c}>{c}</option>)}
-                  </select>
-                </OptionRow>
-              )}
-
-              {opts?.variants && Object.entries(opts.variants).map(([key, values]) => (
-                <OptionRow key={key} label={key}>
-                  <select
-                    className={SELECT}
-                    value={selectedVariants[key] ?? ''}
-                    onChange={(e) => setSelectedVariants((prev) => ({ ...prev, [key]: e.target.value }))}
-                  >
-                    {values.map((v) => <option key={v}>{v}</option>)}
-                  </select>
-                </OptionRow>
-              ))}
-
-              <OptionRow label="Quantity">
-                <select className={SELECT} value={quantity} onChange={(e) => setQuantity(Number(e.target.value))}>
-                  {opts?.quantities.map((q) => <option key={q} value={q}>{q} pcs</option>)}
-                </select>
-              </OptionRow>
-
-              {/* Artwork upload */}
-              <div className="pt-2">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-semibold text-slate-700">Upload Artwork</p>
-                  <span className="text-xs text-slate-400 font-medium">Optional</span>
-                </div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".pdf,.ai,.psd,.png,.jpg,.jpeg,.svg,.eps"
-                  onChange={(e) => { const f = e.target.files?.[0]; if (f) setDesignFileName(f.name); }}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className={cn(
-                    'w-full flex items-center gap-3 px-4 py-3.5 border-2 rounded-xl text-sm font-medium transition-all',
-                    designFileName
-                      ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                      : 'border-dashed border-slate-300 text-slate-600 hover:border-[#682c1d] hover:bg-slate-50'
-                  )}
-                >
-                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : ''} style={designFileName ? {} : { color: '#682c1d' }} />
-                  <span className="flex-1 text-left truncate">
-                    {designFileName ? designFileName : 'Click to upload your artwork file'}
-                  </span>
-                  {designFileName && <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />}
-                </button>
-                <p className="text-xs text-slate-400 mt-1.5">Accepted: PDF, AI, PSD, PNG, JPG, SVG, EPS</p>
-                <div className="mt-2.5 flex items-start gap-2 px-3 py-2.5 bg-slate-50 rounded-lg border border-slate-100">
-                  <span className="text-xs font-bold mt-px" style={{ color: '#682c1d' }}>✓</span>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    <span className="font-semibold text-slate-700">Don't have a design?</span> Our in-house design team can create one for you — just mention it in special instructions.
-                  </p>
-                </div>
-              </div>
-
-              {/* Special instructions */}
-              <div>
-                <p className="text-sm font-semibold text-slate-700 mb-2">Special Instructions</p>
-                <textarea
-                  value={customNote}
-                  onChange={(e) => setCustomNote(e.target.value)}
-                  rows={2}
-                  placeholder="e.g. Pantone 185 C for logo, bleed already included…"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#682c1d] focus:ring-2 focus:ring-[#682c1d]/10 transition-all resize-none"
-                />
-              </div>
+          <div className="mt-8 border-t border-on-surface/15 pt-7">
+            <div className="flex flex-wrap gap-3">
+              <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-red grow sm:grow-0">
+                <MessageCircle size={18} aria-hidden /> Request quote on WhatsApp
+              </a>
+              <a href={`tel:${SITE.phones[0].tel}`} className="btn btn-line grow sm:grow-0">Call {SITE.phones[0].label}</a>
             </div>
-
-            {/* ── Quote Summary Panel ────────────────── */}
-            <div className="mt-7 border border-slate-200 rounded-2xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-100" style={{ background: '#682c1d' }}>
-                <p className="text-xs font-bold uppercase tracking-widest text-white/70">
-                  Quote Summary
-                </p>
-              </div>
-              <div className="px-5 py-4 bg-slate-50 space-y-2.5">
-                {summaryRows.map(({ label, value }) => (
-                  <div key={label} className="flex items-start gap-3 text-sm">
-                    <span className="w-28 flex-shrink-0 text-slate-400 font-medium">{label}</span>
-                    <span className="text-slate-800 font-medium leading-snug">{value}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="px-5 py-4 border-t border-slate-100 bg-white flex flex-col gap-2.5">
-                <div className="mb-1">
-                  <p className="text-sm font-semibold text-slate-800 mb-0.5">Need pricing?</p>
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    Submit your requirements and our team will provide a customised quotation.
-                  </p>
-                  <p className="text-xs font-semibold mt-1" style={{ color: '#682c1d' }}>
-                    Response within 1 business day.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setShowModal(true)}
-                  className="w-full h-11 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#ec2c24' }}
-                >
-                  Request Quote
-                </button>
-                <button
-                  onClick={() => navigate(`/category/${categorySlug}`)}
-                  className="inline-flex items-center justify-center gap-1.5 h-9 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors"
-                >
-                  <ArrowLeft size={14} />
-                  Back to {category.name}
-                </button>
-              </div>
-            </div>
+            <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-on-surface-variant">
+              WhatsApp opens with your choices filled in. Attach your artwork in the chat, or ask our design team to create it.
+            </p>
           </div>
         </div>
       </div>
 
-      {/* ── Quote Request Modal ────────────────────────────────── */}
-      {showModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}
-          onClick={(e) => { if (e.target === e.currentTarget && !submitted) setShowModal(false); }}
-        >
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
-
-            {/* Modal header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest mb-0.5" style={{ color: '#682c1d' }}>
-                  {product.name}
-                </p>
-                <h2 className="text-lg font-bold text-slate-900">Request a Quote</h2>
-              </div>
-              {!submitted && (
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-                >
-                  <X size={18} />
-                </button>
-              )}
-            </div>
-
-            {submitted ? (
-              /* Success state */
-              <div className="px-6 py-10 text-center">
-                <div className="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
-                  <CheckCircle size={28} className="text-emerald-500" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Quote Request Submitted</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-1">
-                  Thank you for your enquiry. Our team will review your requirements and contact you with a customised quotation.
-                </p>
-                <p className="text-xs text-slate-400 mt-3 mb-7">
-                  Expected response time: <span className="font-semibold text-slate-600">within 1 business day</span>
-                </p>
-                <button
-                  onClick={() => { setShowModal(false); setSubmitted(false); }}
-                  className="h-10 px-6 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: '#682c1d' }}
-                >
-                  Done
-                </button>
-              </div>
-            ) : (
-              /* Contact form */
-              <form onSubmit={handleSubmitQuote} className="px-6 py-5 space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Full Name <span style={{ color: '#ec2c24' }}>*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={contactName}
-                    onChange={(e) => setContactName(e.target.value)}
-                    placeholder="Your name"
-                    className={INPUT}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Company Name <span className="text-slate-300 font-normal">(optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={contactCompany}
-                    onChange={(e) => setContactCompany(e.target.value)}
-                    placeholder="Your company"
-                    className={INPUT}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Phone Number <span style={{ color: '#ec2c24' }}>*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    value={contactPhone}
-                    onChange={(e) => setContactPhone(e.target.value)}
-                    placeholder="+91 98765 43210"
-                    className={INPUT}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Email Address <span style={{ color: '#ec2c24' }}>*</span>
-                  </label>
-                  <input
-                    type="email"
-                    value={contactEmail}
-                    onChange={(e) => setContactEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className={INPUT}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Preferred Contact Method
-                  </label>
-                  <div className="flex gap-3">
-                    {(['WhatsApp', 'Phone Call', 'Email'] as const).map((method) => (
-                      <button
-                        key={method}
-                        type="button"
-                        onClick={() => setContactMethod(method)}
-                        className={cn(
-                          'flex-1 h-9 rounded-xl text-xs font-semibold border transition-all',
-                          contactMethod === method
-                            ? 'border-[#682c1d] bg-[#682c1d] text-white'
-                            : 'border-slate-200 text-slate-500 hover:border-slate-300 hover:bg-slate-50'
-                        )}
-                      >
-                        {method}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Auto-included config summary */}
-                <div className="rounded-xl bg-slate-50 border border-slate-100 px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Your configuration</p>
-                  <div className="space-y-1">
-                    {summaryRows.map(({ label, value }) => (
-                      <div key={label} className="flex gap-2 text-xs text-slate-600">
-                        <span className="text-slate-400 w-24 flex-shrink-0">{label}</span>
-                        <span className="font-medium truncate">{value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {formError && (
-                  <p className="text-xs font-medium" style={{ color: '#ec2c24' }}>{formError}</p>
-                )}
-
-                <button
-                  type="submit"
-                  className="w-full h-11 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                  style={{ background: '#ec2c24' }}
-                >
-                  <Send size={15} />
-                  Send Enquiry
-                </button>
-              </form>
-            )}
-          </div>
+      <section className="mt-20 md:mt-28">
+        <h2 className="display-md mb-6">More in {category.name}</h2>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-5">
+          {related.map((p) => <ProductTile key={p.id} product={p} />)}
         </div>
-      )}
+      </section>
     </div>
   );
 }
 
-function OptionRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-5">
-      <label className="w-32 flex-shrink-0 text-sm font-semibold text-slate-700">{label}</label>
-      <div className="flex-1">{children}</div>
-    </div>
-  );
+export default function ProductPage() {
+  const { categorySlug = '', productSlug = '' } = useParams<{ categorySlug: string; productSlug: string }>();
+  const category = getCategoryBySlug(categorySlug);
+  const product = getProductBySlug(productSlug, categorySlug);
+  if (!product || !category) return <NotFound />;
+
+  // The key resets the chosen options when moving between products.
+  return <ProductDetails key={product.id} product={product} category={category} />;
 }
