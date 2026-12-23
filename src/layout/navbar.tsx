@@ -32,7 +32,7 @@ const PRODUCTS_MEGA: ProductCat[] = [
   {
     icon: MapPin,
     title: 'Shop & Exterior Signage',
-    to: '/category/signage-glow-boards',
+    to: '/category/signage-glow',
     items: ['3D LED Acrylic Boards', 'Backlit Glow Sign Boards', 'Lollipop Signboards', 'Flex & Sunboard Signs'],
   },
   {
@@ -44,7 +44,7 @@ const PRODUCTS_MEGA: ProductCat[] = [
   {
     icon: Briefcase,
     title: 'Corporate Space',
-    to: '/category/corporate-office-branding',
+    to: '/category/corporate-branding',
     items: ['Frosted & One-Way Vision Films', 'Vinyl Wallpapers & Floor Graphics', 'Acrylic Name Boards', 'Aluminium Clip-on Frames'],
   },
   {
@@ -56,7 +56,7 @@ const PRODUCTS_MEGA: ProductCat[] = [
   {
     icon: Layers,
     title: 'Large Format & Wall Decor',
-    to: '/category/signage-glow-boards',
+    to: '/category/photo-wall-decor',
     items: ['Canvas, Vinyl & Flex Printing', 'Self-Adhesive & Fabric Prints', 'Acrylic & Photo Frames', 'Acrylic Wall Clocks'],
   },
 ];
@@ -128,7 +128,7 @@ export default function Navbar() {
               onClick={() => { navigate('/products'); setActiveMenu(null); }}
               onFocus={() => setActiveMenu('products')}
             >
-              Product
+              Products
               <ChevronDown
                 size={11}
                 style={{ marginTop: 1, transition: 'transform 0.2s' }}
@@ -297,14 +297,14 @@ export default function Navbar() {
               Bhoomika Digital
             </span>
           </Link>
-          <button onClick={() => setDrawerOpen(false)} className="p-1" style={{ color: '#5a3020' }}>
+          <button onClick={() => setDrawerOpen(false)} className="p-1" style={{ color: '#5a3020' }} aria-label="Close menu">
             <X size={20} />
           </button>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
           {[
-            { label: 'Products',  to: '/category/business-stationery' },
+            { label: 'Products',  to: '/products' },
             { label: 'Portfolio', to: '/solutions' },
             { label: 'About',     to: '/about' },
             { label: 'Contact Us', to: '/contact' },
@@ -320,6 +320,25 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
+
+          <p className="px-3 pt-6 pb-2 text-[10px] font-bold tracking-[0.14em] uppercase" style={{ color: '#9a8478' }}>
+            Browse by category
+          </p>
+          {PRODUCTS_MEGA.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <Link
+                key={cat.title}
+                to={cat.to}
+                onClick={() => setDrawerOpen(false)}
+                className="flex items-center gap-3 h-10 px-3 rounded-lg text-[13px] font-medium hover:bg-[rgba(104,44,29,0.07)] transition-colors"
+                style={{ color: '#2a1710' }}
+              >
+                <Icon size={15} className="text-primary shrink-0" />
+                {cat.title}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="px-4 pb-8 pt-3 border-t" style={{ borderColor: 'rgba(104,44,29,0.10)' }}>

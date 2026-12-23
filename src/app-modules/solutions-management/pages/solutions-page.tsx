@@ -340,7 +340,7 @@ export default function SolutionsPage() {
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.7, delay: idx * 0.09, ease: [0.25, 0.1, 0.25, 1] }}>
                 <div className={`overflow-hidden${img.wide ? ' aspect-[16/9]' : ' aspect-[4/3]'}`}>
-                  <img src={img.src} alt={img.alt}
+                  <img loading="lazy" src={img.src} alt={img.alt}
                     className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-700" />
                 </div>
                 {/* Hover reveal overlay */}

@@ -19,7 +19,6 @@ export default function LogoIntro() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
     if (sessionStorage.getItem(STORAGE_KEY)) return;
-    sessionStorage.setItem(STORAGE_KEY, '1');
 
     setVisible(true);
 
@@ -39,7 +38,9 @@ export default function LogoIntro() {
     }, 1750);
 
     // Safety net — always hide after 3.5s no matter what
-    const t4 = setTimeout(() => setVisible(false), 2700);
+    // Mark as seen only once it has played, so a cancelled run (React StrictMode
+    // mounts effects twice in development) doesn't leave the overlay stuck on screen
+    const t4 = setTimeout(() => { setVisible(false); sessionStorage.setItem(STORAGE_KEY, '1'); }, 2700);
     const t5 = setTimeout(() => setVisible(false), 3500);
 
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); clearTimeout(t5); };

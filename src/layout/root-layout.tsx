@@ -1,7 +1,8 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { LayoutGrid, FileText, Search } from 'lucide-react';
+import { LayoutGrid, FileText, MessageCircle } from 'lucide-react';
+import { whatsappLink } from '@/config/business';
 import Navbar from './navbar';
 import Footer from './footer';
 
@@ -49,7 +50,7 @@ export default function RootLayout() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-clip">
       <Navbar />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
@@ -67,10 +68,11 @@ export default function RootLayout() {
 
       {/* ── WhatsApp floating button ─────────────────── */}
       <a
-        href="https://wa.me/919731624441?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20printing%20services."
+        href={whatsappLink("Hi, I'd like to enquire about your printing services.")}
+        aria-label="Chat with us on WhatsApp"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-[88px] md:bottom-8 right-5 md:right-8 z-40 flex items-center gap-3 pl-3 pr-4 py-2.5 rounded-2xl group transition-all duration-300 hover:-translate-y-1"
+        className="fixed bottom-8 right-8 z-40 hidden md:flex items-center gap-3 pl-3 pr-4 py-2.5 rounded-2xl group transition-all duration-300 hover:-translate-y-1"
         style={{
           background: '#682c1d',
           boxShadow: '0 4px 20px rgba(104,44,29,0.35), 0 1px 4px rgba(0,0,0,0.15)',
@@ -94,19 +96,30 @@ export default function RootLayout() {
       </a>
 
       {/* ── Mobile bottom nav ───────────────────────── */}
-      <nav className="fixed bottom-0 w-full z-50 md:hidden bg-paper-white border-t border-soft-separator flex justify-around items-center h-16">
-        <Link to="/products" className="flex flex-col items-center gap-1 text-on-surface-variant">
+      <nav className="fixed bottom-0 w-full z-50 md:hidden bg-paper-white/95 backdrop-blur border-t border-soft-separator flex justify-around items-center h-16">
+        <NavLink
+          to="/products"
+          className={({ isActive }) => `flex flex-col items-center gap-1 ${isActive ? 'text-primary' : 'text-on-surface-variant'}`}
+        >
           <LayoutGrid size={22} />
-          <span className="text-label-caps font-label-caps text-[10px]">PRODUCTS</span>
-        </Link>
-        <Link to="/contact" className="flex flex-col items-center gap-1 text-primary">
+          <span className="font-label-caps text-[10px] font-semibold tracking-wider">PRODUCTS</span>
+        </NavLink>
+        <NavLink
+          to="/contact"
+          className={({ isActive }) => `flex flex-col items-center gap-1 ${isActive ? 'text-primary' : 'text-on-surface-variant'}`}
+        >
           <FileText size={22} />
-          <span className="text-label-caps font-label-caps text-[10px] font-bold">GET QUOTE</span>
-        </Link>
-        <button className="flex flex-col items-center gap-1 text-on-surface-variant">
-          <Search size={22} />
-          <span className="text-label-caps font-label-caps text-[10px]">SEARCH</span>
-        </button>
+          <span className="font-label-caps text-[10px] font-semibold tracking-wider">GET QUOTE</span>
+        </NavLink>
+        <a
+          href={whatsappLink("Hi, I'd like to enquire about your printing services.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center gap-1 text-on-surface-variant"
+        >
+          <MessageCircle size={22} />
+          <span className="font-label-caps text-[10px] font-semibold tracking-wider">WHATSAPP</span>
+        </a>
       </nav>
     </div>
   );

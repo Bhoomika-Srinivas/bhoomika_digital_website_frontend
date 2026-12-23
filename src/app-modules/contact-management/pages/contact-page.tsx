@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Phone, Clock, Mail, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { Phone, Clock, Mail, ArrowUpRight, MessageCircle, MapPin } from 'lucide-react';
+import { BUSINESS, PHONE_HREF, mailtoLink, whatsappLink } from '@/config/business';
 
 const C = {
   bg:      '#F8F6F2',
@@ -36,17 +37,24 @@ const INFO = [
   {
     icon: Phone,
     label: 'Call & WhatsApp',
-    lines: ['+91 98765 43210', '+91 80 1234 5678'],
+    lines: [BUSINESS.phoneDisplay],
+    href: PHONE_HREF,
   },
   {
     icon: Clock,
     label: 'Working Hours',
-    lines: ['Mon – Sat: 9am – 7pm', 'Sunday: Closed'],
+    lines: [BUSINESS.hours.weekdays, BUSINESS.hours.sunday],
   },
   {
     icon: Mail,
     label: 'Write to Us',
-    lines: ['hello@bhooomikadigital.com', 'orders@bhooomikadigital.com'],
+    lines: [BUSINESS.email],
+    href: mailtoLink(),
+  },
+  {
+    icon: MapPin,
+    label: 'Visit Us',
+    lines: [`${BUSINESS.city}, ${BUSINESS.region}`],
   },
 ];
 
@@ -92,11 +100,16 @@ export default function ContactPage() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => setForm(prev => ({ ...prev, [k]: e.target.value }));
 
-  const waMessage = encodeURIComponent(
-    `Hi Bhoomika Digital! I'd like to get a quote.\n\nName: ${form.name}\nCompany: ${form.company}\nPhone: ${form.phone}\nService: ${form.service}\n\n${form.message}`
-  );
-  const waLink   = `https://wa.me/919972077888?text=${waMessage}`;
-  const mailLink = `mailto:hello@bhooomikadigital.com?subject=Enquiry from ${form.name}&body=${encodeURIComponent(form.message)}`;
+  const details = [
+    form.name    && `Name: ${form.name}`,
+    form.company && `Company: ${form.company}`,
+    form.phone   && `Phone: ${form.phone}`,
+    form.email   && `Email: ${form.email}`,
+    form.service && `Service: ${form.service}`,
+  ].filter(Boolean).join('\n');
+  const enquiry  = `Hi ${BUSINESS.name}! I'd like to get a quote.${details ? `\n\n${details}` : ''}${form.message ? `\n\n${form.message}` : ''}`;
+  const waLink   = whatsappLink(enquiry);
+  const mailLink = mailtoLink(`Enquiry${form.name ? ` from ${form.name}` : ''}`, enquiry);
 
   return (
     <div style={{ background: C.bg, minHeight: '100vh' }}>
@@ -163,7 +176,7 @@ export default function ContactPage() {
                 <input
                   type="tel"
                   style={inputBase}
-                  placeholder="+91 9972077888"
+                  placeholder="+91 ••••• •••••"
                   value={form.phone}
                   onChange={set('phone')}
                   onFocus={e => (e.target.style.background = '#E6E3DF')}
@@ -254,7 +267,7 @@ export default function ContactPage() {
             <div className="relative overflow-hidden" style={{ borderRadius: '20px', aspectRatio: '4/5' }}>
               <iframe
                 title="Bhoomika Digital Location"
-                src="https://maps.google.com/maps?q=14.4786507,75.8880224&z=20&output=embed"
+                src={BUSINESS.mapEmbedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 'none', display: 'block', position: 'absolute', inset: 0 }}
@@ -279,14 +292,14 @@ export default function ContactPage() {
                   Visit our <em style={{ fontStyle: 'italic', color: C.gold }}>studio</em>
                 </p>
                 <p className="mt-1" style={{ fontSize: '12px', color: 'rgba(255,255,255,0.70)', fontFamily: 'Inter, sans-serif' }}>
-                  Open Mon – Sat, 9am to 7pm
+                  {BUSINESS.city} · Open Mon – Sat, 9am to 7pm
                 </p>
               </div>
             </div>
 
             {/* WhatsApp quick-link */}
             <a
-              href="https://wa.me/919972077888"
+              href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-4 p-5 transition-opacity hover:opacity-90"
@@ -314,7 +327,7 @@ export default function ContactPage() {
       {/* ── INFO STRIP ── */}
       <div style={{ borderTop: `1px solid rgba(104,44,29,0.08)` }}>
         <div className="max-w-[1280px] mx-auto px-5 md:px-16 py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {INFO.map((item, i) => {
               const Icon = item.icon;
               return (
@@ -334,9 +347,15 @@ export default function ContactPage() {
                     {item.label}
                   </p>
                   {item.lines.map(line => (
-                    <p key={line} style={{ fontSize: '14px', color: C.muted, fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
-                      {line}
-                    </p>
+                    item.href ? (
+                      <a key={line} href={item.href} className="hover:underline underline-offset-4" style={{ fontSize: '14px', color: C.muted, fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                        {line}
+                      </a>
+                    ) : (
+                      <p key={line} style={{ fontSize: '14px', color: C.muted, fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                        {line}
+                      </p>
+                    )
                   ))}
                 </motion.div>
               );

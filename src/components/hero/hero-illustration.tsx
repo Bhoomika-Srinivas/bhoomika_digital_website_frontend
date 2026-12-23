@@ -2,8 +2,8 @@ import { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 
 // ── Assets ────────────────────────────────────────────────────────────────────
-const BUILDING_SRC = '/hero-building.png';   // Image 1 — building, rolled banner
-const BANNER_SRC   = '/hero-banner-full.png'; // Image 2 — building + full banner open
+const BUILDING_SRC = '/hero-building.webp';   // Image 1 — building, rolled banner
+const BANNER_SRC   = '/hero-banner-full.webp'; // Image 2 — building + full banner open
 
 // ── Banner clip region (% of container) ──────────────────────────────────────
 // Goal: banner ≈ 72 % of container width, floating in front of the building.
@@ -115,7 +115,7 @@ export default function HeroIllustration({ projectIndex: _p = 0 }: Props) {
       aria-hidden="true"
     >
       {/* ── Layer 1: static building photo ── */}
-      <img
+      <img loading="lazy"
         src={BUILDING_SRC}
         alt=""
         draggable={false}
@@ -155,7 +155,7 @@ export default function HeroIllustration({ projectIndex: _p = 0 }: Props) {
               transformOrigin: '50% 0%',
             }}
           >
-            <img
+            <img loading="lazy"
               src={BANNER_SRC}
               alt="Bhoomika Digital — Brands That Build Presence"
               draggable={false}

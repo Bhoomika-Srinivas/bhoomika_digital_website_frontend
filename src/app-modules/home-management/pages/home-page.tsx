@@ -9,17 +9,17 @@ const SOLUTION_CATEGORIES = [
   {
     title: 'Business Essentials',
     to: '/category/business-stationery',
-    img: '/business-stationery-cover.png',
+    img: '/business-stationery-cover.webp',
   },
   {
     title: 'Marketing & Promotions',
     to: '/category/marketing-promotional',
-    img: '/marketing-promotional-cover.png',
+    img: '/marketing-promotional-cover.webp',
   },
   {
     title: 'Corporate Branding',
-    to: '/category/corporate-office-branding',
-    img: '/corporate-branding-cover.png',
+    to: '/category/corporate-branding',
+    img: '/corporate-branding-cover.webp',
   },
   {
     title: 'Events & Exhibitions',
@@ -28,7 +28,7 @@ const SOLUTION_CATEGORIES = [
   },
   {
     title: 'Signage & Display',
-    to: '/category/signage-glow-boards',
+    to: '/category/signage-glow',
     img: 'https://loremflickr.com/600/600/neon,glow,sign,led,board?lock=705',
   },
   {
@@ -41,9 +41,9 @@ const SOLUTION_CATEGORIES = [
 const FEATURED_PRODUCTS = [
   {
     category: 'STATIONERY',
-    title: 'Premium Business Cards',
-    desc: 'Textured 400gsm cotton stock with blind embossing.',
-    to: '/category/business-stationery/business-cards',
+    title: 'Premium Business Stationery',
+    desc: 'Letterheads, envelopes and bill books printed on quality stock, matched to your brand.',
+    to: '/category/business-stationery',
     img: 'https://loremflickr.com/800/600/business-card,luxury,print?lock=10',
   },
   {
@@ -57,7 +57,7 @@ const FEATURED_PRODUCTS = [
     category: 'SIGNAGE',
     title: 'LED Acrylic Boards',
     desc: 'Edge-lit polished acrylic for modern corporate presence.',
-    to: '/category/signage-glow-boards/acrylic-led',
+    to: '/category/signage-glow/3d-led-acrylic',
     img: 'https://loremflickr.com/400/400/signage,led,acrylic?lock=12',
   },
 ];
@@ -117,10 +117,8 @@ export default function HomePage() {
           Gradient on video left-edge merges both halves.
       ══════════════════════════════════════════════════ */}
       <section
+        className="grid grid-cols-1 md:grid-cols-[42fr_58fr] md:min-h-[90vh]"
         style={{
-          display:             'grid',
-          gridTemplateColumns: '42fr 58fr',
-          minHeight:           '90vh',
           background:          '#F8F6F2',
           backgroundImage:     `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E")`,
         }}
@@ -128,17 +126,7 @@ export default function HomePage() {
 
         {/* ── Left: text — dynamically padded to stay aligned with
             the global max-w-[1280px] grid across all viewports       ── */}
-        <div
-          style={{
-            display:       'flex',
-            alignItems:    'center',
-            // left pad = half of remaining space when viewport ≥ 1280px
-            paddingLeft:   'max(60px, calc(50vw - 560px))',
-            paddingRight:  'clamp(2rem, 5vw, 5rem)',
-            paddingTop:    '4rem',
-            paddingBottom: '4rem',
-          }}
-        >
+        <div className="hero-text flex items-center">
           <div style={{ maxWidth: 560, width: '100%' }}>
 
             <motion.p
@@ -224,6 +212,7 @@ export default function HomePage() {
 
         {/* ── Right: video — sharp edges, fills full column height ── */}
         <motion.div
+          className="relative overflow-hidden aspect-[4/3] md:aspect-auto"
           style={{ position: 'relative', overflow: 'hidden' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -235,6 +224,8 @@ export default function HomePage() {
             muted
             loop
             playsInline
+            poster="/hero-poster.webp"
+            aria-hidden="true"
             style={{
               position:        'absolute',
               inset:           0,
@@ -243,9 +234,8 @@ export default function HomePage() {
               objectFit:       'cover',
               objectPosition:  'center 20%',
               display:         'block',
-              maskImage:       'linear-gradient(to right, transparent 0%, black 15%)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%)',
             }}
+            className="hero-video"
           >
             <source src="/Hero_Animation.mp4" type="video/mp4" />
           </video>
@@ -264,10 +254,10 @@ export default function HomePage() {
             <span className="font-label-caps text-label-caps text-secondary mb-3 block uppercase">
               Categories
             </span>
-            <h2 className="font-headline-md text-headline-md text-primary">Shop by Solution</h2>
+            <h2 className="font-headline-md text-headline-md text-primary">Browse by Solution</h2>
           </div>
           <Link
-            to="/category/business-stationery"
+            to="/products"
             className="font-button text-button text-primary border-b border-primary pb-1 hidden md:flex items-center gap-1"
           >
             All Collections <MoveRight size={14} className="ml-1" />
@@ -280,7 +270,7 @@ export default function HomePage() {
             <Link key={cat.title} to={cat.to} className="group cursor-pointer flex flex-col">
               {/* Display-case card — matches product card style */}
               <div className="bg-white rounded-xl overflow-hidden aspect-square flex items-center justify-center p-6 border border-transparent group-hover:border-[#dca87c] group-hover:shadow-[0_6px_28px_rgba(0,0,0,0.09)] transition-all duration-300">
-                <img
+                <img loading="lazy"
                   src={cat.img}
                   alt={cat.title}
                   className="w-full h-full object-contain group-hover:scale-[1.04] transition-transform duration-400 ease-out"
@@ -314,7 +304,7 @@ export default function HomePage() {
           {/* Hero product — editorial 60/40 */}
           <div className="grid md:grid-cols-[3fr_2fr] gap-8 md:gap-14 items-center mb-10 md:mb-14">
             <div className="aspect-[4/3] overflow-hidden bg-surface-container">
-              <img
+              <img loading="lazy"
                 src={FEATURED_PRODUCTS[0].img}
                 alt={FEATURED_PRODUCTS[0].title}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
@@ -338,7 +328,7 @@ export default function HomePage() {
             {FEATURED_PRODUCTS.slice(1).map((p) => (
               <Link key={p.title} to={p.to} className="flex gap-6 group items-start">
                 <div className="w-28 h-28 md:w-32 md:h-32 flex-shrink-0 bg-surface-container overflow-hidden">
-                  <img
+                  <img loading="lazy"
                     src={p.img}
                     alt={p.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -368,7 +358,7 @@ export default function HomePage() {
             <h2 className="font-headline-md text-headline-md text-primary">Recent Work</h2>
           </div>
           <Link
-            to="/about"
+            to="/solutions"
             className="font-button text-button text-primary border-b border-primary pb-1 hidden md:flex items-center gap-1"
           >
             View All <MoveRight size={14} className="ml-1" />
@@ -380,7 +370,7 @@ export default function HomePage() {
           {/* Large */}
           <div className="group overflow-hidden bg-surface-container">
             <div className="aspect-[4/3] overflow-hidden">
-              <img
+              <img loading="lazy"
                 src={PORTFOLIO_ITEMS[0].img}
                 alt={PORTFOLIO_ITEMS[0].title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -397,7 +387,7 @@ export default function HomePage() {
             {PORTFOLIO_ITEMS.slice(1).map((item) => (
               <div key={item.title} className="group overflow-hidden bg-surface-container flex-1">
                 <div className="aspect-[3/2] overflow-hidden">
-                  <img
+                  <img loading="lazy"
                     src={item.img}
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -454,7 +444,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
             <div className="relative aspect-video overflow-hidden">
-              <img
+              <img loading="lazy"
                 src="https://loremflickr.com/800/450/restaurant,neon,signage,glow?lock=40"
                 alt="Empire Kitchen — Restaurant Frontage"
                 className="w-full h-full object-cover"
@@ -485,7 +475,7 @@ export default function HomePage() {
                 </p>
               </div>
               <Link
-                to="/about"
+                to="/solutions"
                 className="text-on-primary font-button text-button flex items-center gap-2 group"
               >
                 VIEW ALL PROJECTS
@@ -511,10 +501,10 @@ export default function HomePage() {
             </p>
             <Link
               to="/contact"
-              className="text-white px-12 py-5 font-button text-button hover:opacity-90 transition-all inline-block"
+              className="text-white px-10 py-4 font-button text-button rounded-full hover:opacity-90 transition-all inline-block"
               style={{ background: '#ec2c24' }}
             >
-              Request Enterprise Quote
+              Request a Bulk Quote
             </Link>
           </div>
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl" />
