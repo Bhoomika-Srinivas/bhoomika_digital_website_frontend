@@ -14,7 +14,7 @@ export default function ProductsPage() {
         title={['Everything', 'we [print.]']}
         intro={`${total} products across ${CATEGORIES.length} categories, from business stationery to large-format signage.`}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products' }]}
-        accent="#FFDE00"
+        accent="#F4D64A"
       />
 
       <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-16 md:py-24">

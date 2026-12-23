@@ -14,10 +14,10 @@ export const colors = {
   secondary:      '#2D24B5',
   secondaryHover: '#264840',
 
-  accent:      '#FFDE00',
+  accent:      '#F4D64A',
   accentHover: '#E6C800',
 
-  cta:      '#EC008C',
+  cta:      '#D4007E',
   ctaHover: '#2D24B5',
 
   background: '#F5F3EE',
@@ -31,9 +31,9 @@ export const colors = {
   input:    '#DCD8D0',
   ring:     '#14121F',
 
-  destructive: '#EC008C',
+  destructive: '#D4007E',
   success:     '#2D24B5',
-  warning:     '#FFDE00',
+  warning:     '#F4D64A',
 } as const;
 
 // ── Radius scale ──────────────────────────────────────────────────────────────

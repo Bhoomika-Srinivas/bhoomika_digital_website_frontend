@@ -15,10 +15,10 @@ function Notice({ code, title, text }: { code: string; title: string; text: stri
       <InkBlobs />
       <div className="relative w-full max-w-[1280px] mx-auto px-5 md:px-16 pt-32 pb-24">
         <p className="font-display leading-none" style={{
-          fontWeight: 900, fontSize: 'clamp(120px, 24vw, 320px)', letterSpacing: '-0.06em',
-          background: 'linear-gradient(90deg, #00AEEF, #EC008C, #FFDE00)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+          fontWeight: 600, fontSize: 'clamp(120px, 24vw, 320px)', letterSpacing: '-0.06em',
+          color: 'rgba(255,255,255,0.12)',
         }}>{code}</p>
-        <h1 className="font-display mt-2" style={{ fontWeight: 900, fontSize: 'clamp(32px, 5vw, 64px)', letterSpacing: '-0.03em', lineHeight: 1 }}>
+        <h1 className="font-display mt-2" style={{ fontWeight: 600, fontSize: 'clamp(32px, 5vw, 64px)', letterSpacing: '-0.03em', lineHeight: 1 }}>
           <WordReveal lines={[title]} />
         </h1>
         <p className="mt-5 text-white/60 max-w-md">{text}</p>
@@ -53,7 +53,7 @@ export default function RootLayout() {
         <motion.div
           key={'bar-' + location.pathname}
           className="fixed top-0 left-0 right-0 z-[70] h-[3px] origin-left pointer-events-none"
-          style={{ background: 'linear-gradient(90deg, #00AEEF, #EC008C, #FFDE00)' }}
+          style={{ background: 'linear-gradient(90deg, #4CC3F0, #D4007E, #F4D64A)' }}
           initial={{ scaleX: 0, opacity: 1 }}
           animate={{ scaleX: 1, opacity: 0 }}
           transition={{ scaleX: { duration: 0.7, ease: EASE }, opacity: { duration: 0.3, delay: 0.6 } }}

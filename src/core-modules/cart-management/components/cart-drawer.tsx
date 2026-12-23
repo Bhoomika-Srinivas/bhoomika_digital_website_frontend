@@ -30,7 +30,7 @@ export default function CartDrawer() {
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <ShoppingCart size={18} className="text-slate-700" />
-            <h2 className="font-bold text-slate-900">
+            <h2 className="font-semibold text-slate-900">
               Your Cart
               {items.length > 0 && (
                 <span className="ml-2 text-sm font-normal text-slate-400">
@@ -123,7 +123,7 @@ export default function CartDrawer() {
                         </button>
                       </div>
 
-                      <p className="text-sm font-bold text-slate-900">
+                      <p className="text-sm font-semibold text-slate-900">
                         {formatINR(item.totalPrice)}
                       </p>
                     </div>
@@ -157,7 +157,7 @@ export default function CartDrawer() {
             <Link
               to="/checkout"
               onClick={closeCart}
-              className="flex items-center justify-center w-full h-12 bg-[#EC008C] text-white font-semibold text-sm rounded-xl hover:bg-[#C70077] transition-colors"
+              className="flex items-center justify-center w-full h-12 bg-[#D4007E] text-white font-semibold text-sm rounded-xl hover:bg-[#C70077] transition-colors"
             >
               Proceed to Checkout
             </Link>

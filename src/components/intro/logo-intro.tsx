@@ -141,7 +141,7 @@ export default function LogoIntro() {
             className="absolute uppercase tracking-[0.4em]"
             style={{
               top: `calc(50% + ${LOGO_SIZE / 2 + 22}px)`,
-              fontSize: '10px', fontFamily: 'Inter, sans-serif', color: 'rgba(255,255,255,0.35)',
+              fontSize: '10px', fontFamily: 'var(--font-body)', color: 'rgba(255,255,255,0.35)',
             }}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: isSplitting || isMorphing ? 0 : 0.35, y: 0 }}
