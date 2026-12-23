@@ -211,3 +211,32 @@ select {
   background-position: right 12px center;
   padding-right: 36px !important;
 }
+
+/* ── Home hero layout ─────────────────────────────────────────── */
+/* Phones: text on top, video below at a fixed ratio.
+   Tablet and up: text left, video right, aligned to the 1280px grid. */
+.hero-text {
+  padding: 3rem 20px 2.5rem;
+}
+@media (min-width: 768px) {
+  .hero-text {
+    padding: 4rem clamp(2rem, 5vw, 5rem) 4rem max(48px, calc(50vw - 560px));
+  }
+  .hero-video {
+    mask-image: linear-gradient(to right, transparent 0%, black 15%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%);
+  }
+}
+
+/* ── Accessibility ────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #682c1d;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

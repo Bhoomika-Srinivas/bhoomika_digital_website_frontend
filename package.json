@@ -11,8 +11,6 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@aws-amplify/api-graphql": "^4.8.7",
-    "@aws-amplify/auth": "^6.20.0",
     "@hookform/resolvers": "^5.4.0",
     "axios": "^1.16.1",
     "class-variance-authority": "^0.7.1",

@@ -1,20 +1,22 @@
 // ── App-wide constants ────────────────────────────────────────────────────────
 
-export const APP_NAME = 'Bhoomika Digital';
-export const APP_TAGLINE = 'Your Printing Partner in Hyderabad';
-export const APP_PHONE = '+91-99999-99999';
-export const APP_EMAIL = 'hello@bhoomika.in';
-export const APP_ADDRESS = 'Hyderabad, Telangana, India';
-export const WHATSAPP_NUMBER = '919999999999';
+import { BUSINESS } from '@/config/business';
+
+export const APP_NAME = BUSINESS.name;
+export const APP_TAGLINE = `Your Printing Partner in ${BUSINESS.city}`;
+export const APP_PHONE = BUSINESS.phoneDisplay;
+export const APP_EMAIL = BUSINESS.email;
+export const APP_ADDRESS = `${BUSINESS.city}, ${BUSINESS.region}, India`;
+export const WHATSAPP_NUMBER = BUSINESS.whatsappNumber;
 
 // ── SEO ───────────────────────────────────────────────────────────────────────
-export const DEFAULT_TITLE = 'Bhoomika Digital — Premium Printing in Hyderabad';
+export const DEFAULT_TITLE = `Bhoomika Digital — Premium Printing in ${BUSINESS.city}`;
 export const DEFAULT_DESCRIPTION =
-  'Professional printing services in Hyderabad: business cards, banners, signage, brochures, exhibition solutions, apparel printing and more. Fast turnaround, premium quality.';
+  `Professional printing services in ${BUSINESS.city}: business cards, banners, signage, brochures, exhibition solutions, apparel printing and more. Fast turnaround, premium quality.`;
 
 // ── Navigation ────────────────────────────────────────────────────────────────
 export const NAV_LINKS = [
-  { label: 'All Products',        href: '/' },
+  { label: 'All Products',        href: '/products' },
   { label: 'Business Stationery', href: '/category/business-stationery' },
   { label: 'Marketing Prints',    href: '/category/marketing-promotional' },
   { label: 'Corporate Branding',  href: '/category/corporate-branding' },

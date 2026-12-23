@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, ArrowDown } from 'lucide-react';
+import InMotionVideo from '@/components/shared/in-motion-video';
 
 // ── Color system ───────────────────────────────────────────────────────────────
 const C = {
@@ -340,7 +341,7 @@ export default function SolutionsPage() {
                 viewport={{ once: true, margin: '-30px' }}
                 transition={{ duration: 0.7, delay: idx * 0.09, ease: [0.25, 0.1, 0.25, 1] }}>
                 <div className={`overflow-hidden${img.wide ? ' aspect-[16/9]' : ' aspect-[4/3]'}`}>
-                  <img src={img.src} alt={img.alt}
+                  <img loading="lazy" src={img.src} alt={img.alt}
                     className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-700" />
                 </div>
                 {/* Hover reveal overlay */}
@@ -378,35 +379,26 @@ export default function SolutionsPage() {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* A clip only shows once its video file is in /public. Signage
+            installation is waiting for footage, so it stays hidden for now. */}
+        <div className="grid grid-cols-1 gap-5">
           {[
-            { poster: 'https://loremflickr.com/900/600/printing,machine,press,ink?lock=300', label: 'Production Process', src: '/production.mp4' },
-            { poster: 'https://loremflickr.com/900/600/signage,installation,led,glow?lock=301', label: 'Signage Installation', src: '/installation.mp4' },
-          ].map((vid, idx) => (
-            <motion.div key={idx}
-              className="relative overflow-hidden group cursor-pointer"
+            { poster: '/in-motion-poster.webp', label: 'Production Process', src: '/in-motion.mp4' },
+            { poster: '', label: 'Signage Installation', src: '' },
+          ].filter((vid) => vid.src).map((vid, idx) => (
+            <motion.div key={vid.label}
+              className="relative overflow-hidden"
               style={{ borderRadius: '16px', border: `1px solid ${C.border}` }}
               initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ duration: 0.65, delay: idx * 0.14 }}>
-              <div className="aspect-video overflow-hidden">
-                <video className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
-                  poster={vid.poster} muted loop playsInline preload="none"
-                  onMouseEnter={(e) => (e.currentTarget as HTMLVideoElement).play()}
-                  onMouseLeave={(e) => { const v = e.currentTarget as HTMLVideoElement; v.pause(); v.currentTime = 0; }}>
-                  <source src={vid.src} type="video/mp4" />
-                </video>
+              <div className="aspect-video md:aspect-[21/9] overflow-hidden">
+                <InMotionVideo src={vid.src} poster={vid.poster} className="w-full h-full object-cover" />
               </div>
 
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors duration-300 flex items-center justify-center">
-                <motion.div className="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl"
-                  style={{ background: 'rgba(255,255,255,0.92)' }}
-                  whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.93 }}>
-                  <div className="w-0 h-0 ml-1" style={{ borderTop: '10px solid transparent', borderBottom: '10px solid transparent', borderLeft: `16px solid ${C.bg}` }} />
-                </motion.div>
-              </div>
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(0deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 40%)' }} />
 
               <div className="absolute bottom-5 left-5">
-                <span style={{ fontSize: '10px', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.7)', fontFamily: 'Inter, sans-serif', fontWeight: 600, textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '10px', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.85)', fontFamily: 'Inter, sans-serif', fontWeight: 600, textTransform: 'uppercase' }}>
                   {vid.label}
                 </span>
               </div>

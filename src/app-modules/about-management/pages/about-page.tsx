@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BUSINESS } from '@/config/business';
 import { Link } from 'react-router-dom';
 import { motion, useInView, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Zap, Target, Gem, Users } from 'lucide-react';
@@ -161,7 +162,7 @@ export default function AboutPage() {
                 From a single machine to a full print ecosystem.
               </motion.h2>
               {[
-                'We started as a small print shop in Bengaluru with a single offset machine and an obsession with quality. Every job taught us something new — about materials, colour science, and what it truly means to represent a brand in print.',
+                `We started as a small print shop in ${BUSINESS.city} with a single offset machine and an obsession with quality. Every job taught us something new — about materials, colour science, and what it truly means to represent a brand in print.`,
                 'Today, we run a full-service print and branding facility serving companies across India who refuse to settle for mediocre — from first-time founders to enterprise teams running multi-location rollouts.',
                 "What hasn't changed is our standard. We still treat every order as if it were our own brand on the line.",
               ].map((para, i) => (
@@ -177,7 +178,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}>
               <div className="aspect-[4/5] overflow-hidden rounded-2xl" style={{ border: '1px solid rgba(255,255,255,0.10)' }}>
-                <img
+                <img loading="lazy"
                   src="https://loremflickr.com/700/880/printing,press,production,machine?lock=501"
                   alt="Bhoomika Digital production facility"
                   className="w-full h-full object-cover hover:scale-[1.04] transition-transform duration-700"
@@ -186,7 +187,7 @@ export default function AboutPage() {
               <div className="absolute -bottom-5 -left-5 px-5 py-4 rounded-xl shadow-xl"
                 style={{ background: C.bg, border: `1px solid ${C.gold}30` }}>
                 <p style={{ fontSize: '11px', letterSpacing: '0.15em', color: C.gold, fontFamily: 'Inter, sans-serif', fontWeight: 600, textTransform: 'uppercase' }}>
-                  Est. in Bengaluru
+                  Est. in {BUSINESS.city}
                 </p>
                 <p style={{ fontSize: '22px', fontFamily: "'Fraunces', Georgia, serif", fontWeight: 700, color: C.cream, lineHeight: 1.1 }}>
                   Since 2014
@@ -197,7 +198,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ══ FOUNDER MESSAGE ══ */}
+      {/* ══ FOUNDER MESSAGE (shown once BUSINESS.founderName is set) ══ */}
+      {BUSINESS.founderName && (
       <section className="py-[100px] md:py-[130px]" style={{ background: C.cream }}>
         <div className="max-w-[1280px] mx-auto px-5 md:px-16">
           <motion.div className="grid md:grid-cols-[340px_1fr] gap-14 md:gap-20 items-start"
@@ -208,8 +210,8 @@ export default function AboutPage() {
               <div className="relative w-[260px] md:w-full aspect-[3/4] overflow-hidden rounded-2xl"
                 style={{ border: `1px solid rgba(104,44,29,0.12)` }}>
                 {/* Replace src with the founder's actual photo */}
-                <img
-                  src="https://loremflickr.com/500/660/person,portrait,professional,entrepreneur?lock=601"
+                <img loading="lazy"
+                  src={BUSINESS.founderPhoto || '/logo.jpg'}
                   alt="Founder — Bhoomika Digital"
                   className="w-full h-full object-cover object-top"
                 />
@@ -218,7 +220,7 @@ export default function AboutPage() {
               </div>
               <div className="mt-5 text-center md:text-left">
                 <p style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: '20px', fontWeight: 700, color: C.text, lineHeight: 1.1 }}>
-                  [Founder Name]
+                  {BUSINESS.founderName}
                 </p>
                 <p className="mt-1" style={{ fontSize: '12px', letterSpacing: '0.14em', color: C.muted, fontFamily: 'Inter, sans-serif', fontWeight: 600, textTransform: 'uppercase' }}>
                   Founder & CEO, Bhoomika Digital
@@ -262,7 +264,7 @@ export default function AboutPage() {
                 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
                 <div>
                   <p style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: '28px', fontStyle: 'italic', color: C.bg, lineHeight: 1 }}>
-                    [Founder Name]
+                    {BUSINESS.founderName}
                   </p>
                   <p className="mt-1" style={{ fontSize: '11px', letterSpacing: '0.14em', color: C.muted, fontFamily: 'Inter, sans-serif', fontWeight: 600, textTransform: 'uppercase' }}>
                     Founder & CEO
@@ -273,6 +275,7 @@ export default function AboutPage() {
           </motion.div>
         </div>
       </section>
+      )}
 
       {/* ══ CAPABILITIES ══ */}
       <section className="py-[100px] md:py-[130px]" style={{ background: '#ffffff' }}>

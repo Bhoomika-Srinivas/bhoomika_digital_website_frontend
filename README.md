@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# Bhoomika Digital — Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Showcase website for Bhoomika Digital: printing, signage and branding work, with
+enquiries sent straight to WhatsApp or email.
 
-Currently, two official plugins are available:
+Built with React, TypeScript, Vite and Tailwind CSS. Hosted on Cloudflare Pages.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it locally
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run lint
+npm run build     # output in dist/
+npm run preview   # serve the production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Where to change things
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| What | File |
+|---|---|
+| Phone, WhatsApp number, email, city, hours, map pin | `src/config/business.ts` |
+| Products and categories | `src/shared/data/products.ts`, `src/shared/data/categories.ts` |
+| Product photos | `src/shared/data/product-images.ts` (replace the placeholder URLs with real photos) |
+| Turn the online shop (cart, checkout, orders) back on | `src/config/features.ts` → `shop: true` |
+| Colours and type | `src/index.css` |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Deploying to Cloudflare Pages
+
+Deploys run from GitHub Actions (`.github/workflows/deploy.yml`) on every push to
+`DEV` (preview) and `main` (live).
+
+One-time setup:
+
+1. In Cloudflare, go to **Workers & Pages → Create → Pages → Direct Upload** and create a
+   project named `bhoomika-digital`. Set its production branch to `main`.
+2. Create an API token under **My Profile → API Tokens** with the
+   **Cloudflare Pages: Edit** permission.
+3. In this GitHub repo, add two secrets under **Settings → Secrets and variables → Actions**:
+   - `CLOUDFLARE_API_TOKEN`: the token from step 2
+   - `CLOUDFLARE_ACCOUNT_ID`: shown on the Cloudflare dashboard's right sidebar
+4. Optional: add your domain under the Pages project's **Custom domains** tab.
+
+`public/_redirects` sends every path to `index.html`, so links like `/about` work when
+opened directly. `public/_headers` sets caching and basic security headers.
