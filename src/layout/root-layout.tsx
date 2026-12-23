@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation, Link, NavLink } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { MotionConfig, motion } from 'motion/react';
 import { LayoutGrid, FileText, MessageCircle, ArrowRight } from 'lucide-react';
 import { whatsappLink } from '@/config/business';
 import { InkBlobs, WordReveal } from '@/components/motion/motion';
@@ -59,18 +59,11 @@ export default function RootLayout() {
           transition={{ scaleX: { duration: 0.7, ease: EASE }, opacity: { duration: 0.3, delay: 0.6 } }}
         />
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.main
-            key={location.pathname}
-            className="flex-1"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            <Outlet />
-          </motion.main>
-        </AnimatePresence>
+        {/* Each page fades and lifts in. A CSS animation, so a page that is
+            still loading its code can never be left invisible. */}
+        <main key={location.pathname} className="flex-1 page-enter">
+          <Outlet />
+        </main>
         <Footer />
 
         {/* ── WhatsApp floating button ── */}
