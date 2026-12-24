@@ -4,78 +4,65 @@ import { ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Eyebrow, WordReveal } from '@/components/motion/motion';
 
-// The dark header that opens every inner page: eyebrow, a headline whose
-// words rise in, a line of intro text, optional buttons and a picture.
+// The header that opens every inner page: a photo of the shop's work,
+// darkened, with the breadcrumb, a big title and one short line. It takes
+// about a quarter of the screen so the real content shows straight away.
 
 interface PageHeroProps {
   eyebrow: string;
-  /** Headline lines. Wrap a word in [brackets] to colour it. */
+  /** Title words. Lines are joined into one; wrap a word in [brackets] to colour it. */
   title: string[];
   intro?: ReactNode;
-  actions?: ReactNode;
   crumbs?: { label: string; to?: string }[];
-  aside?: ReactNode;
   accent?: string;
-  bg?: string;
+  /** Photo of the work behind the header */
+  image?: string;
+  imagePosition?: string;
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export function PageHero({ eyebrow, title, intro, actions, crumbs, aside, accent = '#D4007E', bg = '#0D0C14' }: PageHeroProps) {
+export function PageHero({ eyebrow, title, intro, crumbs, accent = '#B23A6E', image = '/hero-banner-full.webp', imagePosition = '50% 40%' }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden text-white" style={{ background: bg }}>
-      <div className={`relative max-w-[1280px] mx-auto px-5 md:px-16 pt-[100px] md:pt-[120px] pb-10 md:pb-14 grid gap-10 items-center ${aside ? 'md:grid-cols-[1.15fr_0.85fr]' : ''}`}>
-        <div>
-          {crumbs && (
-            <motion.nav
-              className="flex flex-wrap items-center gap-1.5 text-[12px] text-white/50 mb-7"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-              aria-label="Breadcrumb"
-            >
-              {crumbs.map((c, i) => (
-                <span key={i} className="inline-flex items-center gap-1.5">
-                  {c.to ? <Link to={c.to} className="hover:text-white transition-colors">{c.label}</Link> : <span className="text-white/80">{c.label}</span>}
-                  {i < crumbs.length - 1 && <ChevronRight size={12} />}
-                </span>
-              ))}
-            </motion.nav>
-          )}
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-            <Eyebrow dark>{eyebrow}</Eyebrow>
-          </motion.div>
-          <h1
-            className="font-display mt-5"
-            style={{ fontWeight: 700, fontSize: aside ? 'clamp(32px, 3.8vw, 56px)' : 'clamp(34px, 4.6vw, 64px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}
+    <section className="relative overflow-hidden text-white flex items-end min-h-[260px] md:min-h-[320px]" style={{ background: '#0D0C14' }}>
+      <motion.img
+        src={image} alt="" aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ objectPosition: imagePosition }}
+        initial={{ scale: 1.06, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.2, ease: EASE }}
+      />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(13,12,20,0.94) 0%, rgba(13,12,20,0.78) 45%, rgba(13,12,20,0.5) 100%), linear-gradient(0deg, rgba(13,12,20,0.6) 0%, rgba(13,12,20,0) 50%)' }} />
+      <div className="relative w-full max-w-[1320px] mx-auto px-5 md:px-12 pt-[96px] md:pt-[110px] pb-7 md:pb-10">
+        {crumbs && (
+          <motion.nav
+            className="flex flex-wrap items-center gap-1.5 text-[12px] text-white/50 mb-4"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
+            aria-label="Breadcrumb"
           >
-            <WordReveal lines={title} accent={accent} delay={0.1} />
-          </h1>
+            {crumbs.map((c, i) => (
+              <span key={i} className="inline-flex items-center gap-1.5">
+                {c.to ? <Link to={c.to} className="hover:text-white transition-colors">{c.label}</Link> : <span className="text-white/80">{c.label}</span>}
+                {i < crumbs.length - 1 && <ChevronRight size={12} />}
+              </span>
+            ))}
+          </motion.nav>
+        )}
+        <div>
+          <div className="min-w-0">
+            <Eyebrow dark>{eyebrow}</Eyebrow>
+            <h1 className="font-display mt-2" style={{ fontWeight: 700, fontSize: 'clamp(32px, 4vw, 58px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+              <WordReveal lines={[title.join(' ')]} accent={accent} delay={0.05} />
+            </h1>
+          </div>
           {intro && (
             <motion.p
-              className="mt-5 text-[16px] md:text-[17px] leading-relaxed text-white/65 max-w-xl"
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
+              className="mt-3 text-[15px] md:text-[17px] leading-snug text-white/75 max-w-xl"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
             >
               {intro}
             </motion.p>
           )}
-          {actions && (
-            <motion.div
-              className="mt-7 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-            >
-              {actions}
-            </motion.div>
-          )}
         </div>
-        {aside && (
-          <motion.div
-            className="hidden md:block"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-          >
-            {aside}
-          </motion.div>
-        )}
       </div>
     </section>
   );

@@ -12,9 +12,9 @@ const cardVariants = cva(
         ghost:    'bg-transparent',
       },
       radius: {
-        sm: 'rounded-xl',     // 12px
-        md: 'rounded-2xl',    // 16px
-        lg: 'rounded-3xl',    // 24px
+        sm: '',     // 12px
+        md: '',    // 16px
+        lg: '',    // 24px
       },
       padding: {
         none: '',
@@ -44,7 +44,7 @@ export function Card({ className, variant, radius, padding, hover, ...props }: C
   return (
     <div
       className={cn(cardVariants({ variant, radius, padding, hover }), className)}
-      {...props}
+   {...props}
     />
   );
 }
@@ -55,14 +55,14 @@ export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDiv
 }
 
 export function CardBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-6', className)} {...props} />;
+ return <div className={cn('p-6', className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
+ return (
     <div
       className={cn('px-6 pb-6 pt-0 flex items-center', className)}
-      {...props}
+   {...props}
     />
   );
 }
@@ -71,7 +71,7 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
   return (
     <h3
       className={cn('text-xl font-semibold text-slate-900 leading-tight', className)}
-      {...props}
+   {...props}
     />
   );
 }
@@ -79,5 +79,5 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p className={cn('text-sm text-slate-500 leading-relaxed', className)} {...props} />
-  );
+ );
 }

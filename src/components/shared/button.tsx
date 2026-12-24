@@ -10,7 +10,7 @@ const buttonVariants = cva(
         primary:
           'bg-[#4338CA] text-white hover:bg-[#3730A3] shadow-sm hover:shadow-md active:scale-[0.98]',
         accent:
-          'bg-[#D4007E] text-white hover:bg-[#C70077] shadow-sm hover:shadow-md active:scale-[0.98]',
+          'bg-[#B23A6E] text-white hover:bg-[#C70077] shadow-sm hover:shadow-md active:scale-[0.98]',
         outline:
           'border-2 border-[#4338CA] text-[#4338CA] bg-transparent hover:bg-[#4338CA] hover:text-white active:scale-[0.98]',
         secondary:
@@ -23,10 +23,10 @@ const buttonVariants = cva(
           'bg-red-500 text-white hover:bg-red-600 shadow-sm active:scale-[0.98]',
       },
       size: {
-        sm:   'h-9  px-4  text-sm  rounded-xl',
-        md:   'h-11 px-6  text-base rounded-2xl',
-        lg:   'h-13 px-8  text-lg  rounded-2xl',
-        icon: 'h-10 w-10          rounded-xl',
+        sm:   'h-9  px-4  text-sm  ',
+        md:   'h-11 px-6  text-base ',
+        lg:   'h-13 px-8  text-lg  ',
+        icon: 'h-10 w-10          ',
       },
     },
     defaultVariants: {
@@ -53,7 +53,7 @@ export function Button({
   return (
     <button
       className={cn(buttonVariants({ variant, size }), className)}
-      {...props}
+   {...props}
     >
       {children}
     </button>

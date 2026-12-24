@@ -30,7 +30,7 @@ export function CategoryCard({ category, className, featured = false }: Category
     <Link
       to={`/category/${category.slug}`}
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-2xl border border-slate-100',
+    'group relative flex flex-col overflow-hidden  border border-slate-100',
         'hover:border-indigo-200 hover:shadow-lg transition-all duration-300',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4338CA] focus-visible:ring-offset-2',
         className
@@ -39,7 +39,7 @@ export function CategoryCard({ category, className, featured = false }: Category
       {/* Image / gradient tile */}
       <div
         className={cn(
-          'relative flex items-center justify-center',
+     'relative flex items-center justify-center',
           featured ? 'h-52' : 'h-36'
         )}
         style={{
@@ -59,7 +59,7 @@ export function CategoryCard({ category, className, featured = false }: Category
           className="absolute inset-0 flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           style={{ background: 'rgba(67,56,202,0.08)' }}
         >
-          <span className="text-xs font-semibold text-white uppercase tracking-wide bg-[#D4007E] px-3 py-1 rounded-full">
+          <span className="text-xs font-semibold text-white uppercase tracking-wide bg-[#B23A6E] px-3 py-1">
             Browse Category
           </span>
         </div>

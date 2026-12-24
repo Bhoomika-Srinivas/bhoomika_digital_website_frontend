@@ -30,7 +30,7 @@ export function Section({
     <section
       id={id}
       className={cn('py-16 lg:py-24', bgMap[background], className)}
-    >
+  >
       {children}
     </section>
   );

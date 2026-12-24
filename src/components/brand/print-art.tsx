@@ -23,7 +23,7 @@ export function PrintArt({ category, title, seed, className, size = 'sm', detail
   if (photo) {
     return (
       <div className={cn('relative w-full h-full overflow-hidden bg-white', className)}>
-        <img src={photo} alt={title} loading="lazy"
+    <img src={photo} alt={title} loading="lazy"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
       </div>
     );
@@ -31,7 +31,7 @@ export function PrintArt({ category, title, seed, className, size = 'sm', detail
   const Icon = v.icon;
   return (
     <div className={cn('relative w-full h-full overflow-hidden flex flex-col justify-between', size === 'lg' ? 'p-7 md:p-9' : 'p-5 md:p-6', className)}
-      style={{ background: v.bg, color: v.ink }}>
+   style={{ background: v.bg, color: v.ink }}>
       <Icon size={size === 'lg' ? 30 : 24} strokeWidth={1.6} style={{ opacity: 0.85 }} aria-hidden="true" />
       {detail ? (
         <p className="text-[13px] md:text-[15px] leading-snug" style={{ opacity: 0.8 }}>{detail}</p>

@@ -18,7 +18,7 @@ export function Reveal({
   return (
     <M
       className={className}
-      style={style}
+   style={style}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -43,7 +43,7 @@ export function Stagger({ children, className, style }: { children: ReactNode; c
   return (
     <motion.div
       className={className}
-      style={style}
+   style={style}
       variants={staggerParent}
       initial="hidden"
       whileInView="show"
@@ -57,7 +57,7 @@ export function Stagger({ children, className, style }: { children: ReactNode; c
 export function StaggerItem({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
     <motion.div className={className} style={style} variants={staggerChild}>
-      {children}
+   {children}
     </motion.div>
   );
 }
@@ -67,7 +67,7 @@ export function StaggerItem({ children, className, style }: { children: ReactNod
  * Pass lines as an array; wrap a word in [brackets] to paint it with `accent`.
  */
 export function WordReveal({
-  lines, className, style, delay = 0, accent = '#D4007E', inView = false,
+  lines, className, style, delay = 0, accent = '#B23A6E', inView = false,
 }: {
   lines: string[]; className?: string; style?: CSSProperties; delay?: number; accent?: string; inView?: boolean;
 }) {
@@ -76,7 +76,7 @@ export function WordReveal({
     : { initial: 'hidden', animate: 'show' };
   return (
     <motion.span className={className} style={{ display: 'block', ...style }} {...trigger}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: delay } } }}>
+   variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: delay } } }}>
       {lines.map((line, li) => (
         <span key={li} style={{ display: 'block' }}>
           {line.split(' ').map((word, wi) => {
@@ -86,7 +86,7 @@ export function WordReveal({
               <span key={wi} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '0.12em', marginBottom: '-0.12em', paddingRight: isAccent ? '0.08em' : undefined }}>
                 <motion.span
                   className={isAccent ? 'font-accent' : undefined}
-                  style={{ display: 'inline-block', color: isAccent ? accent : undefined }}
+         style={{ display: 'inline-block', color: isAccent ? accent : undefined }}
                   variants={{
                     hidden: { y: '105%' },
                     show: { y: '0%', transition: { duration: 0.8, ease: EASE } },
@@ -111,14 +111,14 @@ export function Parallax({ children, offset = 60, className, style }: { children
   const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
   return (
     <motion.div ref={ref} className={className} style={{ ...style, y }}>
-      {children}
+   {children}
     </motion.div>
   );
 }
 
 /** Four process-colour bars that draw in from the left. */
 export function CmykBar({ className, height = 6 }: { className?: string; height?: number }) {
-  const colors = ['#4CC3F0', '#D4007E', '#F4D64A', '#0D0C14'];
+  const colors = ['#5FA9C4', '#B23A6E', '#D8B85C', '#0D0C14'];
   return (
     <motion.div
       className={`flex w-full ${className ?? ''}`}

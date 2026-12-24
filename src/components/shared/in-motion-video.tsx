@@ -51,7 +51,7 @@ export default function InMotionVideo({ src, poster, className }: InMotionVideoP
     <video
       ref={ref}
       className={className}
-      poster={poster}
+   poster={poster}
       muted
       loop
       playsInline

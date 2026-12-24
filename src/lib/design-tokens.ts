@@ -11,14 +11,14 @@ export const colors = {
   primary:      '#14121F',
   primaryHover: '#4f1f12',
 
-  secondary:      '#2D24B5',
+  secondary:      '#3A3480',
   secondaryHover: '#264840',
 
-  accent:      '#F4D64A',
+  accent:      '#D8B85C',
   accentHover: '#E6C800',
 
-  cta:      '#D4007E',
-  ctaHover: '#2D24B5',
+  cta:      '#B23A6E',
+  ctaHover: '#3A3480',
 
   background: '#F5F3EE',
   foreground: '#0D0C14',
@@ -31,9 +31,9 @@ export const colors = {
   input:    '#DCD8D0',
   ring:     '#14121F',
 
-  destructive: '#D4007E',
-  success:     '#2D24B5',
-  warning:     '#F4D64A',
+  destructive: '#B23A6E',
+  success:     '#3A3480',
+  warning:     '#D8B85C',
 } as const;
 
 // ── Radius scale ──────────────────────────────────────────────────────────────

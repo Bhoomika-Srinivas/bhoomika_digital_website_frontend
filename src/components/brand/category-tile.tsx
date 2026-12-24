@@ -13,16 +13,14 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[420px]' }: { cat
   const pic = categoryPicture(cat.slug);
   const Icon = v.icon;
   return (
-    <Link to={`/category/${cat.slug}`} className="group lift relative block overflow-hidden rounded-[20px] md:rounded-[24px] h-full" style={{ background: v.bg, color: v.ink }}>
+    <Link to={`/category/${cat.slug}`} className="group lift relative block overflow-hidden h-full" style={{ background: v.bg, color: v.ink }}>
       <div className={`relative ${wide ? 'aspect-[16/11]' : 'aspect-[3/4]'} md:aspect-auto ${tall}`}>
         {pic ? (
-          <div className="absolute inset-0 p-[7%] pb-[42%] md:pb-[120px]">
-            <div className="w-full h-full rounded-xl overflow-hidden bg-white">
-              <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
-            </div>
+          <div className="absolute inset-x-0 top-0 bottom-[36%] md:bottom-[104px] overflow-hidden bg-white">
+            <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
           </div>
         ) : (
-          <div className="absolute inset-0 p-4 md:p-7 pb-[42%] md:pb-[120px] flex flex-col">
+          <div className="absolute inset-0 p-4 md:p-7 pb-[38%] md:pb-[110px] flex flex-col">
             <Icon size={24} strokeWidth={1.6} className="shrink-0" style={{ color: v.accent }} aria-hidden="true" />
             <ul className="mt-auto space-y-1 md:space-y-1.5">
               {cat.subcategories.slice(0, 4).map((s, i) => (
@@ -40,7 +38,7 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[420px]' }: { cat
               {cat.name}
             </h3>
           </div>
-          <span className="hidden md:grid shrink-0 place-items-center w-12 h-12 rounded-full transition-transform duration-500 group-hover:rotate-45"
+          <span className="hidden md:grid shrink-0 place-items-center w-12 h-12 transition-transform duration-500 group-hover:rotate-45"
             style={{ background: 'rgba(255,255,255,0.92)', color: '#0D0C14' }}>
             <ArrowUpRight size={20} />
           </span>

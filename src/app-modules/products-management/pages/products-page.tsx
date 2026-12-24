@@ -11,13 +11,14 @@ export default function ProductsPage() {
     <div style={{ background: '#F5F3EE' }}>
       <PageHero
         eyebrow="All categories"
+        image="/marketing-promotional-cover.webp"
         title={['Everything', 'we [print.]']}
         intro={`${total} products across ${CATEGORIES.length} categories, from business stationery to large-format signage.`}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products' }]}
-        accent="#F4D64A"
+        accent="#D8B85C"
       />
 
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-16 md:py-24">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24">
         <Stagger className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
           {CATEGORIES.map((cat) => (
             <StaggerItem key={cat.slug} className="flex flex-col">
@@ -26,7 +27,7 @@ export default function ProductsPage() {
                 {cat.subcategories.slice(0, 5).map((s) => (
                   <li key={s.slug}>
                     <Link to={`/category/${cat.slug}/${s.slug}`}
-                      className="inline-block text-[12px] font-semibold px-3 py-1.5 rounded-full bg-white border border-[#DCD8D0] text-[#0D0C14] hover:bg-[#0D0C14] hover:text-white hover:border-[#0D0C14] transition-colors duration-300">
+                      className="inline-block text-[12px] font-semibold px-3 py-1.5 bg-white border border-[#DCD8D0] text-[#0D0C14] hover:bg-[#0D0C14] hover:text-white hover:border-[#0D0C14] transition-colors duration-300">
                       {s.name}
                     </Link>
                   </li>
