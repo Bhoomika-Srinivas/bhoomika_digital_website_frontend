@@ -24,7 +24,7 @@ function Strip({ tilt, bg, reverse, accent, style, thick = false }: { tilt: numb
     </div>
   );
   return (
-    <div className="absolute left-[-3%] right-[-3%] top-1/2" style={{ transform: `translateY(-50%) rotate(${tilt}deg)`, ...style }}>
+    <div className="absolute left-[-6%] right-[-6%]" style={{ transform: `translateY(-50%) rotate(${tilt}deg)`, top: '50%', ...style }}>
       <div className={`marquee overflow-hidden ${thick ? 'py-3 md:py-4' : 'py-1 md:py-1.5'}`} style={{ background: bg }} aria-hidden="true">
         <div className={`marquee-track ${reverse ? 'marquee-reverse' : ''}`} style={{ ['--marquee-speed' as string]: thick ? '60s' : '40s' }}>
           {row}{row}
@@ -36,9 +36,10 @@ function Strip({ tilt, bg, reverse, accent, style, thick = false }: { tilt: numb
 
 export function Ticker({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative overflow-hidden h-[104px] md:h-[136px] ${className}`} aria-label="What we print">
-      <Strip tilt={2.5} bg="#3A3480" accent="#E7D9A2" reverse />
-      <Strip tilt={-2} bg="#14121F" accent="#D8B85C" style={{ zIndex: 1 }} thick />
+    <div className={`relative overflow-hidden h-[112px] md:h-[150px] ${className}`} aria-label="What we print">
+      {/* The thin band sits higher and the thick one lower, so both show as they cross */}
+      <Strip tilt={3} bg="#3A3480" accent="#E7D9A2" reverse style={{ top: '30%', zIndex: 2 }} />
+      <Strip tilt={-2} bg="#14121F" accent="#D8B85C" style={{ top: '62%', zIndex: 1 }} thick />
     </div>
   );
 }

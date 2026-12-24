@@ -89,20 +89,33 @@ function Logo({ onClick, dark = false }: { onClick?: () => void; dark?: boolean 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [megaOpen, setMegaOpen]     = useState(false);
-  const [scrolled, setScrolled]     = useState(false);
-  const [pastHero, setPastHero]     = useState(false);
+  const [darkUnder, setDarkUnder]   = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
+  // The bar has no background, so its colour follows whatever sits under it:
+  // white over sections marked data-nav="dark", dark ink everywhere else.
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-      setPastHero(window.scrollY > window.innerHeight * 0.55);
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const header = document.querySelector('header[data-site-nav]');
+      const y = header ? header.getBoundingClientRect().height / 2 : 30;
+      const under = document.elementsFromPoint(window.innerWidth / 2, y).find((el) => !header?.contains(el));
+      setDarkUnder(Boolean(under?.closest('[data-nav="dark"]')));
     };
-    onScroll();
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
+    check();
+    const late = window.setTimeout(check, 400);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.clearTimeout(late);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [location.pathname]);
 
   // Close menus whenever the page changes
   useEffect(() => { setDrawerOpen(false); setMegaOpen(false); }, [location.pathname]);
@@ -113,22 +126,15 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [drawerOpen]);
 
-  // On Home the bar sits clear over the hero video until you scroll past it
-  const onDark = location.pathname === '/' && !pastHero && !megaOpen;
+  const onDark = darkUnder || megaOpen;
 
   return (
     <>
       <header
-        className="fixed top-0 w-full z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500"
-        style={onDark ? {
-          background: 'linear-gradient(180deg, rgba(13,12,20,0.55) 0%, rgba(13,12,20,0) 100%)',
-        } : {
-          background: megaOpen ? 'rgba(250,249,246,0.9)' : 'rgba(250,249,246,0.68)',
-          backdropFilter: 'blur(22px) saturate(1.8)',
-          WebkitBackdropFilter: 'blur(22px) saturate(1.8)',
-          borderBottom: '1px solid rgba(13,12,20,0.08)',
-          boxShadow: scrolled ? '0 8px 24px -18px rgba(13,12,20,0.3)' : 'none',
-        }}
+        data-site-nav
+        className="fixed top-0 w-full z-50 transition-colors duration-300"
+        // Fully clear at every scroll position; only the open products menu gets a backing
+        style={megaOpen ? { background: 'rgba(22,23,36,0.95)', backdropFilter: 'blur(22px) saturate(1.4)', WebkitBackdropFilter: 'blur(22px) saturate(1.4)' } : { background: 'transparent' }}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="flex items-center justify-between px-4 md:px-8 lg:px-10 h-[60px] md:h-[72px] max-w-[1920px] mx-auto">
@@ -157,13 +163,12 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link to="/contact" className="btn btn-primary hidden md:inline-flex" style={{ height: 42, padding: '0 20px', fontSize: 13 }}>
+            <Link to="/contact" className={`btn hidden md:inline-flex ${onDark ? 'bg-white text-[#0D0C14] hover:bg-white/85' : 'btn-primary'}`} style={{ height: 40, padding: '0 18px', fontSize: 13 }}>
               Get a quote <ArrowRight size={15} />
             </Link>
             <button
               onClick={() => setDrawerOpen(true)}
-              className={`md:hidden grid place-items-center w-10 h-10 ${onDark ? 'text-white' : 'text-[#0D0C14]'}`}
-              style={{ background: onDark ? 'rgba(255,255,255,0.14)' : 'rgba(13,12,20,0.06)' }}
+              className={`md:hidden grid place-items-center w-10 h-10 -mr-2 ${onDark ? 'text-white' : 'text-[#0D0C14]'}`}
               aria-label="Open menu"
             >
               <Menu size={20} />
@@ -171,57 +176,34 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* ── Products mega menu ── */}
+        {/* ── Products menu: dark frosted glass, two columns of plain links ── */}
         <AnimatePresence>
           {megaOpen && (
             <motion.div
-              className="absolute top-full left-0 w-full overflow-hidden"
-              style={{ background: 'rgba(250,249,246,0.98)', borderTop: '1px solid rgba(13,12,20,0.08)', boxShadow: '0 24px 40px -24px rgba(13,12,20,0.25)' }}
-              initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-              animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
-              exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-              transition={{ duration: 0.45, ease: EASE }}
+              className="absolute top-full left-0 w-full"
+              style={{ background: 'rgba(22,23,36,0.95)', backdropFilter: 'blur(22px) saturate(1.4)', WebkitBackdropFilter: 'blur(22px) saturate(1.4)', borderTop: '1px solid rgba(255,255,255,0.08)' }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: EASE }}
               onMouseEnter={() => setMegaOpen(true)}
             >
-              <motion.div
-                className="max-w-[1920px] mx-auto px-8 lg:px-10 py-10 grid grid-cols-4 gap-x-10 gap-y-9"
-                initial="hidden" animate="show"
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.08 } } }}
-              >
-                {PRODUCTS_MEGA.map((cat) => {
-                  const Icon = cat.icon;
-                  return (
-                    <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
-                      <Link to={cat.to} onClick={() => setMegaOpen(false)} className="group flex items-center gap-2.5 mb-4">
-                        <span className="grid place-items-center w-8 h-8 transition-colors duration-300 group-hover:bg-[#E9E2EA]" style={{ background: 'rgba(13,12,20,0.05)' }}>
-                          <Icon size={15} className="text-[#0D0C14]" />
-                        </span>
-                        <span className="text-[14px] font-semibold text-[#0D0C14]">{cat.title}</span>
+              <div className="max-w-[1920px] mx-auto px-8 lg:px-10 py-6 flex items-start justify-between gap-10">
+                <ul className="grid grid-cols-2 gap-x-14 gap-y-3">
+                  {PRODUCTS_MEGA.map((cat) => (
+                    <li key={cat.title}>
+                      <Link to={cat.to} onClick={() => setMegaOpen(false)} className="group relative inline-block py-0.5 text-[13.5px] font-medium text-white/80 hover:text-white transition-colors">
+                        {cat.title}
+                        <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
                       </Link>
-                      <ul className="space-y-2 pl-[42px]">
-                        {cat.items.map((item) => (
-                          <li key={item}>
-                            <Link to={cat.to} onClick={() => setMegaOpen(false)}
-                              className="text-[13px] text-[#6B6880] hover:text-[#0D0C14] inline-block transition-[color,transform] duration-300 hover:translate-x-1">
-                              {item}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  );
-                })}
-                <motion.div
-                  variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-                  className="relative overflow-hidden p-6 flex flex-col justify-between"
-                  style={{ background: '#2B2750' }}
-                >
-                  <p className="font-display text-white text-[22px] leading-[1.05]" style={{ fontWeight: 700 }}>Something custom in mind?</p>
-                  <Link to="/contact" onClick={() => setMegaOpen(false)} className="inline-flex items-center gap-2 text-white font-semibold text-sm mt-6">
-                    Talk to us <ArrowRight size={15} />
-                  </Link>
-                </motion.div>
-              </motion.div>
+                    </li>
+                  ))}
+                </ul>
+                <Link to="/products" onClick={() => setMegaOpen(false)} className="group relative inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
+                  All products <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+                  <span className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
+                </Link>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -270,7 +252,7 @@ export default function Navbar() {
                       <Link to={cat.to} onClick={() => setDrawerOpen(false)}
                         className="flex items-center gap-3 px-3.5 py-3 text-[14px] text-[#0D0C14] active:bg-[#F5F3EE]"
                         style={{ borderBottom: '1px solid #EFECE6' }}>
-                        <Icon size={16} className="shrink-0" style={{ color: '#B23A6E' }} />
+                        <Icon size={16} className="shrink-0 text-[#0D0C14]" />
                         {cat.title}
                       </Link>
                     </motion.div>

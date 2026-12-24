@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation, Link, NavLink } from 'react-router-dom';
 import { MotionConfig, motion } from 'motion/react';
-import { LayoutGrid, FileText, MessageCircle, ArrowRight } from 'lucide-react';
+import { LayoutGrid, MessageCircle, ArrowRight, Home, Images } from 'lucide-react';
 import { whatsappLink } from '@/config/business';
 import { WordReveal } from '@/components/motion/motion';
 import Navbar from './navbar';
@@ -39,8 +39,6 @@ export { NotFound };
 
 export default function RootLayout() {
   const location = useLocation();
-  // /category/<category>/<product> is a product page
-  const onProduct = /^\/category\/[^/]+\/[^/]+/.test(location.pathname);
 
   // Start every new page at the top
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
@@ -83,31 +81,25 @@ export default function RootLayout() {
           <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-medium transition-all duration-300 group-hover:max-w-[140px]">Chat on WhatsApp</span>
         </motion.a>
 
-        {/* ── Phone bottom bar: frosted glass like the top bar. Two quiet links
-            and one accent button. On a product page the button jumps to its
-            quote form. ── */}
+        {/* ── Phone bottom bar: frosted glass like the top bar, four quiet tabs. ── */}
         <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
-          style={{ background: 'rgba(250,249,246,0.7)', backdropFilter: 'blur(22px) saturate(1.8)', WebkitBackdropFilter: 'blur(22px) saturate(1.8)', borderTop: '1px solid rgba(13,12,20,0.08)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-          <div className="flex items-center gap-1 h-[56px] px-3">
-            <NavLink to="/products" className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 w-16 h-full ${isActive ? 'text-[#0D0C14]' : 'text-[#5E5B6E]'}`}>
-              <LayoutGrid size={18} strokeWidth={1.8} />
-              <span className="text-[10.5px] font-medium">Products</span>
-            </NavLink>
+          style={{ background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(22px) saturate(1.8)', WebkitBackdropFilter: 'blur(22px) saturate(1.8)', borderTop: '1px solid rgba(13,12,20,0.08)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+          <div className="flex items-stretch h-[54px] px-2">
+            {[
+              { to: '/', label: 'Home', Icon: Home, end: true },
+              { to: '/products', label: 'Products', Icon: LayoutGrid },
+              { to: '/solutions', label: 'Portfolio', Icon: Images },
+            ].map(({ to, label, Icon, end }) => (
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex-1 flex flex-col items-center justify-center gap-0.5 h-full ${isActive ? 'text-[#0D0C14]' : 'text-[#6B6880]'}`}>
+                <Icon size={19} strokeWidth={1.7} />
+                <span className="text-[10.5px] font-medium">{label}</span>
+              </NavLink>
+            ))}
             <a href={whatsappLink("Hi, I'd like to enquire about your printing services.")} target="_blank" rel="noopener noreferrer"
-              className="flex flex-col items-center justify-center gap-0.5 w-16 h-full text-[#5E5B6E]">
-              <MessageCircle size={18} strokeWidth={1.8} />
+              className="flex-1 flex flex-col items-center justify-center gap-0.5 h-full text-[#6B6880]">
+              <MessageCircle size={19} strokeWidth={1.7} />
               <span className="text-[10.5px] font-medium">WhatsApp</span>
             </a>
-            {onProduct ? (
-              <button onClick={() => document.getElementById('configure')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn btn-primary flex-1 ml-1" style={{ height: 40, fontSize: 13.5 }}>
-                <FileText size={15} /> Get a quote
-              </button>
-            ) : (
-              <Link to="/contact" className="btn btn-primary flex-1 ml-1" style={{ height: 40, fontSize: 13.5 }}>
-                <FileText size={15} /> Get a quote
-              </Link>
-            )}
           </div>
         </nav>
       </div>

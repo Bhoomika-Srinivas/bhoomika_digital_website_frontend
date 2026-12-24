@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
 import { BUSINESS } from '@/config/business';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { categoryPicture } from '@/config/product-photos';
 import { PageHero } from '@/components/brand/page-hero';
 import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 
@@ -33,19 +34,22 @@ function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: st
 // ── Data ──────────────────────────────────────────────────────────────────────
 
 const STATS = [
-  { to: 500,   suffix: '+', label: 'Businesses served', color: '#5FA9C4' },
-  { to: 50000, suffix: '+', label: 'Orders delivered',  color: '#B23A6E' },
-  { to: 10,    suffix: '+', label: 'Years of craft',    color: '#D8B85C' },
-  { to: 4.9,   suffix: '★', label: 'Average rating',    color: '#3A3480', decimal: true },
+  { to: 500,   suffix: '+', label: 'Businesses served', color: '#2E3347' },
+  { to: 50000, suffix: '+', label: 'Orders delivered',  color: '#2E3347' },
+  { to: 10,    suffix: '+', label: 'Years of craft',    color: '#2E3347' },
+  { to: 4.9,   suffix: '★', label: 'Average rating',    color: '#2E3347', decimal: true },
 ];
 
 const CAPABILITIES = [
-  { title: 'Business stationery',      desc: 'Cards, letterheads, bill books and ID cards.',               to: '/category/business-stationery',   color: '#3A3480' },
-  { title: 'Marketing & promotional',  desc: 'Flyers, brochures, posters and standees.',                   to: '/category/marketing-promotional', color: '#B23A6E' },
-  { title: 'Signage & glow boards',    desc: 'LED acrylic boards, backlit signs and exterior displays.',   to: '/category/signage-glow',          color: '#5FA9C4' },
-  { title: 'Events & exhibitions',     desc: 'Backdrops, canopies, flags and registration kits.',          to: '/category/exhibition-event',      color: '#D8B85C' },
-  { title: 'Corporate space branding', desc: 'Glass films, wall graphics and acrylic name boards.',        to: '/category/corporate-branding',    color: '#5FA9C4' },
-  { title: 'Apparel & merchandise',    desc: 'Branded t-shirts, caps and umbrellas.',                      to: '/category/apparel-accessories',   color: '#B23A6E' },
+  { title: 'Business stationery',      desc: 'Cards, letterheads, bill books and ID cards.',               to: '/category/business-stationery',   color: '#2E3347' },
+  { title: 'Certificates & awards',    desc: 'Certificates, trophies and plaques.',                          to: '/category/certificates-awards',   color: '#2E3347' },
+  { title: 'Glass & film',             desc: 'Frosted film, one-way vision and glass prints.',              to: '/category/glass-film',            color: '#2E3347' },
+  { title: 'Photo & wall decor',       desc: 'Frames, canvas prints and wall clocks.',                      to: '/category/photo-wall-decor',      color: '#2E3347' },
+  { title: 'Marketing & promotional',  desc: 'Flyers, brochures, posters and standees.',                   to: '/category/marketing-promotional', color: '#2E3347' },
+  { title: 'Signage & glow boards',    desc: 'LED acrylic boards, backlit signs and exterior displays.',   to: '/category/signage-glow',          color: '#2E3347' },
+  { title: 'Events & exhibitions',     desc: 'Backdrops, canopies, flags and registration kits.',          to: '/category/exhibition-event',      color: '#2E3347' },
+  { title: 'Corporate space branding', desc: 'Glass films, wall graphics and acrylic name boards.',        to: '/category/corporate-branding',    color: '#2E3347' },
+  { title: 'Apparel & merchandise',    desc: 'Branded t-shirts, caps and umbrellas.',                      to: '/category/apparel-accessories',   color: '#2E3347' },
 ];
 
 
@@ -64,74 +68,86 @@ export default function AboutPage() {
         eyebrow="About us"
         image="/business-stationery-cover.webp"
         title={['Precision print.', '[Powerful] brands.']}
-        accent="#D8B85C"
+        accent="#C9C3E6"
         intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every card, board and banner we make carries your brand's ambition."
       />
 
-      {/* ── Stats ── */}
-      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-12 pb-14 md:pb-20">
-        <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden bg-[#DCD8D0] border border-[#DCD8D0]">
-          {STATS.map((s) => (
-            <StaggerItem key={s.label} className="bg-[#F5F3EE] p-6 md:p-9">
-              <span className="block w-8 h-1.5 mb-6" style={{ background: s.color }} />
-              <p className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(24px, 3.4vw, 48px)', lineHeight: 0.9, letterSpacing: '-0.04em' }}>
-                <Counter to={s.to} suffix={s.suffix} decimal={s.decimal} />
-              </p>
-              <p className="mt-3 text-[12px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">{s.label}</p>
-            </StaggerItem>
+      {/* ── Stats: one slim strip ── */}
+      <section className="border-b border-[#E0DBD1] bg-white/60">
+        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-[#E0DBD1]">
+          {STATS.map((st, i) => (
+            <div key={st.label} className={`flex items-baseline gap-2 md:gap-3 py-3.5 md:py-5 ${i % 2 ? 'pl-4 md:pl-6' : 'md:pl-6 first:pl-0'} ${i > 1 ? 'border-t md:border-t-0 border-[#E0DBD1]' : ''}`}>
+              <span className="font-display text-[#0D0C14] text-[20px] md:text-[28px]" style={{ fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}>
+                <Counter to={st.to} suffix={st.suffix} decimal={st.decimal} />
+              </span>
+              <span className="text-[10.5px] md:text-[11px] font-medium tracking-[0.12em] uppercase text-[#6B6880] leading-tight">{st.label}</span>
+            </div>
           ))}
-        </Stagger>
-      </section>
-
-      {/* ── Story ── */}
-      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pb-20 md:pb-20 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-        <div>
-          <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#B23A6E" />
-          </h2>
-          <div className="mt-8 space-y-5">
-            {STORY.map((p, i) => (
-              <Reveal key={i} delay={0.1 + i * 0.1}>
-                <p className="text-[16px] md:text-[17px] leading-[1.75] text-[#5E5B6E]">{p}</p>
-              </Reveal>
-            ))}
-          </div>
         </div>
-        <Reveal>
-          <div className="relative">
-            <div className="aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(13,12,20,0.6)]">
-              <img src="/work/on-the-press.webp" alt="" loading="lazy" className="w-full h-full object-cover bg-white" />
-            </div>
-            <div className="absolute -bottom-6 -left-4 md:-left-8 px-5 py-4 text-white shadow-2xl" style={{ background: '#0D0C14' }}>
-              <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: '#D8B85C' }}>Est. in {BUSINESS.city}</p>
-              <p className="font-display mt-1 text-[24px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Since 2014</p>
-            </div>
-          </div>
-        </Reveal>
       </section>
 
-      {/* ── What we do: big editorial rows ── */}
-      <section className="relative overflow-hidden py-12 md:py-16 text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
+      {/* ── Story, on a slow, watery light background ── */}
+      <section className="water-stage relative overflow-hidden">
+        <div className="water-blob water-blob-a" aria-hidden="true" />
+        <div className="water-blob water-blob-b" aria-hidden="true" />
+        <div className="water-blob water-blob-c" aria-hidden="true" />
+        <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-16 grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+          <div>
+            <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
+            <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+              <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#8E4A6A" />
+            </h2>
+            <div className="mt-5 space-y-3.5">
+              {STORY.map((para, i) => (
+                <Reveal key={i} delay={0.1 + i * 0.1}>
+                  <p className="text-[14px] md:text-[15.5px] leading-[1.7] text-[#3D3A4C]">{para}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+          <Reveal>
+            <div className="relative">
+              <div className="aspect-[4/3] overflow-hidden shadow-[0_30px_60px_-34px_rgba(13,12,20,0.55)]">
+                <img src="/work/on-the-press.webp" alt="" loading="lazy" className="w-full h-full object-cover ken-burns" />
+              </div>
+              <div className="absolute -bottom-4 left-3 md:-left-5 px-4 py-2.5 text-white" style={{ background: '#2E3347' }}>
+                <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-white/60">Est. in {BUSINESS.city}</p>
+                <p className="font-display mt-0.5 text-[18px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Since 2014</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── What we do: photo tiles you can scan across ── */}
+      <section className="relative py-10 md:py-14 text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10">
-          <Reveal><Eyebrow>What we do</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#B23A6E" />
-          </h2>
-          <Stagger className="border-t border-[#0D0C14]/12">
-            {CAPABILITIES.map((c, i) => (
-              <StaggerItem key={c.title}>
-                <Link to={c.to} className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-4 md:gap-10 py-6 md:py-8 border-b border-[#0D0C14]/12 overflow-hidden">
-                  <span className="absolute inset-0 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] bg-white" />
-                  <span className="relative text-[13px] font-medium tracking-[0.12em] md:pl-4" style={{ color: c.color }}>0{i + 1}</span>
-                  <span className="relative">
-                    <span className="font-display block transition-transform duration-500 group-hover:translate-x-2" style={{ fontWeight: 700, fontSize: 'clamp(20px, 2.6vw, 36px)', lineHeight: 1, letterSpacing: '-0.03em' }}>{c.title}</span>
-                    <span className="block mt-2 text-[14px] text-[#5E5B6E]">{c.desc}</span>
-                  </span>
-                  <ArrowUpRight className="relative md:mr-4 transition-transform duration-500 group-hover:rotate-45" size={28} />
-                </Link>
-              </StaggerItem>
-            ))}
+          <div className="flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
+            <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+              <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#8E4A6A" />
+            </h2>
+            <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
+          </div>
+          <Stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5 md:gap-4">
+            {CAPABILITIES.map((c) => {
+              const slug = c.to.split('/').pop() ?? '';
+              const pic = categoryPicture(slug);
+              return (
+                <StaggerItem key={c.title}>
+                  <Link to={c.to} className="group block h-full bg-white border border-[#E0DBD1] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-26px_rgba(13,12,20,0.5)]">
+                    <div className="aspect-[16/10] overflow-hidden bg-[#ECE8E0]">
+                      {pic && <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.06]" />}
+                    </div>
+                    <div className="p-2.5 md:p-3.5">
+                      <p className="font-display text-[13px] md:text-[15px] leading-tight flex items-center justify-between gap-2" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>
+                        {c.title} <ArrowUpRight size={14} className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </p>
+                      <p className="hidden md:block mt-1 text-[12px] leading-snug text-[#6B6880]">{c.desc}</p>
+                    </div>
+                  </Link>
+                </StaggerItem>
+              );
+            })}
           </Stagger>
         </div>
       </section>

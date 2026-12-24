@@ -99,7 +99,7 @@ export const PRODUCT_PHOTOS: Record<string, string> = {
 /** Wide category pictures, used on category tiles and page headers. */
 export const CATEGORY_PHOTOS: Record<string, string> = {
   'business-stationery': '/business-stationery-cover.webp',
-  'certificates-awards': '/photos/13771314.webp',
+  'certificates-awards': '/work/certificates.webp',
   'marketing-promotional': '/photos/8527652-wide.webp',
   'corporate-branding': '/photos/5511129.webp',
   'exhibition-event': '/photos/40987442-wide.webp',

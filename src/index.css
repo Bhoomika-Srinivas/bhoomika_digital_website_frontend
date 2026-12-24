@@ -287,13 +287,13 @@ select {
 .btn:active { transform: scale(0.96); }
 .btn svg { transition: transform 0.35s var(--ease-out-expo); }
 .btn:hover svg { transform: translateX(4px); }
-.btn-primary { background: #8E4A6A; color: #fff; }
+.btn-primary { background: #0D0C14; color: #fff; }
 .btn-primary::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #3A3480;
+  background: #2E3347;
   transform: translateY(101%);
   transition: transform 0.5s var(--ease-out-expo);
 }
@@ -361,7 +361,7 @@ select {
 .lift:active { transform: translateY(-2px) scale(0.99); }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .marquee-track { animation: none !important; }
+  .page-enter { animation: none !important; }
   .lift:hover { transform: none; }
 }
 
@@ -372,31 +372,77 @@ select {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Home categories: a slow, drifting mid-tone backdrop so the white cards float */
-.cat-stage { background: #2E3347; isolation: isolate; }
-.cat-blob { position: absolute; width: 60vw; height: 60vw; max-width: 900px; max-height: 900px; filter: blur(80px); opacity: 0.55; z-index: -1; will-change: transform; }
-.cat-blob-a { background: radial-gradient(circle, #6A4A73 0%, transparent 65%); top: -20%; left: -10%; animation: catDriftA 26s ease-in-out infinite alternate; }
-.cat-blob-b { background: radial-gradient(circle, #2F6E78 0%, transparent 65%); bottom: -25%; right: -10%; animation: catDriftB 30s ease-in-out infinite alternate; }
-.cat-blob-c { background: radial-gradient(circle, #4A4F8C 0%, transparent 65%); top: 30%; left: 35%; animation: catDriftC 34s ease-in-out infinite alternate; }
-.cat-grain { position: absolute; inset: 0; z-index: -1; opacity: 0.18; background-image: radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px); background-size: 18px 18px; animation: catDots 40s linear infinite; }
-@keyframes catDriftA { from { transform: translate(0,0) scale(1); } to { transform: translate(18vw, 12vh) scale(1.15); } }
-@keyframes catDriftB { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-16vw, -10vh) scale(0.95); } }
-@keyframes catDriftC { from { transform: translate(0,0) scale(0.9); } to { transform: translate(-12vw, 8vh) scale(1.1); } }
+.cat-stage { background: linear-gradient(135deg, #262B3E 0%, #343A55 50%, #2A3046 100%); isolation: isolate; }
+.cat-blob { position: absolute; width: 70vw; height: 70vw; min-width: 320px; min-height: 320px; max-width: 900px; max-height: 900px; filter: blur(60px); opacity: 0.85; z-index: -1; will-change: transform; }
+.cat-blob-a { background: radial-gradient(circle, #6A4A73 0%, transparent 65%); top: -20%; left: -10%; animation: catDriftA 11s ease-in-out infinite alternate; }
+.cat-blob-b { background: radial-gradient(circle, #2F6E78 0%, transparent 65%); bottom: -25%; right: -10%; animation: catDriftB 13s ease-in-out infinite alternate; }
+.cat-blob-c { background: radial-gradient(circle, #4A4F8C 0%, transparent 65%); top: 30%; left: 35%; animation: catDriftC 15s ease-in-out infinite alternate; }
+.cat-grain { position: absolute; inset: 0; z-index: -1; opacity: 0.18; background-image: radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px); background-size: 18px 18px; animation: catDots 18s linear infinite; }
+@keyframes catDriftA { from { transform: translate(0,0) scale(1); } to { transform: translate(40%, 30%) scale(1.25); } }
+@keyframes catDriftB { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-40%, -30%) scale(0.9); } }
+@keyframes catDriftC { from { transform: translate(0,0) scale(0.9); } to { transform: translate(-35%, 25%) scale(1.2); } }
 @keyframes catDots { from { background-position: 0 0; } to { background-position: 180px 90px; } }
 .cat-float { box-shadow: 0 18px 40px -22px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.12); }
 .cat-float:hover { box-shadow: 0 30px 60px -24px rgba(0,0,0,0.65), 0 4px 10px rgba(0,0,0,0.15); }
-@media (prefers-reduced-motion: reduce) { .cat-blob, .cat-grain { animation: none; } }
 
 /* Slow drift on small step pictures */
 .ken-burns { animation: kenBurns 16s ease-in-out infinite alternate; }
 @keyframes kenBurns { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.12) translate(-2%, -2%); } }
-@media (prefers-reduced-motion: reduce) { .ken-burns { animation: none; } }
-.why-stage { background: #2A4048; }
-.why-stage .cat-blob-a { background: radial-gradient(circle, #3A7F8C 0%, transparent 65%); }
-.why-stage .cat-blob-b { background: radial-gradient(circle, #6A4A73 0%, transparent 65%); }
 
 /* Footer: soft drifting colour and a big outlined name that slides */
 .foot-blob { position: absolute; width: 50vw; height: 50vw; max-width: 760px; max-height: 760px; filter: blur(90px); opacity: 0.45; pointer-events: none; will-change: transform; }
 .foot-blob-a { background: radial-gradient(circle, #D9C3D0 0%, transparent 65%); top: -30%; left: -10%; animation: catDriftA 28s ease-in-out infinite alternate; }
 .foot-blob-b { background: radial-gradient(circle, #BFD6DA 0%, transparent 65%); bottom: -35%; right: -5%; animation: catDriftB 32s ease-in-out infinite alternate; }
 .foot-word { -webkit-text-stroke: 1.5px rgba(13,12,20,0.16); color: transparent; }
-@media (prefers-reduced-motion: reduce) { .foot-blob { animation: none; } }
+
+/* The owner wants these slow, decorative moves on every phone, so they keep
+   running even where the phone asks for less motion. Entrances still respect it. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: marquee var(--marquee-speed, 40s) linear infinite !important; }
+  .marquee-reverse { animation-direction: reverse !important; }
+  .cat-blob-a { animation: catDriftA 11s ease-in-out infinite alternate !important; }
+  .cat-blob-b { animation: catDriftB 13s ease-in-out infinite alternate !important; }
+  .cat-blob-c { animation: catDriftC 15s ease-in-out infinite alternate !important; }
+  .cat-grain { animation: catDots 18s linear infinite !important; }
+  .foot-blob-a { animation: catDriftA 28s ease-in-out infinite alternate !important; }
+  .foot-blob-b { animation: catDriftB 32s ease-in-out infinite alternate !important; }
+  .ken-burns { animation: kenBurns 16s ease-in-out infinite alternate !important; }
+}
+
+/* A slow light sweep across the categories backdrop, plus a gentle tilt on hover */
+.cat-sweep { position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(201,195,230,0.18) 45%, rgba(159,211,221,0.16) 52%, transparent 68%);
+  background-size: 250% 250%; animation: catSweep 9s ease-in-out infinite alternate; }
+@keyframes catSweep { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@media (hover: hover) { .cat-tilt:hover { transform: translateY(-6px) rotate(-0.6deg); } }
+@media (prefers-reduced-motion: reduce) { .cat-sweep { animation: catSweep 9s ease-in-out infinite alternate !important; } }
+
+/* Category backdrop: printed things drifting around */
+.cat-floater { animation: catFloat 20s ease-in-out infinite alternate; will-change: transform; }
+@keyframes catFloat {
+  0%   { transform: translate(0, 0) rotate(-6deg); }
+  33%  { transform: translate(6vw, -3vh) rotate(4deg); }
+  66%  { transform: translate(-4vw, 4vh) rotate(-2deg); }
+  100% { transform: translate(3vw, 2vh) rotate(6deg); }
+}
+/* Photos on the category cards drift a touch so the grid never sits still */
+.cat-photo { animation: kenBurns 14s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .cat-floater { animation: catFloat 20s ease-in-out infinite alternate !important; }
+  .cat-photo { animation: kenBurns 14s ease-in-out infinite alternate !important; }
+}
+
+/* About: a light, watery background that slowly moves */
+.water-stage { background: #EEF2F3; isolation: isolate; }
+.water-blob { position: absolute; width: 60vw; height: 60vw; min-width: 340px; min-height: 340px; max-width: 820px; max-height: 820px; filter: blur(50px); opacity: 0.75; z-index: -1; will-change: transform; }
+.water-blob-a { background: radial-gradient(circle, #CFE3EA 0%, transparent 68%); top: -25%; left: -15%; animation: waterA 12s ease-in-out infinite alternate; }
+.water-blob-b { background: radial-gradient(circle, #DCD6EE 0%, transparent 68%); bottom: -35%; right: -15%; animation: waterB 14s ease-in-out infinite alternate; }
+.water-blob-c { background: radial-gradient(circle, #D6EDE6 0%, transparent 68%); top: 20%; left: 40%; animation: waterC 16s ease-in-out infinite alternate; }
+@keyframes waterA { from { transform: translate(0,0) scale(1); } to { transform: translate(35%, 25%) scale(1.25); } }
+@keyframes waterB { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-35%, -20%) scale(0.9); } }
+@keyframes waterC { from { transform: translate(0,0) scale(0.9); } to { transform: translate(-30%, 15%) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .water-blob-a { animation: waterA 12s ease-in-out infinite alternate !important; }
+  .water-blob-b { animation: waterB 14s ease-in-out infinite alternate !important; }
+  .water-blob-c { animation: waterC 16s ease-in-out infinite alternate !important; }
+}

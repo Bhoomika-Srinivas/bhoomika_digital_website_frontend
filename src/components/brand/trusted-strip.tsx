@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import { Eyebrow } from '@/components/motion/motion';
 
 // Names of people and businesses the shop has printed for. Text only, no logos.
 // To add a name, add one line to this list. Order here is the order on the page.
@@ -10,29 +9,39 @@ export const TRUSTED_BY: string[] = [
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+
 export function TrustedStrip() {
+  // Repeat the list so the moving row always fills the screen, however few names there are
+  const row = Array.from({ length: Math.max(4, Math.ceil(10 / TRUSTED_BY.length)) }, () => TRUSTED_BY).flat();
   return (
-    <section className="relative overflow-hidden border-y border-[#E0DBD1]" style={{ background: '#F5F3EE' }}>
-      <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5 md:gap-10">
-        <div className="max-w-xl">
-          <Eyebrow>Trusted across Davanagere</Eyebrow>
-          <p className="font-display mt-3 text-[18px] md:text-[24px] text-[#0D0C14]" style={{ fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-            From corner shops to big names, small orders to <span className="font-accent" style={{ color: '#8E4A6A' }}>giant hoardings.</span>
-          </p>
-        </div>
-        <ul className="flex flex-wrap gap-2 md:justify-end">
-          {TRUSTED_BY.map((name, i) => (
-            <motion.li
-              key={name}
-              className="px-4 py-2.5 bg-white border border-[#E0DBD1] font-display text-[15px] md:text-[17px] text-[#0D0C14]"
-              style={{ fontWeight: 700, letterSpacing: '-0.01em' }}
-              initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-            >
-              {name}
-            </motion.li>
-          ))}
-        </ul>
+    <section data-nav="dark" className="relative overflow-hidden text-white" style={{ background: '#2E3347' }}>
+      <div className="max-w-[1920px] mx-auto flex items-center gap-4 md:gap-8 py-4 md:py-5">
+        <p className="shrink-0 pl-5 md:pl-8 lg:pl-10 text-[10.5px] md:text-[11px] font-medium tracking-[0.18em] uppercase text-white/55 leading-tight">
+          Trusted across<br className="md:hidden" /> Davanagere
+        </p>
+        <span className="hidden md:block w-px h-8 bg-white/15 shrink-0" />
+        <motion.div
+          className="marquee overflow-hidden min-w-0 flex-1 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]" aria-label={`Clients: ${TRUSTED_BY.join(', ')}`}
+          initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE }}
+        >
+          <div className="marquee-track" style={{ ['--marquee-speed' as string]: '40s' }}>
+            {[0, 1].map((k) => (
+              <ul key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
+                {row.map((name, i) => (
+                  <li key={`${name}-${i}`} className="flex items-center gap-2.5 mr-10 md:mr-14 whitespace-nowrap">
+                    <span className="relative grid place-items-center w-9 h-9 md:w-10 md:h-10 border border-white/35 font-display text-[12px] md:text-[13px] tracking-wide" style={{ fontWeight: 700 }}>
+                      {initials(name)}
+                      <span className="absolute -right-[3px] -bottom-[3px] w-2 h-2 bg-[#C9C3E6]" />
+                    </span>
+                    <span className="font-display text-[14px] md:text-[16px] text-white/90" style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>{name}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
