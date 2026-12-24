@@ -39,13 +39,15 @@ export { NotFound };
 
 export default function RootLayout() {
   const location = useLocation();
+  // /category/<category>/<product> is a product page
+  const onProduct = /^\/category\/[^/]+\/[^/]+/.test(location.pathname);
 
   // Start every new page at the top
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-background overflow-x-clip">
+      <div className="min-h-screen flex flex-col bg-background overflow-x-clip pb-[calc(52px+env(safe-area-inset-bottom))] md:pb-0">
         <Navbar />
 
         {/* A process-colour bar sweeps across the top on every page change */}
@@ -89,23 +91,32 @@ export default function RootLayout() {
           </span>
         </motion.a>
 
-        {/* ── Phone bottom bar: slim and light, pinned to the bottom edge ── */}
-        <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden grid grid-cols-3 text-[#0D0C14]"
-          style={{ background: 'rgba(250,249,246,0.96)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderTop: '1px solid #E2DED6', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-          <NavLink to="/products" className={({ isActive }) => `flex items-center justify-center gap-2 h-[52px] active:scale-95 transition-transform ${isActive ? 'text-[#0D0C14]' : 'text-[#5E5B6E]'}`}>
-            <LayoutGrid size={17} />
-            <span className="text-[12px] font-semibold">Products</span>
-          </NavLink>
-          <NavLink to="/contact" className={({ isActive }) => `flex items-center justify-center gap-2 h-[52px] active:scale-95 transition-transform ${isActive ? 'text-[#0D0C14]' : 'text-[#5E5B6E]'}`}
-            style={{ borderLeft: '1px solid #E2DED6', borderRight: '1px solid #E2DED6' }}>
-            <FileText size={17} />
-            <span className="text-[12px] font-semibold">Get quote</span>
-          </NavLink>
-          <a href={whatsappLink("Hi, I'd like to enquire about your printing services.")} target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 h-[52px] active:scale-95 transition-transform text-[#0D0C14]">
-            <MessageCircle size={17} style={{ color: '#1FA855' }} />
-            <span className="text-[12px] font-semibold">WhatsApp</span>
-          </a>
+        {/* ── Phone bottom bar: frosted glass like the top bar. Two quiet links
+            and one accent button. On a product page the button jumps to its
+            quote form. ── */}
+        <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
+          style={{ background: 'rgba(250,249,246,0.7)', backdropFilter: 'blur(22px) saturate(1.8)', WebkitBackdropFilter: 'blur(22px) saturate(1.8)', borderTop: '1px solid rgba(13,12,20,0.08)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+          <div className="flex items-center gap-1 h-[56px] px-3">
+            <NavLink to="/products" className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 w-16 h-full ${isActive ? 'text-[#0D0C14]' : 'text-[#5E5B6E]'}`}>
+              <LayoutGrid size={18} strokeWidth={1.8} />
+              <span className="text-[10.5px] font-medium">Products</span>
+            </NavLink>
+            <a href={whatsappLink("Hi, I'd like to enquire about your printing services.")} target="_blank" rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-0.5 w-16 h-full text-[#5E5B6E]">
+              <MessageCircle size={18} strokeWidth={1.8} />
+              <span className="text-[10.5px] font-medium">WhatsApp</span>
+            </a>
+            {onProduct ? (
+              <button onClick={() => document.getElementById('configure')?.scrollIntoView({ behavior: 'smooth' })}
+                className="btn btn-primary flex-1 ml-1" style={{ height: 40, fontSize: 13.5 }}>
+                <FileText size={15} /> Get a quote
+              </button>
+            ) : (
+              <Link to="/contact" className="btn btn-primary flex-1 ml-1" style={{ height: 40, fontSize: 13.5 }}>
+                <FileText size={15} /> Get a quote
+              </Link>
+            )}
+          </div>
         </nav>
       </div>
     </MotionConfig>

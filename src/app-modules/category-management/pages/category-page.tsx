@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import { Check, SlidersHorizontal } from 'lucide-react';
 import { getCategoryBySlug } from '@/shared/data/categories';
 import { getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
@@ -23,6 +24,7 @@ function heroLines(name: string): string[] {
 export default function CategoryPage() {
   const { categorySlug } = useParams<{ categorySlug: string }>();
   const [activeSubcat, setActiveSubcat] = useState<string | null>(null);
+  const [filterOpen, setFilterOpen] = useState(false);
 
   const category = useMemo(() => getCategoryBySlug(categorySlug ?? ''), [categorySlug]);
   // Products with a real picture come first, so the page opens on actual work
@@ -58,7 +60,39 @@ export default function CategoryPage() {
       />
 
       {/* ── Filter chips ── */}
-      <div className="sticky top-[72px] z-30 border-b border-[#DCD8D0]" style={{ background: 'rgba(245,243,238,0.88)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}>
+      {/* Phone: one slim bar with a filter button that opens the list */}
+      <div className="md:hidden sticky top-[60px] z-30 border-b border-[#DCD8D0]" style={{ background: 'rgba(245,243,238,0.95)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}>
+        <div className="px-5 h-12 flex items-center justify-between gap-3">
+          <p className="text-[13px] text-[#5E5B6E] truncate">Showing <span className="font-semibold text-[#0D0C14]">{tabs.find((t) => t.slug === activeSubcat)?.name ?? 'All'}</span></p>
+          <button onClick={() => setFilterOpen((o) => !o)} aria-expanded={filterOpen}
+            className="shrink-0 inline-flex items-center gap-2 h-9 px-3 text-[13px] font-semibold text-[#0D0C14] bg-white" style={{ border: '1px solid #DCD8D0' }}>
+            <SlidersHorizontal size={15} /> Filter
+          </button>
+        </div>
+        <AnimatePresence>
+          {filterOpen && (
+            <motion.ul
+              className="absolute left-0 right-0 top-full bg-white max-h-[60vh] overflow-y-auto"
+              style={{ borderBottom: '1px solid #DCD8D0', boxShadow: '0 20px 30px -20px rgba(13,12,20,0.3)' }}
+              initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}
+            >
+              {tabs.map((t) => (
+                <li key={t.slug ?? 'all'}>
+                  <button onClick={() => { setActiveSubcat(t.slug); setFilterOpen(false); }}
+                    className={`w-full flex items-center justify-between px-5 py-3 text-[14px] text-left ${activeSubcat === t.slug ? 'font-semibold text-[#0D0C14] bg-[#F5F3EE]' : 'text-[#3D3A4C]'}`}
+                    style={{ borderTop: '1px solid #EFECE6' }}>
+                    {t.name}
+                    {activeSubcat === t.slug && <Check size={16} style={{ color: '#B23A6E' }} />}
+                  </button>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Larger screens: the filters sit in a row right above the grid */}
+      <div className="hidden md:block sticky top-[72px] z-30 border-b border-[#DCD8D0]" style={{ background: 'rgba(245,243,238,0.88)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}>
         <LayoutGroup>
           <div className="max-w-[1320px] mx-auto px-5 md:px-12 py-3 flex gap-2 overflow-x-auto hide-scrollbar">
             {tabs.map((t) => {
@@ -72,7 +106,7 @@ export default function CategoryPage() {
                   {active && (
                     <motion.span layoutId="chip" className="absolute inset-0" style={{ background: '#0D0C14' }} transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
                   )}
-                  <span className="relative">{t.name}{t.slug === null && <span className="ml-1.5 opacity-60">{t.count}</span>}</span>
+                  <span className="relative">{t.name}</span>
                 </button>
               );
             })}
@@ -81,8 +115,8 @@ export default function CategoryPage() {
       </div>
 
       {/* ── Product grid ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-10 pb-14 md:pb-28">
-        <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-5 md:pt-10 pb-14 md:pb-28">
+        <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-6 gap-y-6 md:gap-y-10">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (
               <motion.div

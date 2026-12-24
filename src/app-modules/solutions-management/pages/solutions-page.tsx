@@ -77,7 +77,7 @@ export default function SolutionsPage() {
       <section id="journeys" className="max-w-[1320px] mx-auto px-5 md:px-12 py-12 md:py-28 scroll-mt-24">
         <div className="mb-8 md:mb-16">
           <Reveal><Eyebrow>What's your goal?</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Choose your', '[path.]']} accent="#B23A6E" />
           </h2>
         </div>

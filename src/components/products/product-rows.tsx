@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PRODUCTS } from '@/shared/data/products';
 import { FEATURED, PRODUCT_PHOTOS } from '@/config/product-photos';
-import { CATEGORY_VISUALS } from '@/config/category-visuals';
 import type { Product } from '@/types';
 
 // Two rows of product cards that keep moving, one to the left and one to the
@@ -18,8 +17,7 @@ function Card({ p, copy = false }: { p: Product; copy?: boolean }) {
         <img src={PRODUCT_PHOTOS[p.slug]} alt={p.name} loading="lazy"
           className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
       </div>
-      <p className="mt-3 text-[11px] font-medium tracking-[0.14em] uppercase text-[#6B6880]">{CATEGORY_VISUALS[p.categorySlug].short}</p>
-      <h3 className="font-display mt-1 text-[15px] md:text-[17px] text-[#0D0C14] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>{p.name}</h3>
+      <h3 className="font-display mt-2.5 text-[14px] md:text-[17px] text-[#0D0C14] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>{p.name}</h3>
     </Link>
   );
 }

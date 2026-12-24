@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Menu, X, ChevronDown, ArrowRight,
+  Menu, X, ChevronDown, ArrowRight, MessageCircle,
   Building2, Megaphone, MapPin, CalendarDays, Briefcase, Shirt, Layers,
   type LucideIcon,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { whatsappLink } from '@/config/business';
 
 // ── Products data ──────────────────────────────────────────────────────────────
 
@@ -89,11 +90,15 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [megaOpen, setMegaOpen]     = useState(false);
   const [scrolled, setScrolled]     = useState(false);
+  const [pastHero, setPastHero]     = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      setPastHero(window.scrollY > window.innerHeight * 0.55);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -108,22 +113,28 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [drawerOpen]);
 
+  // On Home the bar sits clear over the hero video until you scroll past it
+  const onDark = location.pathname === '/' && !pastHero && !megaOpen;
+
   return (
     <>
       <header
         className="fixed top-0 w-full z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500"
-        style={{
-          background: scrolled || megaOpen ? 'rgba(250,249,246,0.94)' : 'rgba(250,249,246,0.86)',
-          backdropFilter: 'blur(18px) saturate(1.4)',
-          WebkitBackdropFilter: 'blur(18px) saturate(1.4)',
-          boxShadow: scrolled ? '0 10px 30px -18px rgba(13,12,20,0.35)' : 'inset 0 -1px 0 rgba(13,12,20,0.06)',
+        style={onDark ? {
+          background: 'linear-gradient(180deg, rgba(13,12,20,0.55) 0%, rgba(13,12,20,0) 100%)',
+        } : {
+          background: megaOpen ? 'rgba(250,249,246,0.9)' : 'rgba(250,249,246,0.68)',
+          backdropFilter: 'blur(22px) saturate(1.8)',
+          WebkitBackdropFilter: 'blur(22px) saturate(1.8)',
+          borderBottom: '1px solid rgba(13,12,20,0.08)',
+          boxShadow: scrolled ? '0 8px 24px -18px rgba(13,12,20,0.3)' : 'none',
         }}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="flex items-center justify-between px-4 md:px-12 h-[60px] md:h-[72px] max-w-[1400px] mx-auto">
-          <Logo />
+          <Logo dark={onDark} />
 
-          <nav className="hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] text-[#4A4758]">
+          <nav className={`hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] transition-colors ${onDark ? 'nav-on-dark text-white/85' : 'text-[#4A4758]'}`}>
             <button
               className={`link-sweep flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer hover:text-[#0D0C14] transition-colors ${megaOpen || location.pathname.startsWith('/products') || location.pathname.startsWith('/category') ? 'active text-[#0D0C14]' : ''}`}
               onMouseEnter={() => setMegaOpen(true)}
@@ -151,8 +162,8 @@ export default function Navbar() {
             </Link>
             <button
               onClick={() => setDrawerOpen(true)}
-              className="md:hidden grid place-items-center w-10 h-10 text-[#0D0C14]"
-              style={{ background: 'rgba(13,12,20,0.06)' }}
+              className={`md:hidden grid place-items-center w-10 h-10 ${onDark ? 'text-white' : 'text-[#0D0C14]'}`}
+              style={{ background: onDark ? 'rgba(255,255,255,0.14)' : 'rgba(13,12,20,0.06)' }}
               aria-label="Open menu"
             >
               <Menu size={20} />
@@ -221,45 +232,45 @@ export default function Navbar() {
         {drawerOpen && (
           <motion.div
             className="fixed inset-0 z-[60] flex flex-col overflow-y-auto"
-            style={{ background: '#0D0C14' }}
-            initial={{ clipPath: 'circle(0% at calc(100% - 40px) 36px)' }}
-            animate={{ clipPath: 'circle(150% at calc(100% - 40px) 36px)' }}
-            exit={{ clipPath: 'circle(0% at calc(100% - 40px) 36px)' }}
-            transition={{ duration: 0.6, ease: EASE }}
+            style={{ background: '#F5F3EE' }}
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.45, ease: EASE }}
           >
-            <div className="relative flex items-center justify-between px-5 h-[72px]">
-              <Logo dark onClick={() => setDrawerOpen(false)} />
-              <button onClick={() => setDrawerOpen(false)} className="grid place-items-center w-11 h-11 text-white" style={{ background: 'rgba(255,255,255,0.08)' }} aria-label="Close menu">
+            <div className="relative flex items-center justify-between px-4 h-[60px]" style={{ borderBottom: '1px solid #E2DED6' }}>
+              <Logo onClick={() => setDrawerOpen(false)} />
+              <button onClick={() => setDrawerOpen(false)} className="grid place-items-center w-10 h-10 text-[#0D0C14]" style={{ background: 'rgba(13,12,20,0.06)' }} aria-label="Close menu">
                 <X size={20} />
               </button>
             </div>
 
             <motion.nav
-              className="relative flex-1 px-6 pt-6 pb-10"
+              className="relative flex-1 px-5 pt-4 pb-10"
               initial="hidden" animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
             >
               {[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, ...NAV_LINKS].map(({ label, to }) => (
-                <motion.div key={to} variants={{ hidden: { opacity: 0, x: -30 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}>
+                <motion.div key={to} variants={{ hidden: { opacity: 0, x: 16 }, show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } } }}>
                   <Link to={to} onClick={() => setDrawerOpen(false)}
-                    className="font-display block py-2 text-white text-[40px] leading-[1.05]" style={{ fontWeight: 700, letterSpacing: '-0.03em' }}>
-                    {label}
+                    className="flex items-center justify-between py-3.5 text-[#0D0C14] text-[17px] font-semibold leading-none" style={{ borderBottom: '1px solid #E2DED6' }}>
+                    {label}<ArrowRight size={16} className="text-[#8A879A]" />
                   </Link>
                 </motion.div>
               ))}
 
-              <motion.p variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }} className="pt-8 pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-white/40">
+              <motion.p variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }} className="pt-7 pb-3 text-[11px] font-medium tracking-[0.18em] uppercase text-[#6B6880]">
                 Browse by category
               </motion.p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="bg-white" style={{ border: '1px solid #E2DED6' }}>
                 {PRODUCTS_MEGA.map((cat) => {
                   const Icon = cat.icon;
                   return (
                     <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
                       <Link to={cat.to} onClick={() => setDrawerOpen(false)}
-                        className="flex items-center gap-2.5 h-full p-3 text-[13px] font-semibold text-white/85 active:scale-[0.97] transition-transform"
-                        style={{ background: 'rgba(255,255,255,0.06)' }}>
-                        <Icon size={16} className="shrink-0" style={{ color: '#5FA9C4' }} />
+                        className="flex items-center gap-3 px-3.5 py-3 text-[14px] text-[#0D0C14] active:bg-[#F5F3EE]"
+                        style={{ borderBottom: '1px solid #EFECE6' }}>
+                        <Icon size={16} className="shrink-0" style={{ color: '#B23A6E' }} />
                         {cat.title}
                       </Link>
                     </motion.div>
@@ -267,10 +278,13 @@ export default function Navbar() {
                 })}
               </div>
 
-              <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }} className="pt-8">
-                <Link to="/contact" onClick={() => setDrawerOpen(false)} className="btn btn-primary w-full">
-                  Get a quote <ArrowRight size={16} />
+              <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }} className="pt-6 grid grid-cols-2 gap-2.5">
+                <Link to="/contact" onClick={() => setDrawerOpen(false)} className="btn btn-primary">
+                  Get a quote
                 </Link>
+                <a href={whatsappLink("Hi, I'd like to enquire about your printing services.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                  <MessageCircle size={16} style={{ color: '#1FA855' }} /> WhatsApp
+                </a>
               </motion.div>
             </motion.nav>
           </motion.div>
