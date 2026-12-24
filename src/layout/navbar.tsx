@@ -71,15 +71,15 @@ const NAV_LINKS = [
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-function Logo({ onClick }: { onClick?: () => void }) {
+function Logo({ onClick, dark = false }: { onClick?: () => void; dark?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3 shrink-0" onClick={onClick}>
-      <span className="grid place-items-center w-10 h-10 rounded-xl bg-white overflow-hidden">
+      <span className="grid place-items-center w-10 h-10 bg-white overflow-hidden" style={dark ? undefined : { boxShadow: 'inset 0 0 0 1px #E4E1DA' }}>
         <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
       </span>
-      <span className="font-display text-white leading-none" style={{ fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
-        BHOOMIKA<span style={{ color: '#D4007E' }}>.</span>
-        <span className="block text-[10px] tracking-[0.32em] font-semibold mt-1" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-body)' }}>DIGITAL</span>
+      <span className={`font-display leading-none ${dark ? 'text-white' : 'text-[#0D0C14]'}`} style={{ fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
+        BHOOMIKA<span style={{ color: '#B23A6E' }}>.</span>
+        <span className="block text-[10px] tracking-[0.32em] font-semibold mt-1" style={{ color: dark ? 'rgba(255,255,255,0.55)' : '#6B6880', fontFamily: 'var(--font-body)' }}>DIGITAL</span>
       </span>
     </Link>
   );
@@ -113,19 +113,19 @@ export default function Navbar() {
       <header
         className="fixed top-0 w-full z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500"
         style={{
-          background: scrolled || megaOpen ? 'rgba(13,12,20,0.82)' : 'rgba(13,12,20,0.55)',
+          background: scrolled || megaOpen ? 'rgba(250,249,246,0.94)' : 'rgba(250,249,246,0.86)',
           backdropFilter: 'blur(18px) saturate(1.4)',
           WebkitBackdropFilter: 'blur(18px) saturate(1.4)',
-          boxShadow: scrolled ? '0 10px 30px -12px rgba(0,0,0,0.5)' : 'none',
+          boxShadow: scrolled ? '0 10px 30px -18px rgba(13,12,20,0.35)' : 'inset 0 -1px 0 rgba(13,12,20,0.06)',
         }}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="flex items-center justify-between px-5 md:px-12 h-[72px] max-w-[1400px] mx-auto">
           <Logo />
 
-          <nav className="hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] text-white/80">
+          <nav className="hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] text-[#4A4758]">
             <button
-              className={`link-sweep flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer hover:text-white transition-colors ${megaOpen || location.pathname.startsWith('/products') || location.pathname.startsWith('/category') ? 'active text-white' : ''}`}
+              className={`link-sweep flex items-center gap-1.5 bg-transparent border-0 p-0 cursor-pointer hover:text-[#0D0C14] transition-colors ${megaOpen || location.pathname.startsWith('/products') || location.pathname.startsWith('/category') ? 'active text-[#0D0C14]' : ''}`}
               onMouseEnter={() => setMegaOpen(true)}
               onFocus={() => setMegaOpen(true)}
               onClick={() => { navigate('/products'); setMegaOpen(false); }}
@@ -138,7 +138,7 @@ export default function Navbar() {
                 key={to}
                 to={to}
                 onMouseEnter={() => setMegaOpen(false)}
-                className={({ isActive }) => `link-sweep hover:text-white transition-colors ${isActive ? 'active text-white' : ''}`}
+                className={({ isActive }) => `link-sweep hover:text-[#0D0C14] transition-colors ${isActive ? 'active text-[#0D0C14]' : ''}`}
               >
                 {label}
               </NavLink>
@@ -151,8 +151,8 @@ export default function Navbar() {
             </Link>
             <button
               onClick={() => setDrawerOpen(true)}
-              className="md:hidden grid place-items-center w-11 h-11 rounded-full text-white"
-              style={{ background: 'rgba(255,255,255,0.08)' }}
+              className="md:hidden grid place-items-center w-11 h-11 text-[#0D0C14]"
+              style={{ background: 'rgba(13,12,20,0.06)' }}
               aria-label="Open menu"
             >
               <Menu size={20} />
@@ -165,7 +165,7 @@ export default function Navbar() {
           {megaOpen && (
             <motion.div
               className="absolute top-full left-0 w-full overflow-hidden"
-              style={{ background: 'rgba(13,12,20,0.96)', borderTop: '1px solid rgba(255,255,255,0.06)' }}
+              style={{ background: 'rgba(250,249,246,0.98)', borderTop: '1px solid rgba(13,12,20,0.08)', boxShadow: '0 24px 40px -24px rgba(13,12,20,0.25)' }}
               initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
               animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
               exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
@@ -182,16 +182,16 @@ export default function Navbar() {
                   return (
                     <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
                       <Link to={cat.to} onClick={() => setMegaOpen(false)} className="group flex items-center gap-2.5 mb-4">
-                        <span className="grid place-items-center w-8 h-8 rounded-lg transition-colors duration-300 group-hover:bg-[#D4007E]" style={{ background: 'rgba(255,255,255,0.08)' }}>
-                          <Icon size={15} className="text-white" />
+                        <span className="grid place-items-center w-8 h-8 transition-colors duration-300 group-hover:bg-[#E9E2EA]" style={{ background: 'rgba(13,12,20,0.05)' }}>
+                          <Icon size={15} className="text-[#0D0C14]" />
                         </span>
-                        <span className="text-[14px] font-semibold text-white">{cat.title}</span>
+                        <span className="text-[14px] font-semibold text-[#0D0C14]">{cat.title}</span>
                       </Link>
                       <ul className="space-y-2 pl-[42px]">
                         {cat.items.map((item) => (
                           <li key={item}>
                             <Link to={cat.to} onClick={() => setMegaOpen(false)}
-                              className="text-[13px] text-white/55 hover:text-white inline-block transition-[color,transform] duration-300 hover:translate-x-1">
+                              className="text-[13px] text-[#6B6880] hover:text-[#0D0C14] inline-block transition-[color,transform] duration-300 hover:translate-x-1">
                               {item}
                             </Link>
                           </li>
@@ -202,8 +202,8 @@ export default function Navbar() {
                 })}
                 <motion.div
                   variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-                  className="relative overflow-hidden rounded-2xl p-6 flex flex-col justify-between"
-                  style={{ background: 'linear-gradient(135deg, #2D24B5, #D4007E)' }}
+                  className="relative overflow-hidden p-6 flex flex-col justify-between"
+                  style={{ background: '#2B2750' }}
                 >
                   <p className="font-display text-white text-[22px] leading-[1.05]" style={{ fontWeight: 700 }}>Something custom in mind?</p>
                   <Link to="/contact" onClick={() => setMegaOpen(false)} className="inline-flex items-center gap-2 text-white font-semibold text-sm mt-6">
@@ -228,8 +228,8 @@ export default function Navbar() {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="relative flex items-center justify-between px-5 h-[72px]">
-              <Logo onClick={() => setDrawerOpen(false)} />
-              <button onClick={() => setDrawerOpen(false)} className="grid place-items-center w-11 h-11 rounded-full text-white" style={{ background: 'rgba(255,255,255,0.08)' }} aria-label="Close menu">
+              <Logo dark onClick={() => setDrawerOpen(false)} />
+              <button onClick={() => setDrawerOpen(false)} className="grid place-items-center w-11 h-11 text-white" style={{ background: 'rgba(255,255,255,0.08)' }} aria-label="Close menu">
                 <X size={20} />
               </button>
             </div>
@@ -257,9 +257,9 @@ export default function Navbar() {
                   return (
                     <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
                       <Link to={cat.to} onClick={() => setDrawerOpen(false)}
-                        className="flex items-center gap-2.5 h-full p-3 rounded-xl text-[13px] font-semibold text-white/85 active:scale-[0.97] transition-transform"
+                        className="flex items-center gap-2.5 h-full p-3 text-[13px] font-semibold text-white/85 active:scale-[0.97] transition-transform"
                         style={{ background: 'rgba(255,255,255,0.06)' }}>
-                        <Icon size={16} className="shrink-0" style={{ color: '#4CC3F0' }} />
+                        <Icon size={16} className="shrink-0" style={{ color: '#5FA9C4' }} />
                         {cat.title}
                       </Link>
                     </motion.div>

@@ -16,14 +16,14 @@ interface ProductCardProps {
 export function ProductCard({ product, className }: ProductCardProps) {
   return (
     <Link to={`/category/${product.categorySlug}/${product.slug}`} className={cn('group block', className)}>
-      <div className="lift relative aspect-[4/5] rounded-[20px] overflow-hidden bg-white">
+   <div className="lift relative aspect-square overflow-hidden bg-white">
         {product.image ? (
           <img src={product.image} alt={product.name} loading="lazy"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
         ) : (
           <PrintArt category={product.categorySlug} title={product.name} seed={product.slug} detail={product.description} />
         )}
-        <span className="absolute top-3 right-3 grid place-items-center w-9 h-9 rounded-full bg-white text-[#0D0C14] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+        <span className="absolute top-3 right-3 grid place-items-center w-9 h-9 bg-white text-[#0D0C14] opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
           <ArrowUpRight size={17} />
         </span>
       </div>
@@ -37,7 +37,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </p>
         ) : (
           <p className="mt-1 text-[13px] text-[#5E5B6E]">
-            Custom sizes &amp; finishes · <span className="font-semibold text-[#D4007E]">Get a quote</span>
+            Custom sizes &amp; finishes · <span className="font-semibold text-[#B23A6E]">Get a quote</span>
           </p>
         )}
       </div>

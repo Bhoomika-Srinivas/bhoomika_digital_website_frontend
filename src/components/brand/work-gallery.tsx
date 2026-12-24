@@ -54,7 +54,7 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[300px]' }
             key={it.src}
             type="button"
             onClick={() => setOpen(i)}
-            className={`group relative overflow-hidden rounded-[18px] md:rounded-[26px] bg-[#17151F] text-left ${it.span}`}
+            className={`group relative overflow-hidden   bg-[#17151F] text-left ${it.span}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -72,7 +72,7 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[300px]' }
                 <span className="block text-[10px] md:text-[11px] font-medium tracking-[0.18em] uppercase text-white/70">{it.tag}</span>
                 <span className="block mt-1 text-[15px] md:text-[22px] font-semibold tracking-[-0.02em] leading-tight">{it.title}</span>
               </span>
-              <span className="hidden md:grid shrink-0 place-items-center w-11 h-11 rounded-full bg-white/15 backdrop-blur-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+              <span className="hidden md:grid shrink-0 place-items-center w-11 h-11 bg-white/15 backdrop-blur-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
                 {it.video ? <Play size={16} /> : <Maximize2 size={16} />}
               </span>
             </span>
@@ -89,7 +89,7 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[300px]' }
             onClick={close}
             role="dialog" aria-modal="true" aria-label={current.title}
           >
-            <button onClick={close} aria-label="Close" className="absolute top-4 right-4 md:top-6 md:right-6 grid place-items-center w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors">
+            <button onClick={close} aria-label="Close" className="absolute top-4 right-4 md:top-6 md:right-6 grid place-items-center w-12 h-12 bg-white/10 text-white hover:bg-white/20 transition-colors">
               <X size={20} />
             </button>
             <motion.div
@@ -100,18 +100,18 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[300px]' }
               onClick={(e) => e.stopPropagation()}
             >
               {current.video ? (
-                <video src={current.src} poster={current.poster} autoPlay muted loop playsInline controls className="max-w-full max-h-[78vh] rounded-2xl" />
+                <video src={current.src} poster={current.poster} autoPlay muted loop playsInline controls className="max-w-full max-h-[78vh]" />
               ) : (
-                <img src={current.src} alt={current.title} className="max-w-full max-h-[78vh] rounded-2xl bg-white object-contain" />
+                <img src={current.src} alt={current.title} className="max-w-full max-h-[78vh] bg-white object-contain" />
               )}
             </motion.div>
             <div className="mt-6 flex items-center gap-4 text-white" onClick={(e) => e.stopPropagation()}>
-              <button onClick={() => step(-1)} aria-label="Previous" className="grid place-items-center w-11 h-11 rounded-full border border-white/20 hover:bg-white hover:text-[#0D0C14] transition-colors"><ArrowLeft size={18} /></button>
+              <button onClick={() => step(-1)} aria-label="Previous" className="grid place-items-center w-11 h-11 border border-white/20 hover:bg-white hover:text-[#0D0C14] transition-colors"><ArrowLeft size={18} /></button>
               <p className="text-center min-w-[180px]">
                 <span className="block text-[11px] tracking-[0.18em] uppercase text-white/50">{current.tag}</span>
                 <span className="block text-[18px] font-semibold">{current.title}</span>
               </p>
-              <button onClick={() => step(1)} aria-label="Next" className="grid place-items-center w-11 h-11 rounded-full border border-white/20 hover:bg-white hover:text-[#0D0C14] transition-colors"><ArrowRight size={18} /></button>
+              <button onClick={() => step(1)} aria-label="Next" className="grid place-items-center w-11 h-11 border border-white/20 hover:bg-white hover:text-[#0D0C14] transition-colors"><ArrowRight size={18} /></button>
             </div>
           </motion.div>
         )}

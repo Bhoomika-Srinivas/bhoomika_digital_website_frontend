@@ -27,8 +27,10 @@ export default function LogoIntro() {
     const t3 = setTimeout(() => {
       const isMobile = window.innerWidth < 768;
       const navPad   = isMobile ? 20 : 64;
-      const cx       = window.innerWidth  / 2;
-      const cy       = window.innerHeight / 2;
+      // The page may be scaled with CSS zoom on desktop; work in page pixels
+      const zoom     = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      const cx       = window.innerWidth  / zoom / 2;
+      const cy       = window.innerHeight / zoom / 2;
       setMorphTarget({
         x:     (navPad + LOGO_H / 2) - cx,
         y:     (NAVBAR_H / 2)        - cy,
@@ -52,10 +54,10 @@ export default function LogoIntro() {
   const cardStyle: React.CSSProperties = {
     width: LOGO_SIZE, height: LOGO_SIZE,
     background:   isMorphing ? 'transparent'            : 'rgba(255,255,255,0.95)',
-    borderRadius: isMorphing ? '0px'                    : '12px',
+    borderRadius: 0,
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     overflow: 'hidden',
-    transition: 'background 0.5s ease, border-radius 0.5s ease',
+    transition: 'background 0.5s ease',
   };
 
   return (
@@ -77,7 +79,7 @@ export default function LogoIntro() {
 
           {/* Ambient glow */}
           <motion.div
-            className="absolute rounded-full pointer-events-none"
+            className="absolute pointer-events-none"
             style={{
               width: 480, height: 480,
               background: 'radial-gradient(circle, rgba(59,53,200,0.25) 0%, transparent 70%)',
@@ -106,7 +108,7 @@ export default function LogoIntro() {
             {/* Glow ring */}
             <motion.div
               className="absolute inset-0 pointer-events-none"
-              style={{ boxShadow: '0 0 56px 18px rgba(59,53,200,0.4)', borderRadius: 12 }}
+              style={{ boxShadow: '0 0 56px 18px rgba(59,53,200,0.4)', borderRadius: 0 }}
               animate={{ opacity: isSplitting || isMorphing ? 0 : 1 }}
               transition={{ duration: 0.3 }}
             />

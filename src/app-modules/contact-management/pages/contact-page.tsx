@@ -24,7 +24,7 @@ const SERVICES = [
 ];
 
 const FIELD =
-  'w-full h-12 px-4 rounded-2xl bg-[#F5F3EE] border border-transparent text-[15px] text-[#0D0C14] placeholder:text-[#8A879A] outline-none transition-all duration-300 focus:bg-white focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10';
+  'w-full h-12 px-4  bg-[#F5F3EE] border border-transparent text-[15px] text-[#0D0C14] placeholder:text-[#8A879A] outline-none transition-all duration-300 focus:bg-white focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10';
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
@@ -55,25 +55,26 @@ export default function ContactPage() {
 
   const quick = [
     { icon: MessageCircle, label: 'WhatsApp', value: BUSINESS.phoneDisplay, href: whatsappLink("Hi, I'd like to enquire about your printing services."), bg: '#25D366', ext: true },
-    { icon: Phone,         label: 'Call',     value: BUSINESS.phoneDisplay, href: PHONE_HREF,  bg: '#4CC3F0' },
-    { icon: Mail,          label: 'Email',    value: BUSINESS.email,        href: mailtoLink(), bg: '#D4007E' },
+    { icon: Phone,         label: 'Call',     value: BUSINESS.phoneDisplay, href: PHONE_HREF,  bg: '#5FA9C4' },
+    { icon: Mail,          label: 'Email',    value: BUSINESS.email,        href: mailtoLink(), bg: '#B23A6E' },
   ];
 
   return (
     <div style={{ background: '#F5F3EE' }}>
       <PageHero
         eyebrow="Get in touch"
+        image="/hero-building.webp"
         title={["Let's talk", '[print.]']}
-        accent="#D4007E"
+        accent="#B23A6E"
         intro="Tell us what you need and we'll reply with options and a price, usually within one business day."
       />
 
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-14 md:py-20 grid lg:grid-cols-[1.25fr_0.75fr] gap-8 lg:gap-12 items-start">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-14 md:pb-20 grid lg:grid-cols-[1.25fr_0.75fr] gap-8 lg:gap-12 items-start">
 
         {/* ── Form ── */}
         <Reveal>
           <form
-            className="rounded-[28px] bg-white border border-[#DCD8D0] p-5 md:p-10 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]"
+            className="bg-white border border-[#DCD8D0] p-5 md:p-10 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]"
             onSubmit={(e) => { e.preventDefault(); window.open(waLink, '_blank', 'noopener,noreferrer'); }}
           >
             <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3vw, 38px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
@@ -117,8 +118,8 @@ export default function ContactPage() {
               return (
                 <StaggerItem key={q.label}>
                   <a href={q.href} {...(q.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="group lift flex items-center gap-4 rounded-[20px] bg-white border border-[#DCD8D0] p-4">
-                    <span className="grid place-items-center w-12 h-12 shrink-0 rounded-2xl text-white transition-transform duration-500 group-hover:rotate-12" style={{ background: q.bg }}>
+                    className="group lift flex items-center gap-4 bg-white border border-[#DCD8D0] p-4">
+                    <span className="grid place-items-center w-12 h-12 shrink-0 text-white transition-transform duration-500 group-hover:rotate-12" style={{ background: q.bg }}>
                       <Icon size={21} />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -133,22 +134,22 @@ export default function ContactPage() {
           </Stagger>
 
           <Reveal delay={0.15}>
-            <div className="relative overflow-hidden rounded-[24px] p-6 text-white" style={{ background: '#0D0C14' }}>
+            <div className="relative overflow-hidden p-6 text-white" style={{ background: '#0D0C14' }}>
               <div className="relative flex items-start gap-3">
-                <MapPin size={20} style={{ color: '#F4D64A' }} className="mt-0.5 shrink-0" />
+                <MapPin size={20} style={{ color: '#D8B85C' }} className="mt-0.5 shrink-0" />
                 <div>
                   <p className="font-display text-[22px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Visit the shop</p>
                   <p className="mt-1 text-white/65 text-[14px]">{BUSINESS.city}, {BUSINESS.region}</p>
                 </div>
               </div>
               <div className="relative mt-5 flex items-start gap-3">
-                <Clock size={20} style={{ color: '#4CC3F0' }} className="mt-0.5 shrink-0" />
+                <Clock size={20} style={{ color: '#5FA9C4' }} className="mt-0.5 shrink-0" />
                 <div className="text-[14px] text-white/75 leading-relaxed">
                   <p>{BUSINESS.hours.weekdays}</p>
                   <p>{BUSINESS.hours.sunday}</p>
                 </div>
               </div>
-              <div className="relative mt-6 aspect-[4/3] rounded-2xl overflow-hidden bg-white/5">
+              <div className="relative mt-6 aspect-[4/3] overflow-hidden bg-white/5">
                 <iframe
                   title={`${BUSINESS.name} location`}
                   src={BUSINESS.mapEmbedUrl}

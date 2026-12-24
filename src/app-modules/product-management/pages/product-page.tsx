@@ -1,11 +1,11 @@
 import { useState, useMemo, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Paperclip, ArrowLeft, ArrowRight, X, CheckCircle, Send, MessageCircle, Sparkles } from 'lucide-react';
+import { Paperclip, ArrowLeft, ArrowRight, X, CheckCircle, Send, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { getProductBySlug, getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
 import { PageHero } from '@/components/brand/page-hero';
-import { photoFor } from '@/config/product-photos';
+import { categoryPicture, photoFor } from '@/config/product-photos';
 import { CATEGORY_VISUALS, visualFor } from '@/config/category-visuals';
 import { Eyebrow, Reveal, Stagger, StaggerItem } from '@/components/motion/motion';
 import { NotFound } from '@/layout/root-layout';
@@ -14,10 +14,10 @@ import { cn } from '@/lib/utils';
 import { BUSINESS, PHONE_HREF, mailtoLink, whatsappLink } from '@/config/business';
 
 const SELECT =
-  'w-full h-12 pl-4 pr-10 border border-[#DCD8D0] rounded-2xl text-[15px] text-[#0D0C14] bg-[#F5F3EE] outline-none focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10 transition-all cursor-pointer';
+  'w-full h-12 pl-4 pr-10 border border-[#DCD8D0]  text-[15px] text-[#0D0C14] bg-[#F5F3EE] outline-none focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10 transition-all cursor-pointer';
 
 const INPUT =
-  'w-full h-12 px-4 border border-[#DCD8D0] rounded-2xl text-[15px] text-[#0D0C14] bg-white outline-none focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10 transition-all placeholder:text-[#8A879A]';
+  'w-full h-12 px-4 border border-[#DCD8D0]  text-[15px] text-[#0D0C14] bg-white outline-none focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10 transition-all placeholder:text-[#8A879A]';
 
 export default function ProductPage() {
   const { categorySlug, productSlug } = useParams<{
@@ -128,29 +128,22 @@ export default function ProductPage() {
     <div className="bg-background">
       <PageHero
         eyebrow={category.name}
+        image={heroPic ?? categoryPicture(category.slug)}
         title={[product.name]}
         intro={product.description}
         crumbs={[{ label: 'Home', to: '/' }, { label: category.name, to: `/category/${category.slug}` }, { label: product.name }]}
         accent={v.accent}
-        actions={
-          <>
-            <a href="#configure" className="btn btn-primary">Configure &amp; get a quote <ArrowRight size={16} /></a>
-            <a href={whatsappLink(`Hi ${BUSINESS.name}! I'd like a quote for ${product.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-dark">
-              <MessageCircle size={17} /> WhatsApp
-            </a>
-          </>
-        }
-        aside={heroPic ? (
-          <div className="aspect-[4/5] max-w-[320px] md:ml-auto rounded-[22px] overflow-hidden bg-white">
-            <img src={heroPic} alt={product.name} className="w-full h-full object-cover" />
-          </div>
-        ) : undefined}
       />
 
-      <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 py-14 md:py-20 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start scroll-mt-24">
+      <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 py-8 md:py-12 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start scroll-mt-24">
 
         {/* ── LEFT: what you can choose ── */}
         <Reveal className="lg:sticky lg:top-28">
+          {heroPic && (
+            <div className="aspect-square mb-8 overflow-hidden bg-white">
+              <img src={heroPic} alt={product.name} className="w-full h-full object-cover" />
+            </div>
+          )}
           <Eyebrow>At a glance</Eyebrow>
           <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
             Made to your spec.
@@ -163,8 +156,8 @@ export default function ProductPage() {
               </div>
             ))}
           </dl>
-          <div className="mt-6 flex items-start gap-3 rounded-2xl p-4 bg-white border border-[#DCD8D0]">
-            <span className="grid place-items-center w-9 h-9 shrink-0 rounded-xl" style={{ background: '#F4D64A' }}><Sparkles size={17} color="#0D0C14" /></span>
+          <div className="mt-6 flex items-start gap-3 p-4 bg-white border border-[#DCD8D0]">
+            <span className="grid place-items-center w-9 h-9 shrink-0" style={{ background: '#D8B85C' }}><Sparkles size={17} color="#0D0C14" /></span>
             <p className="text-[13px] leading-relaxed text-[#5E5B6E]">
               <span className="font-semibold text-[#0D0C14]">No design yet?</span> Our team can create one for you. Just mention it in the instructions.
             </p>
@@ -173,13 +166,13 @@ export default function ProductPage() {
 
         {/* ── RIGHT: configurator ── */}
         <Reveal delay={0.1}>
-          <div className="rounded-[28px] bg-white border border-[#DCD8D0] p-5 md:p-8 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]">
+          <div className="bg-white border border-[#DCD8D0] p-5 md:p-8 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]">
             <p className="text-[12px] font-medium tracking-[0.16em] uppercase text-[#5E5B6E]">Configure</p>
             <div className="mt-5 space-y-4">
               {opts?.sizes && opts.sizes.length > 0 && (
                 <OptionRow label="Size">
                   <select className={SELECT} value={selectedSize} onChange={(e) => setSelectedSize(e.target.value)}>
-                    {opts.sizes.map((s) => <option key={s}>{s}</option>)}
+          {opts.sizes.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </OptionRow>
               )}
@@ -187,7 +180,7 @@ export default function ProductPage() {
               {opts?.materials && opts.materials.length > 0 && (
                 <OptionRow label="Material">
                   <select className={SELECT} value={selectedMaterial} onChange={(e) => setSelectedMaterial(e.target.value)}>
-                    {opts.materials.map((m) => <option key={m}>{m}</option>)}
+          {opts.materials.map((m) => <option key={m}>{m}</option>)}
                   </select>
                 </OptionRow>
               )}
@@ -195,7 +188,7 @@ export default function ProductPage() {
               {opts?.finishes && opts.finishes.length > 0 && (
                 <OptionRow label="Finish">
                   <select className={SELECT} value={selectedFinish} onChange={(e) => setSelectedFinish(e.target.value)}>
-                    {opts.finishes.map((f) => <option key={f}>{f}</option>)}
+          {opts.finishes.map((f) => <option key={f}>{f}</option>)}
                   </select>
                 </OptionRow>
               )}
@@ -203,7 +196,7 @@ export default function ProductPage() {
               {opts?.printPositions && opts.printPositions.length > 0 && (
                 <OptionRow label="Print position">
                   <select className={SELECT} value={selectedPrintPos} onChange={(e) => setSelectedPrintPos(e.target.value)}>
-                    {opts.printPositions.map((p) => <option key={p}>{p}</option>)}
+          {opts.printPositions.map((p) => <option key={p}>{p}</option>)}
                   </select>
                 </OptionRow>
               )}
@@ -211,7 +204,7 @@ export default function ProductPage() {
               {opts?.colors && opts.colors.length > 0 && (
                 <OptionRow label="Colour">
                   <select className={SELECT} value={selectedColor} onChange={(e) => setSelectedColor(e.target.value)}>
-                    {opts.colors.map((c) => <option key={c}>{c}</option>)}
+          {opts.colors.map((c) => <option key={c}>{c}</option>)}
                   </select>
                 </OptionRow>
               )}
@@ -220,7 +213,7 @@ export default function ProductPage() {
                 <OptionRow key={key} label={key}>
                   <select
                     className={SELECT}
-                    value={selectedVariants[key] ?? ''}
+          value={selectedVariants[key] ?? ''}
                     onChange={(e) => setSelectedVariants((prev) => ({ ...prev, [key]: e.target.value }))}
                   >
                     {values.map((v) => <option key={v}>{v}</option>)}
@@ -233,7 +226,7 @@ export default function ProductPage() {
                 <div className="flex flex-wrap gap-2">
                   {opts?.quantities.map((q) => (
                     <button key={q} type="button" onClick={() => setQuantity(q)}
-                      className={cn('h-10 min-w-[56px] px-3 rounded-full text-[13px] font-semibold border transition-all duration-300 active:scale-95',
+                      className={cn('h-10 min-w-[56px] px-3 text-[13px] font-semibold border transition-all duration-300 active:scale-95',
                         quantity === q ? 'bg-[#0D0C14] text-white border-[#0D0C14]' : 'bg-white text-[#0D0C14] border-[#DCD8D0] hover:border-[#0D0C14]')}>
                       {q}
                     </button>
@@ -258,14 +251,14 @@ export default function ProductPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className={cn(
-                    'w-full flex items-center gap-3 px-4 py-4 border-2 rounded-2xl text-sm font-medium transition-all duration-300',
+          'w-full flex items-center gap-3 px-4 py-4 border-2  text-sm font-medium transition-all duration-300',
                     designFileName
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#D4007E] hover:bg-[#D4007E]/[0.04]'
+                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#B23A6E] hover:bg-[#B23A6E]/[0.04]'
                   )}
                 >
-                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#D4007E]'} />
-                  <span className="flex-1 text-left truncate">{designFileName || 'Add your artwork file'}</span>
+                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#B23A6E]'} />
+         <span className="flex-1 text-left truncate">{designFileName || 'Add your artwork file'}</span>
                   {designFileName && <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />}
                 </button>
                 <p className="text-[12px] text-[#5E5B6E] mt-1.5">PDF, AI, PSD, PNG, JPG, SVG or EPS. You'll share the file with us in the chat.</p>
@@ -278,13 +271,13 @@ export default function ProductPage() {
                   onChange={(e) => setCustomNote(e.target.value)}
                   rows={2}
                   placeholder="e.g. Pantone 185 C for the logo, bleed already included"
-                  className="w-full px-4 py-3 border border-[#DCD8D0] rounded-2xl text-sm text-[#0D0C14] placeholder:text-[#8A879A] outline-none focus:border-[#2D24B5] focus:ring-4 focus:ring-[#2D24B5]/10 transition-all resize-none"
+                  className="w-full px-4 py-3 border border-[#DCD8D0] text-sm text-[#0D0C14] placeholder:text-[#8A879A] outline-none focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10 transition-all resize-none"
                 />
               </div>
             </div>
 
             {/* Summary */}
-            <div className="mt-6 rounded-2xl overflow-hidden" style={{ background: '#0D0C14' }}>
+            <div className="mt-6 overflow-hidden" style={{ background: '#0D0C14' }}>
               <div className="px-5 pt-5 pb-4 text-white">
                 <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-white/45">Quote summary</p>
                 <motion.div layout className="mt-3 space-y-2">
@@ -337,7 +330,7 @@ export default function ProductPage() {
           onClick={(e) => { if (e.target === e.currentTarget && !submitted) setShowModal(false); }}
         >
           <motion.div
-            className="w-full max-w-md bg-white rounded-[24px] shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-md bg-white shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
             initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -352,7 +345,7 @@ export default function ProductPage() {
               {!submitted && (
                 <button
                   onClick={() => setShowModal(false)}
-                  className="p-1.5 rounded-lg text-on-surface-variant/75 hover:text-primary hover:bg-surface-container transition-colors"
+                  className="p-1.5 text-on-surface-variant/75 hover:text-primary hover:bg-surface-container transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -362,7 +355,7 @@ export default function ProductPage() {
             {submitted ? (
               /* Success state */
               <div className="px-6 py-10 text-center">
-                <div className="w-14 h-14 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-5">
+                <div className="w-14 h-14 bg-emerald-50 flex items-center justify-center mx-auto mb-5">
                   <CheckCircle size={28} className="text-emerald-500" />
                 </div>
                 <h3 className="text-xl font-semibold text-on-surface mb-2">Almost done</h3>
@@ -380,7 +373,7 @@ export default function ProductPage() {
                 </p>
                 <button
                   onClick={() => { setShowModal(false); setSubmitted(false); }}
-                  className="h-10 px-6 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  className="h-10 px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
                   style={{ background: '#14121F' }}
                 >
                   Done
@@ -391,7 +384,7 @@ export default function ProductPage() {
               <form onSubmit={handleSubmitQuote} className="px-6 py-5 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Full Name <span style={{ color: '#D4007E' }}>*</span>
+                    Full Name <span style={{ color: '#B23A6E' }}>*</span>
                   </label>
                   <input
                     type="text"
@@ -399,7 +392,7 @@ export default function ProductPage() {
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Your name"
                     className={INPUT}
-                  />
+         />
                 </div>
 
                 <div>
@@ -412,12 +405,12 @@ export default function ProductPage() {
                     onChange={(e) => setContactCompany(e.target.value)}
                     placeholder="Your company"
                     className={INPUT}
-                  />
+         />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Phone Number <span style={{ color: '#D4007E' }}>*</span>
+                    Phone Number <span style={{ color: '#B23A6E' }}>*</span>
                   </label>
                   <input
                     type="tel"
@@ -425,12 +418,12 @@ export default function ProductPage() {
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+91 ••••• •••••"
                     className={INPUT}
-                  />
+         />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Email Address <span style={{ color: '#D4007E' }}>*</span>
+                    Email Address <span style={{ color: '#B23A6E' }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -438,7 +431,7 @@ export default function ProductPage() {
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="you@company.com"
                     className={INPUT}
-                  />
+         />
                 </div>
 
                 <div>
@@ -452,7 +445,7 @@ export default function ProductPage() {
                         type="button"
                         onClick={() => setContactMethod(method)}
                         className={cn(
-                          'flex-1 h-9 rounded-xl text-xs font-semibold border transition-all',
+             'flex-1 h-9  text-xs font-semibold border transition-all',
                           contactMethod === method
                             ? 'border-[#14121F] bg-[#14121F] text-white'
                             : 'border-soft-separator text-on-surface-variant hover:border-outline hover:bg-surface-container-low'
@@ -465,7 +458,7 @@ export default function ProductPage() {
                 </div>
 
                 {/* Auto-included config summary */}
-                <div className="rounded-xl bg-surface-container-low border border-soft-separator/60 px-4 py-3">
+                <div className="bg-surface-container-low border border-soft-separator/60 px-4 py-3">
                   <p className="text-[10px] font-medium uppercase tracking-wider text-on-surface-variant/75 mb-2">Your configuration</p>
                   <div className="space-y-1">
                     {summaryRows.map(({ label, value }) => (
@@ -478,13 +471,13 @@ export default function ProductPage() {
                 </div>
 
                 {formError && (
-                  <p className="text-xs font-medium" style={{ color: '#D4007E' }}>{formError}</p>
+                  <p className="text-xs font-medium" style={{ color: '#B23A6E' }}>{formError}</p>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full h-11 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                  style={{ background: '#D4007E' }}
+                  className="w-full h-11 text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+                  style={{ background: '#B23A6E' }}
                 >
                   <Send size={15} />
                   {contactMethod === 'Email' ? 'Send by Email' : 'Send on WhatsApp'}

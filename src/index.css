@@ -3,23 +3,28 @@
 /* ── Color tokens ─────────────────────────────────────────────────
    Ink & paper with process-colour accents, the way a print shop sees it:
      Ink       #0D0C14 → dark sections, headings
-     Violet    #2D24B5 → brand (from the logo)
-     Cyan      #4CC3F0, Magenta #D4007E, Yellow #F4D64A → CMYK accents
+     Violet    #3A3480 → brand (from the logo)
+     Cyan      #5FA9C4, Magenta #B23A6E, Yellow #D8B85C → CMYK accents
      Paper     #F5F3EE → page background
 */
+/* Sharp corners everywhere: the brand uses square edges, form controls included. */
+@layer base {
+  *, *::before, *::after { border-radius: 0 !important; }
+}
+
 @theme {
   --color-ink:                      #0D0C14;
   --color-ink-2:                    #17151F;
-  --color-violet:                   #2D24B5;
-  --color-cyan:                     #4CC3F0;
-  --color-magenta:                  #D4007E;
-  --color-yellow:                   #F4D64A;
+  --color-violet:                   #3A3480;
+  --color-cyan:                     #5FA9C4;
+  --color-magenta:                  #B23A6E;
+  --color-yellow:                   #D8B85C;
   --color-paper:                    #F5F3EE;
 
   --color-primary:                  #14121F;
   --color-primary-foreground:       #ffffff;
   --color-on-primary:               #ffffff;
-  --color-secondary:                #2D24B5;
+  --color-secondary:                #3A3480;
   --color-secondary-foreground:     #ffffff;
   --color-on-secondary:             #ffffff;
   --color-secondary-container:      #3B32C8;
@@ -34,7 +39,7 @@
   --color-surface-container-lowest: #F5F3EE;
   --color-paper-white:              #F5F3EE;
   --color-soft-separator:           #DCD8D0;
-  --color-outline:                  #2D24B5;
+  --color-outline:                  #3A3480;
   --color-outline-variant:          #E7E3DA;
   /* shadcn/ui compat */
   --color-foreground:               #0D0C14;
@@ -44,13 +49,13 @@
   --color-popover-foreground:       #0D0C14;
   --color-muted:                    #EFECE6;
   --color-muted-foreground:         #5E5B6E;
-  --color-accent:                   #F4D64A;
+  --color-accent:                   #D8B85C;
   --color-accent-foreground:        #0D0C14;
-  --color-destructive:              #D4007E;
+  --color-destructive:              #B23A6E;
   --color-destructive-foreground:   #ffffff;
   --color-border:                   #CCC8C0;
   --color-input:                    #DCD8D0;
-  --color-ring:                     #2D24B5;
+  --color-ring:                     #3A3480;
 }
 
 :root {
@@ -194,7 +199,7 @@
   }
 
   ::selection {
-    background-color: #D4007E;
+    background-color: #B23A6E;
     color: #ffffff;
   }
 }
@@ -230,7 +235,7 @@ select {
 
 /* ── Accessibility ────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #2D24B5;
+  outline: 2px solid #3A3480;
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -269,7 +274,7 @@ select {
   gap: 10px;
   height: 52px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: 0;
   font-weight: 500;
   font-size: 14px;
   letter-spacing: 0;
@@ -282,13 +287,13 @@ select {
 .btn:active { transform: scale(0.96); }
 .btn svg { transition: transform 0.35s var(--ease-out-expo); }
 .btn:hover svg { transform: translateX(4px); }
-.btn-primary { background: #D4007E; color: #fff; }
+.btn-primary { background: #B23A6E; color: #fff; }
 .btn-primary::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #2D24B5;
+  background: #3A3480;
   transform: translateY(101%);
   transition: transform 0.5s var(--ease-out-expo);
 }
@@ -298,12 +303,12 @@ select {
 .btn-ghost-dark { border: 1.5px solid rgba(255,255,255,0.35); color: #fff; background: rgba(255,255,255,0.04); }
 .btn-ghost-dark:hover { border-color: #fff; background: #fff; color: #0D0C14; }
 .btn-ink { background: #0D0C14; color: #fff; }
-.btn-ink:hover { background: #2D24B5; }
+.btn-ink:hover { background: #3A3480; }
 @media (max-width: 640px) { .btn { height: 50px; padding: 0 22px; } }
 
 /* ── Links with a sweeping underline ──────────────────────────── */
 .link-sweep {
-  background-image: linear-gradient(90deg, #4CC3F0, #D4007E, #F4D64A);
+  background-image: linear-gradient(90deg, #5FA9C4, #B23A6E, #D8B85C);
   background-size: 0% 2px;
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -316,10 +321,35 @@ select {
 @keyframes page-enter { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
 .page-enter { animation: page-enter 0.55s var(--ease-out-expo) both; }
 
+/* ── Ticker strip ─────────────────────────────────────────────── */
+@keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-speed, 40s) linear infinite; will-change: transform; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
 /* ── Side-scrolling rows line up with the page grid ─────────── */
 .bestseller-row { padding-left: 20px; padding-right: 20px; scroll-padding-left: 20px; }
 @media (min-width: 768px) {
   .bestseller-row { padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px)); padding-right: 48px; scroll-padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px)); }
+}
+
+/* ── Home hero video: fades into the page ───────────────────── */
+.hero-video {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .hero-video {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to top, transparent 0%, #000 22%);
+            mask-composite: intersect;
+  }
+}
+
+/* ── Desktop scale: the site reads best a little smaller than 1:1 ── */
+@media (min-width: 1024px) {
+  html { zoom: 0.85; }
 }
 
 /* ── Cards ────────────────────────────────────────────────────── */
@@ -328,7 +358,7 @@ select {
 .lift:active { transform: translateY(-2px) scale(0.99); }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-enter { animation: none !important; }
+  .page-enter, .marquee-track { animation: none !important; }
   .lift:hover { transform: none; }
 }
 

@@ -100,7 +100,7 @@ export default function HeroIllustration({ projectIndex: _p = 0 }: Props) {
         width:        '100%',
         // Portrait crop: tall enough to show roller at top + full banner
         aspectRatio:  '3 / 4',
-        borderRadius: '18px',
+        borderRadius: 0,
         overflow:     'hidden',
         // Layered shadow for photorealistic depth
         boxShadow:    [

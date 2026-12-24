@@ -52,7 +52,7 @@ export default function RootLayout() {
         <motion.div
           key={'bar-' + location.pathname}
           className="fixed top-0 left-0 right-0 z-[70] h-[3px] origin-left pointer-events-none"
-          style={{ background: 'linear-gradient(90deg, #4CC3F0, #D4007E, #F4D64A)' }}
+          style={{ background: 'linear-gradient(90deg, #5FA9C4, #B23A6E, #D8B85C)' }}
           initial={{ scaleX: 0, opacity: 1 }}
           animate={{ scaleX: 1, opacity: 0 }}
           transition={{ scaleX: { duration: 0.7, ease: EASE }, opacity: { duration: 0.3, delay: 0.6 } }}
@@ -71,7 +71,7 @@ export default function RootLayout() {
           aria-label="Chat with us on WhatsApp"
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-8 right-8 z-40 hidden md:flex items-center gap-3 pl-2 pr-5 py-2 rounded-full text-white"
+          className="fixed bottom-8 right-8 z-40 hidden md:flex items-center gap-3 pl-2 pr-5 py-2 text-white"
           style={{ background: '#0D0C14', boxShadow: '0 14px 40px -12px rgba(13,12,20,0.6)', border: '1px solid rgba(255,255,255,0.1)' }}
           initial={{ opacity: 0, y: 30, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -79,8 +79,8 @@ export default function RootLayout() {
           whileHover={{ y: -4 }}
           whileTap={{ scale: 0.95 }}
         >
-          <span className="relative grid place-items-center w-10 h-10 rounded-full" style={{ background: '#25D366' }}>
-            <span className="absolute inset-0 rounded-full animate-ping" style={{ background: '#25D366', opacity: 0.35 }} />
+          <span className="relative grid place-items-center w-10 h-10" style={{ background: '#25D366' }}>
+            <span className="absolute inset-0 animate-ping" style={{ background: '#25D366', opacity: 0.35 }} />
             <MessageCircle size={19} className="relative" />
           </span>
           <span className="leading-none">
@@ -90,7 +90,7 @@ export default function RootLayout() {
         </motion.a>
 
         {/* ── Phone bottom bar ── */}
-        <nav className="fixed bottom-3 left-3 right-3 z-50 md:hidden flex justify-around items-center h-16 rounded-2xl text-white"
+        <nav className="fixed bottom-3 left-3 right-3 z-50 md:hidden flex justify-around items-center h-16 text-white"
           style={{ background: 'rgba(13,12,20,0.88)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 12px 30px -10px rgba(0,0,0,0.5)' }}>
           <NavLink to="/products" className={({ isActive }) => `flex flex-col items-center gap-1 px-4 active:scale-95 transition-transform ${isActive ? 'text-white' : 'text-white/60'}`}>
             <LayoutGrid size={20} />

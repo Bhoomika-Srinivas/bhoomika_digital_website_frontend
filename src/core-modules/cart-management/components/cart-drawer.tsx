@@ -13,7 +13,7 @@ export default function CartDrawer() {
       <div
         onClick={closeCart}
         className={cn(
-          'fixed inset-0 z-50 bg-black/40 transition-opacity duration-200',
+     'fixed inset-0 z-50 bg-black/40 transition-opacity duration-200',
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         )}
       />
@@ -21,7 +21,7 @@ export default function CartDrawer() {
       {/* Panel */}
       <aside
         className={cn(
-          'fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[420px] bg-white flex flex-col',
+     'fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[420px] bg-white flex flex-col',
           'transition-transform duration-300 ease-out shadow-2xl',
           isOpen ? 'translate-x-0' : 'translate-x-full'
         )}
@@ -41,7 +41,7 @@ export default function CartDrawer() {
           </div>
           <button
             onClick={closeCart}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-colors"
+            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-colors"
             aria-label="Close cart"
           >
             <X size={18} />
@@ -52,7 +52,7 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full gap-5 px-6 py-16 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center">
+              <div className="w-16 h-16 bg-slate-50 flex items-center justify-center">
                 <ShoppingCart size={24} className="text-slate-300" />
               </div>
               <div>
@@ -63,7 +63,7 @@ export default function CartDrawer() {
               </div>
               <button
                 onClick={closeCart}
-                className="h-10 px-5 bg-[#4338CA] text-white text-sm font-semibold rounded-xl hover:bg-[#3730A3] transition-colors"
+                className="h-10 px-5 bg-[#4338CA] text-white text-sm font-semibold hover:bg-[#3730A3] transition-colors"
               >
                 Continue shopping
               </button>
@@ -73,7 +73,7 @@ export default function CartDrawer() {
               {items.map((item) => (
                 <li key={item.cartId} className="flex gap-4 py-4">
                   {/* Thumbnail */}
-                  <div className="w-16 h-16 rounded-xl bg-slate-50 border border-slate-100 flex-shrink-0 overflow-hidden flex items-center justify-center">
+                  <div className="w-16 h-16 bg-slate-50 border border-slate-100 flex-shrink-0 overflow-hidden flex items-center justify-center">
                     {item.product.image ? (
                       <img
                         src={item.product.image}
@@ -106,7 +106,7 @@ export default function CartDrawer() {
                             if (n <= 0) removeItem(item.cartId);
                             else updateQuantity(item.cartId, n);
                           }}
-                          className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:border-slate-300 hover:bg-slate-50 transition-colors"
+                          className="w-7 h-7 border border-slate-200 flex items-center justify-center text-slate-500 hover:border-slate-300 hover:bg-slate-50 transition-colors"
                           aria-label="Decrease quantity"
                         >
                           <Minus size={13} />
@@ -116,7 +116,7 @@ export default function CartDrawer() {
                         </span>
                         <button
                           onClick={() => updateQuantity(item.cartId, item.config.quantity + 1)}
-                          className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:border-slate-300 hover:bg-slate-50 transition-colors"
+                          className="w-7 h-7 border border-slate-200 flex items-center justify-center text-slate-500 hover:border-slate-300 hover:bg-slate-50 transition-colors"
                           aria-label="Increase quantity"
                         >
                           <Plus size={13} />
@@ -132,7 +132,7 @@ export default function CartDrawer() {
                   {/* Remove */}
                   <button
                     onClick={() => removeItem(item.cartId)}
-                    className="self-start mt-0.5 p-1 rounded text-slate-300 hover:text-red-400 transition-colors"
+                    className="self-start mt-0.5 p-1 text-slate-300 hover:text-red-400 transition-colors"
                     aria-label="Remove"
                   >
                     <Trash2 size={15} />
@@ -157,14 +157,14 @@ export default function CartDrawer() {
             <Link
               to="/checkout"
               onClick={closeCart}
-              className="flex items-center justify-center w-full h-12 bg-[#D4007E] text-white font-semibold text-sm rounded-xl hover:bg-[#C70077] transition-colors"
+              className="flex items-center justify-center w-full h-12 bg-[#B23A6E] text-white font-semibold text-sm hover:bg-[#C70077] transition-colors"
             >
               Proceed to Checkout
             </Link>
             <Link
               to="/cart"
               onClick={closeCart}
-              className="flex items-center justify-center w-full h-10 text-slate-600 text-sm font-medium border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors"
+              className="flex items-center justify-center w-full h-10 text-slate-600 text-sm font-medium border border-slate-200 hover:bg-slate-50 transition-colors"
             >
               View full cart
             </Link>

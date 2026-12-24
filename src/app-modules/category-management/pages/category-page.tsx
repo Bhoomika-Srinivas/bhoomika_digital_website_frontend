@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { useParams } from 'react-router-dom';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { getCategoryBySlug } from '@/shared/data/categories';
 import { getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
-import { BUSINESS, whatsappLink } from '@/config/business';
 import { CATEGORY_VISUALS } from '@/config/category-visuals';
 import { PageHero } from '@/components/brand/page-hero';
 import { categoryPicture, photoFor } from '@/config/product-photos';
@@ -40,8 +38,7 @@ export default function CategoryPage() {
   if (!category) return <NotFound />;
 
   const v = CATEGORY_VISUALS[category.slug];
-  const accent = v.bg === '#0D0C14' ? v.accent : v.bg === '#F4D64A' ? '#F4D64A' : v.bg;
-  const pic = categoryPicture(category.slug);
+  const accent = v.bg === '#0D0C14' ? v.accent : v.bg === '#D8B85C' ? '#D8B85C' : v.bg;
   const tabs = [
     { slug: null as string | null, name: 'All', count: allProducts.length },
     ...category.subcategories
@@ -53,23 +50,11 @@ export default function CategoryPage() {
     <div className="bg-background">
       <PageHero
         eyebrow={`${allProducts.length} products`}
+        image={categoryPicture(category.slug)}
         title={heroLines(category.name)}
-        accent={accent === '#2D24B5' ? '#4CC3F0' : accent}
+        accent={accent === '#3A3480' ? '#5FA9C4' : accent}
         intro={category.description + '.'}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, { label: category.name }]}
-        actions={
-          <>
-            <a href={whatsappLink(`Hi ${BUSINESS.name}! I'd like a quote for ${category.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <MessageCircle size={18} /> Get a quote
-            </a>
-            <Link to="/contact" className="btn btn-ghost-dark">Send an enquiry <ArrowRight size={16} /></Link>
-          </>
-        }
-        aside={pic ? (
-          <div className="aspect-[5/4] max-w-[380px] md:ml-auto rounded-[22px] overflow-hidden bg-white">
-            <img src={pic} alt={category.name} className="w-full h-full object-cover" />
-          </div>
-        ) : undefined}
       />
 
       {/* ── Filter chips ── */}
@@ -82,10 +67,10 @@ export default function CategoryPage() {
                 <button
                   key={t.slug ?? 'all'}
                   onClick={() => setActiveSubcat(t.slug)}
-                  className={`relative shrink-0 h-10 px-4 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 active:scale-95 ${active ? 'text-white' : 'text-[#0D0C14] hover:bg-black/5'}`}
+                  className={`relative shrink-0 h-10 px-4  text-[13px] font-semibold whitespace-nowrap transition-colors duration-300 active:scale-95 ${active ? 'text-white' : 'text-[#0D0C14] hover:bg-black/5'}`}
                 >
                   {active && (
-                    <motion.span layoutId="chip" className="absolute inset-0 rounded-full" style={{ background: '#0D0C14' }} transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
+                    <motion.span layoutId="chip" className="absolute inset-0" style={{ background: '#0D0C14' }} transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
                   )}
                   <span className="relative">{t.name}{t.slug === null && <span className="ml-1.5 opacity-60">{t.count}</span>}</span>
                 </button>
@@ -96,7 +81,7 @@ export default function CategoryPage() {
       </div>
 
       {/* ── Product grid ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-12 md:pt-16 pb-20 md:pb-28">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-10 pb-20 md:pb-28">
         <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (

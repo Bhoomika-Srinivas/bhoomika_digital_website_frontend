@@ -46,7 +46,7 @@ export default function Footer() {
         <div className="relative">
           <Eyebrow dark>Have something to print?</Eyebrow>
           <h2 className="font-display mt-6 text-white" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={["Let's make it", '[impossible] to miss.']} accent="#4CC3F0" />
+            <WordReveal inView lines={["Let's make it", '[impossible] to miss.']} accent="#5FA9C4" />
           </h2>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={whatsappLink("Hi, I'd like a quote for a print job.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -65,7 +65,7 @@ export default function Footer() {
           {/* ── Brand + contact ── */}
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="inline-flex items-center gap-3 mb-5">
-              <span className="grid place-items-center w-10 h-10 rounded-xl bg-white overflow-hidden">
+              <span className="grid place-items-center w-10 h-10 bg-white overflow-hidden">
                 <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
               </span>
               <span className="font-display text-[16px] tracking-[0.02em]" style={{ fontWeight: 700 }}>{BUSINESS.name}</span>
@@ -76,16 +76,16 @@ export default function Footer() {
             <ul className="space-y-3 text-[14px] text-white/70">
               <li>
                 <a href={PHONE_HREF} className="inline-flex items-center gap-2.5 hover:text-white transition-colors">
-                  <Phone size={15} style={{ color: '#4CC3F0' }} /> {BUSINESS.phoneDisplay}
+                  <Phone size={15} style={{ color: '#5FA9C4' }} /> {BUSINESS.phoneDisplay}
                 </a>
               </li>
               <li>
                 <a href={mailtoLink()} className="inline-flex items-center gap-2.5 hover:text-white transition-colors break-all">
-                  <Mail size={15} style={{ color: '#D4007E' }} /> {BUSINESS.email}
+                  <Mail size={15} style={{ color: '#B23A6E' }} /> {BUSINESS.email}
                 </a>
               </li>
               <li className="inline-flex items-center gap-2.5">
-                <MapPin size={15} style={{ color: '#F4D64A' }} /> {BUSINESS.city}, {BUSINESS.region}
+                <MapPin size={15} style={{ color: '#D8B85C' }} /> {BUSINESS.city}, {BUSINESS.region}
               </li>
             </ul>
           </div>
@@ -120,7 +120,7 @@ export default function Footer() {
             ].map(({ href, label, Icon, ext }) => (
               <a key={label} href={href} aria-label={label}
                 {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="grid place-items-center w-10 h-10 rounded-full text-white/70 hover:text-white hover:bg-[#D4007E] transition-colors duration-300"
+                className="grid place-items-center w-10 h-10 text-white/70 hover:text-white hover:bg-[#B23A6E] transition-colors duration-300"
                 style={{ border: '1px solid rgba(255,255,255,0.14)' }}>
                 <Icon size={17} />
               </a>
