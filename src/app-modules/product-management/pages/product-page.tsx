@@ -127,7 +127,7 @@ export default function ProductPage() {
 
   return (
     <div className="bg-background">
-      <div className="max-w-[1320px] mx-auto px-5 md:px-12 pt-[76px] md:pt-[104px]">
+      <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-[76px] md:pt-[104px]">
         <nav className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#6B6880] py-3" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-[#0D0C14]">Home</Link><span>/</span>
           <Link to={`/category/${category.slug}`} className="hover:text-[#0D0C14]">{category.name}</Link><span>/</span>
@@ -135,7 +135,7 @@ export default function ProductPage() {
         </nav>
       </div>
 
-      <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 pb-10 md:pb-16 grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-14 items-start scroll-mt-20">
+      <div id="configure" className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pb-10 md:pb-16 grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-14 items-start scroll-mt-20">
 
         {/* ── LEFT: picture and what you can choose ── */}
         <Reveal className="lg:sticky lg:top-24">
@@ -299,7 +299,7 @@ export default function ProductPage() {
 
 
       {related.length > 0 && (
-        <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-14 md:pb-28">
+        <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pb-14 md:pb-16">
           <div className="flex items-end justify-between gap-6 mb-8">
             <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(24px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
               More in {CATEGORY_VISUALS[category.slug].short.toLowerCase()}

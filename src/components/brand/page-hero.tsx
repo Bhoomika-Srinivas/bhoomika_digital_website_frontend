@@ -24,7 +24,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function PageHero({ eyebrow, title, intro, crumbs, accent = '#B23A6E', image = '/hero-banner-full.webp', imagePosition = '50% 40%' }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden text-white flex items-end min-h-[190px] md:min-h-[320px]" style={{ background: '#0D0C14' }}>
+    <section className="relative overflow-hidden text-white flex items-end min-h-[170px] md:min-h-[230px]" style={{ background: '#0D0C14' }}>
       <motion.img
         src={image} alt="" aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"
@@ -32,7 +32,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, accent = '#B23A6E', im
         initial={{ scale: 1.06, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.2, ease: EASE }}
       />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(13,12,20,0.94) 0%, rgba(13,12,20,0.78) 45%, rgba(13,12,20,0.5) 100%), linear-gradient(0deg, rgba(13,12,20,0.6) 0%, rgba(13,12,20,0) 50%)' }} />
-      <div className="relative w-full max-w-[1320px] mx-auto px-5 md:px-12 pt-[76px] md:pt-[110px] pb-5 md:pb-10">
+      <div className="relative w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-[76px] md:pt-[96px] pb-5 md:pb-7">
         {crumbs && (
           <motion.nav
             className="hidden md:flex flex-wrap items-center gap-1.5 text-[12px] text-white/50 mb-4"
@@ -50,7 +50,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, accent = '#B23A6E', im
         <div>
           <div className="min-w-0">
             <Eyebrow dark>{eyebrow}</Eyebrow>
-            <h1 className="font-display mt-2" style={{ fontWeight: 700, fontSize: 'clamp(27px, 4vw, 58px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+            <h1 className="font-display mt-2" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3.2vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
               <WordReveal lines={[title.join(' ')]} accent={accent} delay={0.05} />
             </h1>
           </div>

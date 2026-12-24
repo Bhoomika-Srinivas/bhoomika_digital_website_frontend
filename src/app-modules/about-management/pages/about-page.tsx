@@ -69,7 +69,7 @@ export default function AboutPage() {
       />
 
       {/* ── Stats ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-14 md:pb-20">
+      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-12 pb-14 md:pb-20">
         <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden bg-[#DCD8D0] border border-[#DCD8D0]">
           {STATS.map((s) => (
             <StaggerItem key={s.label} className="bg-[#F5F3EE] p-6 md:p-9">
@@ -84,7 +84,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Story ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-32 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pb-20 md:pb-20 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
         <div>
           <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
           <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
@@ -101,7 +101,7 @@ export default function AboutPage() {
         <Reveal>
           <div className="relative">
             <div className="aspect-[4/3] overflow-hidden shadow-[0_40px_80px_-40px_rgba(13,12,20,0.6)]">
-              <img src="/corporate-branding-cover.webp" alt="" loading="lazy" className="w-full h-full object-cover bg-white" />
+              <img src="/work/on-the-press.webp" alt="" loading="lazy" className="w-full h-full object-cover bg-white" />
             </div>
             <div className="absolute -bottom-6 -left-4 md:-left-8 px-5 py-4 text-white shadow-2xl" style={{ background: '#0D0C14' }}>
               <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: '#D8B85C' }}>Est. in {BUSINESS.city}</p>
@@ -112,8 +112,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── What we do: big editorial rows ── */}
-      <section className="relative overflow-hidden py-12 md:py-28 text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
-        <div className="max-w-[1320px] mx-auto px-5 md:px-12">
+      <section className="relative overflow-hidden py-12 md:py-16 text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
+        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10">
           <Reveal><Eyebrow>What we do</Eyebrow></Reveal>
           <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#B23A6E" />
@@ -138,7 +138,7 @@ export default function AboutPage() {
 
       {/* ── Founder message (shown once BUSINESS.founderName is set) ── */}
       {BUSINESS.founderName && (
-        <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-12 md:py-28 grid md:grid-cols-[340px_1fr] gap-12 md:gap-20 items-start">
+        <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-12 md:py-16 grid md:grid-cols-[340px_1fr] gap-12 md:gap-20 items-start">
           <Reveal>
             <div className="aspect-[3/4] overflow-hidden bg-white">
               <img loading="lazy" src={BUSINESS.founderPhoto || '/logo.jpg'} alt={`${BUSINESS.founderName}, founder of ${BUSINESS.name}`} className="w-full h-full object-cover object-top" />

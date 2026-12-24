@@ -131,7 +131,7 @@ export default function Navbar() {
         }}
         onMouseLeave={() => setMegaOpen(false)}
       >
-        <div className="flex items-center justify-between px-4 md:px-12 h-[60px] md:h-[72px] max-w-[1400px] mx-auto">
+        <div className="flex items-center justify-between px-4 md:px-8 lg:px-10 h-[60px] md:h-[72px] max-w-[1920px] mx-auto">
           <Logo dark={onDark} />
 
           <nav className={`hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] transition-colors ${onDark ? 'nav-on-dark text-white/85' : 'text-[#4A4758]'}`}>
@@ -184,7 +184,7 @@ export default function Navbar() {
               onMouseEnter={() => setMegaOpen(true)}
             >
               <motion.div
-                className="max-w-[1400px] mx-auto px-12 py-10 grid grid-cols-4 gap-x-10 gap-y-9"
+                className="max-w-[1920px] mx-auto px-8 lg:px-10 py-10 grid grid-cols-4 gap-x-10 gap-y-9"
                 initial="hidden" animate="show"
                 variants={{ hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.08 } } }}
               >
