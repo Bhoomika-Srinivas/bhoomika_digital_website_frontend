@@ -12,16 +12,39 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floatin
   const v = CATEGORY_VISUALS[cat.slug];
   const pic = categoryPicture(cat.slug);
   const Icon = v.icon;
+  // Home: a photo-led card, the name over a dark fade, a line that grows on hover
+  if (floating && pic) {
+    return (
+      <Link
+        to={`/category/${cat.slug}`}
+        className="group cat-float cat-tilt relative block overflow-hidden h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ background: v.bg }}
+      >
+        <div className={`relative ${compact ? 'aspect-[4/5]' : 'aspect-[3/4]'} md:aspect-auto ${tall}`}>
+          <img src={pic} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover saturate-[1.15] contrast-[1.05] cat-photo transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]" />
+          <span className="absolute inset-0" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.88) 0%, rgba(13,12,20,0.35) 38%, rgba(13,12,20,0) 62%)' }} />
+          <div className="absolute left-0 right-0 bottom-0 p-2 md:p-4 text-white">
+            <span className="block h-[2px] w-5 md:w-8 bg-white/80 transition-[width] duration-500 group-hover:w-14 md:group-hover:w-20" />
+            <div className="mt-1.5 md:mt-2.5 flex items-end justify-between gap-2">
+              <h3 className="font-display text-[11px] leading-tight md:text-[17px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{cat.name}</h3>
+              <ArrowUpRight size={16} className="hidden md:block shrink-0 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
   return (
     <Link
       to={`/category/${cat.slug}`}
-      className={`group relative block overflow-hidden h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${floating ? 'cat-float' : 'lift'}`}
+      className={`group relative block overflow-hidden h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${floating ? 'cat-float cat-tilt' : 'lift'}`}
       style={{ background: '#FFFFFF', color: '#0D0C14' }}
     >
       <div className={`relative ${compact ? 'aspect-[4/5]' : wide ? 'aspect-[16/11]' : 'aspect-[3/4]'} md:aspect-auto ${tall}`}>
         {pic ? (
           <div className="absolute inset-x-0 top-0 bottom-[28%] md:bottom-[60px] overflow-hidden" style={{ background: v.bg }}>
-            <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
+            <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover saturate-[1.15] contrast-[1.05] transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
           </div>
         ) : (
           <div className="absolute inset-x-0 top-0 bottom-[28%] md:bottom-[60px] grid place-items-center text-center px-4" style={{ background: v.bg }}>

@@ -24,7 +24,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function PageHero({ eyebrow, title, intro, crumbs, accent = '#B23A6E', image = '/hero-banner-full.webp', imagePosition = '50% 40%' }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden text-white flex items-end min-h-[170px] md:min-h-[230px]" style={{ background: '#0D0C14' }}>
+    <section data-nav="dark" className="relative overflow-hidden text-white flex items-end min-h-[170px] md:min-h-[230px]" style={{ background: '#0D0C14' }}>
       <motion.img
         src={image} alt="" aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"

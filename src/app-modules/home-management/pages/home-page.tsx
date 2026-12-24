@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Upload, Palette, Printer, Wrench, Eye, Zap, Gem, PenTool, Boxes } from 'lucide-react';
+import { ArrowRight, MessageCircle, Upload, CreditCard, Flag, Shirt, Image as ImageIcon, Award, Megaphone, Store, Lightbulb, BookOpen, Tent, Palette, Printer, Wrench, Eye, Zap, Gem, PenTool, Boxes } from 'lucide-react';
 import { motion } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
 import { WorkGallery } from '@/components/brand/work-gallery';
@@ -14,11 +14,24 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
+const FLOATERS = [
+  { Icon: CreditCard, label: 'Visiting cards', left: '6%',  top: '8%',  dur: '19s', delay: '0s' },
+  { Icon: Flag,       label: 'Flags',          left: '38%', top: '4%',  dur: '23s', delay: '-6s' },
+  { Icon: Store,      label: 'Shop boards',    left: '70%', top: '10%', dur: '21s', delay: '-3s' },
+  { Icon: Megaphone,  label: 'Hoardings',      left: '86%', top: '36%', dur: '25s', delay: '-9s' },
+  { Icon: Shirt,      label: 'T-shirts',       left: '4%',  top: '46%', dur: '22s', delay: '-12s' },
+  { Icon: ImageIcon,  label: 'Flex banners',   left: '50%', top: '52%', dur: '24s', delay: '-4s' },
+  { Icon: Award,      label: 'Awards',         left: '24%', top: '78%', dur: '20s', delay: '-8s' },
+  { Icon: Lightbulb,  label: 'Glow signs',     left: '76%', top: '82%', dur: '26s', delay: '-2s' },
+  { Icon: BookOpen,   label: 'Brochures',      left: '60%', top: '28%', dur: '18s', delay: '-11s' },
+  { Icon: Tent,       label: 'Canopies',       left: '14%', top: '92%', dur: '23s', delay: '-5s' },
+];
+
 const STEPS = [
   { icon: Upload,  title: 'Send your idea', desc: 'A file, a sketch or a WhatsApp message is enough.', pic: '/photos/7414268.webp' },
   { icon: Palette, title: 'We design it',   desc: 'Sizes, colours and material set, with a proof for you.', pic: '/business-stationery-cover.webp' },
   { icon: Printer, title: 'We print it',    desc: 'On our own machines, a single card to a full shopfront.', pic: '/work/on-the-press.webp' },
-  { icon: Wrench,  title: 'We fit it',      desc: 'Our team installs boards, film and wraps on site.', pic: '/photos/10126663.webp' },
+  { icon: Wrench,  title: 'We fit it',      desc: 'Our team puts up hoardings, boards and signs on site.', pic: '/photos/41012956.webp' },
   { icon: Eye,     title: 'People see it',  desc: 'Your brand, out in the world and getting noticed.', pic: '/hero-building.webp' },
 ];
 
@@ -33,7 +46,7 @@ const WHY = [
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden text-white flex flex-col md:block md:h-[56.25vw] md:max-h-[100svh] md:min-h-[540px]" style={{ background: '#0D0C14' }}>
+    <section data-nav="dark" className="relative overflow-hidden text-white flex flex-col md:block md:h-[56.25vw] md:max-h-[100svh] md:min-h-[540px]" style={{ background: '#0D0C14' }}>
       {/* The whole banner animation, not cropped: on phones it sits under the
           top bar at its own shape; on larger screens it fills the hero at its
           own shape. Its still frame shows at once while the video loads. */}
@@ -94,11 +107,21 @@ function Hero() {
 
 function Categories() {
   return (
-    <section className="cat-stage relative overflow-hidden text-white">
+    <section data-nav="dark" className="cat-stage relative overflow-hidden text-white">
       {/* Slow drifting colour behind the cards, so they float on top */}
       <div className="cat-blob cat-blob-a" aria-hidden="true" />
       <div className="cat-blob cat-blob-b" aria-hidden="true" />
       <div className="cat-blob cat-blob-c" aria-hidden="true" />
+      <div className="cat-sweep" aria-hidden="true" />
+      {/* The things the shop prints, drifting slowly behind the cards */}
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: -1 }} aria-hidden="true">
+        {FLOATERS.map(({ Icon, label, left, top, dur, delay }, i) => (
+          <span key={i} className="cat-floater absolute flex items-center gap-1.5 text-white/30" style={{ left, top, animationDuration: dur, animationDelay: delay }}>
+            <Icon size={22} strokeWidth={1.4} />
+            <span className="hidden sm:inline text-[11px] tracking-[0.14em] uppercase">{label}</span>
+          </span>
+        ))}
+      </div>
       <div className="cat-grain" aria-hidden="true" />
 
       <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-14 pb-10 md:pb-16">
@@ -228,7 +251,7 @@ function Products() {
 
 function WhyUs() {
   return (
-    <section className="cat-stage relative overflow-hidden text-white">
+    <section data-nav="dark" className="cat-stage relative overflow-hidden text-white">
       <div className="cat-blob cat-blob-a" aria-hidden="true" />
       <div className="cat-blob cat-blob-b" aria-hidden="true" />
       <div className="cat-grain" aria-hidden="true" />

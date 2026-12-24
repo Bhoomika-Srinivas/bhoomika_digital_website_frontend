@@ -4,10 +4,10 @@ import { ArrowRight, ArrowUpRight, Rocket, Building2, Store, Megaphone, Tent, Bo
 import { WorkGallery, type WorkItem } from '@/components/brand/work-gallery';
 import { PageHero } from '@/components/brand/page-hero';
 import { TrustedStrip } from '@/components/brand/trusted-strip';
-import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
-import { ProductCard } from '@/components/products/product-card';
+import { Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 import { PRODUCTS } from '@/shared/data/products';
-import { FEATURED } from '@/config/product-photos';
+import { FEATURED, photoFor } from '@/config/product-photos';
+import { motion } from 'motion/react';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@ const PORTFOLIO: Piece[] = [
   { src: '/hero-banner-full.webp',          title: 'Building banner',       tag: 'Our hoardings' },
   { src: '/photos/32540338-wide.webp',      title: 'Neon shop sign',        tag: 'Shops & showrooms' },
   { src: '/photos/40987442-wide.webp',      title: 'Exhibition stand',      tag: 'Corporate events' },
-  { src: '/photos/19055067.webp',           title: 'Rally flags',           tag: 'Political & public events' },
+  { src: '/photos/12106025.webp',           title: 'Rally flags',           tag: 'Political & public events' },
   { src: '/work/on-the-press.webp',         title: 'On the press',          tag: 'Print' },
   { src: '/photos/6544553.webp',            title: 'Roadside hoarding',     tag: 'Our hoardings' },
   { src: '/work/vinyl-wallpapers.webp',     title: 'Vinyl wallpaper',       tag: 'Shops & showrooms' },
@@ -104,54 +104,59 @@ export default function SolutionsPage() {
       <Portfolio />
       <TrustedStrip />
 
-      {/* ── Pieces we print ── */}
-      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 md:pt-6">
-        <div className="mb-6 md:mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div>
-            <Reveal><Eyebrow>Up close</Eyebrow></Reveal>
-            <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
-              Pieces we <span className="font-accent" style={{ color: '#8E4A6A' }}>print.</span>
-            </h2>
-          </div>
-          <Link to="/products" className="btn btn-ghost self-start md:self-auto">All products <ArrowRight size={16} /></Link>
+      {/* ── Up close: a sliding row of big product photos ── */}
+      <section className="pt-8 md:pt-12 pb-2">
+        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 mb-4 md:mb-6 flex flex-row items-end justify-between gap-4">
+          <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+            Pieces we <span className="font-accent" style={{ color: '#8E4A6A' }}>print.</span>
+          </h2>
+          <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
         </div>
-        <Stagger className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 md:gap-x-5 gap-y-8">
-          {PIECES.map((p) => (
-            <StaggerItem key={p.id}><ProductCard product={p} /></StaggerItem>
-          ))}
-        </Stagger>
+        <div className="overflow-x-auto snap-x snap-mandatory no-scrollbar">
+          <ul className="flex gap-2.5 md:gap-3 px-5 md:px-8 lg:px-10 pb-2 w-max">
+            {PIECES.map((p, i) => {
+              const pic = p.image ?? photoFor(p.slug);
+              return (
+                <motion.li
+                  key={p.id}
+                  className={`snap-start shrink-0 ${i % 3 === 0 ? 'w-[64vw] md:w-[30vw] xl:w-[24vw]' : 'w-[44vw] md:w-[20vw] xl:w-[16vw]'}`}
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.7, delay: (i % 5) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Link to={`/category/${p.categorySlug}/${p.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-[#ECE8E0]">
+                    {pic && <img src={pic} alt={p.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover ken-burns" style={{ animationDelay: `${i * -2.5}s` }} />}
+                    <span className="absolute inset-0" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.8) 0%, rgba(13,12,20,0) 45%)' }} />
+                    <span className="absolute left-2.5 right-2.5 bottom-2.5 md:left-3.5 md:bottom-3.5 flex items-end justify-between gap-2 text-white">
+                      <span className="font-display text-[13px] md:text-[16px] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{p.name}</span>
+                      <ArrowUpRight size={15} className="shrink-0 opacity-70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </Link>
+                </motion.li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
-      {/* ── Journeys ── */}
-      <section id="journeys" className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-12 md:py-16 scroll-mt-24">
-        <div className="mb-6 md:mb-8">
-          <Reveal><Eyebrow>What's your goal?</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Choose your', '[path.]']} accent="#B23A6E" />
-          </h2>
-        </div>
-
-        <Stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 md:gap-4">
+      {/* ── Journeys: photo tiles with the goal written on them ── */}
+      <section id="journeys" className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-14 scroll-mt-24">
+        <h2 className="font-display mb-4 md:mb-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <WordReveal inView lines={['Choose your', '[path.]']} accent="#8E4A6A" />
+        </h2>
+        <Stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 md:gap-3">
           {JOURNEYS.map((j) => {
             const Icon = j.icon;
             return (
               <StaggerItem key={j.title}>
-                <Link to={j.to} className="group relative flex flex-col h-full bg-white text-[#0D0C14] border border-[#E2DED6] transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_22px_44px_-24px_rgba(13,12,20,0.45)]">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img src={j.pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.06]" />
-                    <span className="absolute left-2.5 top-2.5 grid place-items-center w-8 h-8 bg-white/85 backdrop-blur" style={{ color: j.color }}>
-                      <Icon size={16} />
-                    </span>
-                  </div>
-                  <span className="h-[3px] w-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" style={{ background: j.color }} />
-                  <div className="flex flex-col flex-1 p-3 md:p-4">
-                    <h3 className="font-display text-[15px] md:text-[17px]" style={{ fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.05 }}>{j.title}</h3>
-                    <p className="mt-1 text-[12.5px] text-[#5E5B6E]">{j.subtitle}</p>
-                    <p className="mt-2 text-[12px] leading-snug text-[#6B6880] flex-1">{j.items.join(' · ')}</p>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold">
-                      Explore <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
+                <Link to={j.to} className="group relative block aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[#2E3347] text-white">
+                  <img src={j.pic} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]" />
+                  <span className="absolute inset-0 transition-opacity duration-500 group-hover:opacity-90" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.45) 45%, rgba(13,12,20,0.1) 75%)' }} />
+                  <span className="absolute left-2.5 top-2.5 grid place-items-center w-8 h-8 bg-white/15 backdrop-blur-md"><Icon size={15} /></span>
+                  <span className="absolute left-3 right-3 bottom-3 md:left-4 md:right-4 md:bottom-4">
+                    <span className="block h-[2px] w-6 bg-white/80 transition-[width] duration-500 group-hover:w-16" />
+                    <span className="block mt-2 font-display text-[15px] md:text-[18px] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{j.title}</span>
+                    <span className="block mt-1 text-[11.5px] md:text-[12.5px] leading-snug text-white/70">{j.items.slice(0, 3).join(' · ')}</span>
+                  </span>
                 </Link>
               </StaggerItem>
             );
