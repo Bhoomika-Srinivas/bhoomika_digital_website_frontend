@@ -304,7 +304,7 @@ select {
 .btn-ghost-dark:hover { border-color: #fff; background: #fff; color: #0D0C14; }
 .btn-ink { background: #0D0C14; color: #fff; }
 .btn-ink:hover { background: #3A3480; }
-@media (max-width: 640px) { .btn { height: 50px; padding: 0 22px; } }
+@media (max-width: 640px) { .btn { height: 44px; padding: 0 18px; font-size: 13.5px; gap: 8px; } }
 
 /* ── Links with a sweeping underline ──────────────────────────── */
 .link-sweep {

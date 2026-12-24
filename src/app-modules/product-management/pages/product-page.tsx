@@ -145,7 +145,7 @@ export default function ProductPage() {
             </div>
           )}
           <Eyebrow>At a glance</Eyebrow>
-          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
+          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
             Made to your spec.
           </h2>
           <dl className="mt-8 divide-y divide-[#DCD8D0] border-y border-[#DCD8D0]">
@@ -305,9 +305,9 @@ export default function ProductPage() {
       </div>
 
       {related.length > 0 && (
-        <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-28">
+        <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-14 md:pb-28">
           <div className="flex items-end justify-between gap-6 mb-8">
-            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
+            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(24px, 3.4vw, 44px)', lineHeight: 0.95, letterSpacing: '-0.03em' }}>
               More in {CATEGORY_VISUALS[category.slug].short.toLowerCase()}
             </h2>
             <Link to={`/category/${category.slug}`} className="hidden sm:inline-flex btn btn-ghost">View all <ArrowRight size={16} /></Link>
