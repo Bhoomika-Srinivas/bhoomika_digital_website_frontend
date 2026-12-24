@@ -4,6 +4,7 @@ import { BUSINESS } from '@/config/business';
 import { Link } from 'react-router-dom';
 import { ArrowRight, UserRound } from 'lucide-react';
 import { CATEGORIES } from '@/shared/data/categories';
+import { categoryPicture } from '@/config/product-photos';
 import { PageHero } from '@/components/brand/page-hero';
 import { Eyebrow, Reveal, WordReveal } from '@/components/motion/motion';
 
@@ -142,7 +143,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── A running bar of everything we print, straight into the products ── */}
+      {/* ── A sliding row of everything we print, straight into the products ── */}
       <section className="pt-8 md:pt-12 pb-10 md:pb-14" style={{ background: '#F5F3EE' }}>
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 mb-4 md:mb-5 flex items-end justify-between gap-4">
           <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(20px, 2.2vw, 32px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
@@ -150,16 +151,24 @@ export default function AboutPage() {
           </h2>
           <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
         </div>
-        <div className="marquee overflow-hidden bg-[#0D0C14] py-3 md:py-4">
-          <div className="marquee-track" style={{ ['--marquee-speed' as string]: '55s' }}>
+        {/* One sliding row of the product categories, each a photo with its name */}
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track" style={{ ['--marquee-speed' as string]: '60s' }}>
             {[0, 1].map((k) => (
-              <ul key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
-                {CATEGORIES.map((c) => (
-                  <li key={c.slug} className="flex items-center whitespace-nowrap">
-                    <Link to={`/category/${c.slug}`} tabIndex={k === 1 ? -1 : undefined} className="text-white/90 hover:text-white text-[15px] md:text-[20px] font-semibold tracking-[-0.01em]">{c.name}</Link>
-                    <span className="mx-5 md:mx-7 w-1.5 h-1.5 bg-white/35" aria-hidden="true" />
-                  </li>
-                ))}
+              <ul key={k} className="flex shrink-0" aria-hidden={k === 1}>
+                {CATEGORIES.map((c) => {
+                  const pic = categoryPicture(c.slug);
+                  return (
+                    <li key={c.slug} className="shrink-0 w-[130px] md:w-[190px] mr-2.5 md:mr-3.5">
+                      <Link to={`/category/${c.slug}`} tabIndex={k === 1 ? -1 : undefined} className="group block bg-white border border-[#E4E1DA]">
+                        <span className="block aspect-[4/5] overflow-hidden bg-[#E4E1DA]">
+                          {pic && <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />}
+                        </span>
+                        <span className="block px-2 py-2 md:px-2.5 md:py-2.5 font-display text-[11.5px] md:text-[13.5px] leading-tight text-[#0D0C14]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{c.name}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             ))}
           </div>

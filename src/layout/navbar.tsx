@@ -90,6 +90,7 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [megaOpen, setMegaOpen]     = useState(false);
   const [darkUnder, setDarkUnder]   = useState(false);
+  const [clearUnder, setClearUnder] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -103,6 +104,8 @@ export default function Navbar() {
       const y = header ? header.getBoundingClientRect().height / 2 : 30;
       const under = document.elementsFromPoint(window.innerWidth / 2, y).find((el) => !header?.contains(el));
       setDarkUnder(Boolean(under?.closest('[data-nav="dark"]')));
+      // Over the home landing screen the bar has no glass at all
+      setClearUnder(Boolean(under?.closest('[data-nav-clear]')));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
     check();
@@ -132,8 +135,9 @@ export default function Navbar() {
     <>
       <header
         data-site-nav
-        // Frosted glass like the iPhone: light over light parts, smoky over dark parts
-        className={`fixed top-0 w-full z-50 transition-[background-color,box-shadow] duration-300 ${onDark ? 'glass-dark' : 'glass-light'}`}
+        // Clear over the home landing screen; after that, frosted glass like the iPhone:
+        // light over light parts, smoky over dark parts
+        className={`fixed top-0 w-full z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${clearUnder && !megaOpen ? 'bg-transparent' : onDark ? 'glass-dark' : 'glass-light'}`}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="flex items-center justify-between px-4 md:px-8 lg:px-10 h-[60px] md:h-[72px] max-w-[1920px] mx-auto">
@@ -175,7 +179,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* ── Products menu: dark frosted glass, two columns of plain links ── */}
+        {/* ── Products menu: dark frosted glass, each group with what it covers ── */}
         <AnimatePresence>
           {megaOpen && (
             <motion.div
@@ -186,22 +190,44 @@ export default function Navbar() {
               transition={{ duration: 0.3, ease: EASE }}
               onMouseEnter={() => setMegaOpen(true)}
             >
-              <div className="max-w-[1920px] mx-auto px-8 lg:px-10 py-6 flex items-start justify-between gap-10">
-                <ul className="grid grid-cols-2 gap-x-14 gap-y-3">
-                  {PRODUCTS_MEGA.map((cat) => (
-                    <li key={cat.title}>
-                      <Link to={cat.to} onClick={() => setMegaOpen(false)} className="group relative inline-block py-0.5 text-[13.5px] font-medium text-white/80 hover:text-white transition-colors">
-                        {cat.title}
-                        <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
+              <motion.div
+                className="max-w-[1920px] mx-auto px-8 lg:px-10 py-8 grid grid-cols-4 gap-x-10 gap-y-8"
+                initial="hidden" animate="show"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.035, delayChildren: 0.05 } } }}
+              >
+                {PRODUCTS_MEGA.map((cat) => {
+                  const Icon = cat.icon;
+                  return (
+                    <motion.div key={cat.title} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } } }}>
+                      <Link to={cat.to} onClick={() => setMegaOpen(false)} className="group flex items-center gap-2.5 mb-3.5">
+                        <span className="grid place-items-center w-8 h-8 bg-white/10 transition-colors duration-300 group-hover:bg-white/20">
+                          <Icon size={15} className="text-white" />
+                        </span>
+                        <span className="text-[14px] font-semibold text-white">{cat.title}</span>
                       </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link to="/products" onClick={() => setMegaOpen(false)} className="group relative inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
-                  All products <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-                  <span className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              </div>
+                      <ul className="space-y-2 pl-[42px]">
+                        {cat.items.map((item) => (
+                          <li key={item}>
+                            <Link to={cat.to} onClick={() => setMegaOpen(false)}
+                              className="text-[13px] text-white/60 hover:text-white inline-block transition-[color,transform] duration-300 hover:translate-x-1">
+                              {item}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  );
+                })}
+                <motion.div
+                  variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } } }}
+                  className="relative overflow-hidden p-6 flex flex-col justify-between border border-white/15 bg-white/[0.06]"
+                >
+                  <p className="font-display text-white text-[20px] leading-[1.05]" style={{ fontWeight: 700 }}>Something custom in mind?</p>
+                  <Link to="/contact" onClick={() => setMegaOpen(false)} className="inline-flex items-center gap-2 text-white font-semibold text-sm mt-6">
+                    Talk to us <ArrowRight size={15} />
+                  </Link>
+                </motion.div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
