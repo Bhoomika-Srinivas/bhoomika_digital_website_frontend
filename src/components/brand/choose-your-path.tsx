@@ -15,29 +15,38 @@ const JOURNEYS = [
 
 export function ChooseYourPath() {
   return (
-  <section id="journeys" className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-14 scroll-mt-24">
-    <h2 className="font-display mb-4 md:mb-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-      <WordReveal inView lines={['Choose your', '[path.]']} accent="#0D0C14" />
-    </h2>
-    <Stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 md:gap-3">
-      {JOURNEYS.map((j) => {
-        const Icon = j.icon;
-        return (
-          <StaggerItem key={j.title}>
-            <Link to={j.to} className="group relative block aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[#2E3347] text-white">
-              <img src={j.pic} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]" />
-              <span className="absolute inset-0 transition-opacity duration-500 group-hover:opacity-90" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.45) 45%, rgba(13,12,20,0.1) 75%)' }} />
-              <span className="absolute left-2.5 top-2.5 grid place-items-center w-8 h-8 bg-white/15 backdrop-blur-md"><Icon size={15} /></span>
-              <span className="absolute left-3 right-3 bottom-3 md:left-4 md:right-4 md:bottom-4">
-                <span className="block h-[2px] w-6 bg-white/80 transition-[width] duration-500 group-hover:w-16" />
-                <span className="block mt-2 font-display text-[15px] md:text-[18px] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{j.title}</span>
-                <span className="block mt-1 text-[11.5px] md:text-[12.5px] leading-snug text-white/70">{j.items.slice(0, 3).join(' · ')}</span>
+  <section id="journeys" className="path-stage relative overflow-hidden scroll-mt-24">
+    {/* Soft light colours drifting slowly behind the tiles */}
+    <div className="path-blob path-blob-a" aria-hidden="true" />
+    <div className="path-blob path-blob-b" aria-hidden="true" />
+    <div className="path-blob path-blob-c" aria-hidden="true" />
+    <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-8 md:py-10">
+      <h2 className="font-display mb-4 md:mb-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+        <WordReveal inView lines={['Choose your', '[path.]']} accent="#0D0C14" />
+      </h2>
+      <Stagger className="grid grid-cols-3 md:grid-cols-6 gap-2.5 md:gap-4 max-w-[1100px]">
+        {JOURNEYS.map((j, i) => {
+          const Icon = j.icon;
+          return (
+            <StaggerItem key={j.title}>
+              {/* Each tile bobs gently on its own beat */}
+              <span className="step-float" style={{ animationDelay: `${i * -0.7}s`, animationDuration: `${4 + (i % 3) * 0.6}s` }}>
+                <Link to={j.to} className="group block bg-white border border-[#E4E1DA] shadow-[0_16px_30px_-20px_rgba(13,12,20,0.35)] transition-shadow duration-500 hover:shadow-[0_22px_40px_-20px_rgba(13,12,20,0.45)]">
+                  <span className="relative block aspect-square overflow-hidden bg-[#E4E1DA]">
+                    <img src={j.pic} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
+                    <span className="absolute left-1.5 top-1.5 grid place-items-center w-6 h-6 md:w-7 md:h-7 bg-white/85 text-[#0D0C14]"><Icon size={13} /></span>
+                  </span>
+                  <span className="block px-2 py-2 md:px-2.5 md:py-2.5">
+                    <span className="block font-display text-[11.5px] md:text-[13.5px] leading-tight text-[#0D0C14]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{j.title}</span>
+                    <span className="hidden md:block mt-0.5 text-[11px] leading-snug text-[#6B6880] truncate">{j.items.slice(0, 2).join(' · ')}</span>
+                  </span>
+                </Link>
               </span>
-            </Link>
-          </StaggerItem>
-        );
-      })}
-    </Stagger>
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
+    </div>
   </section>
   );
 }

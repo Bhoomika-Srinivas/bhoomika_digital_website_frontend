@@ -164,20 +164,30 @@ const PHONE_PTS: [number, number][] = [[10, 33], [30, 67], [50, 33], [70, 67], [
 function ZigZag({ className, height, size, points, textSide }: {
   className: string; height: number; size: number; points: [number, number][]; textSide: (i: number) => 'above' | 'below';
 }) {
-  const line = points.map(([x, y]) => `${x},${y}`).join(' ');
+  // One step at a time: step 1 pops in with its photo, then the line runs to step 2, and so on
+  const STEP_GAP = 0.55;
   return (
     <motion.div className={`relative ${className}`} style={{ height }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-      {/* The line draws itself in, then a dashed line keeps flowing along it */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        variants={{ hidden: { clipPath: 'inset(0 100% 0 0)' }, show: { clipPath: 'inset(0 0% 0 0)', transition: { duration: 2.2, ease: EASE } } }}
-        aria-hidden="true"
-      >
-        <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <polyline points={line} fill="none" stroke="#D9D5CC" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-          <polyline points={line} fill="none" stroke="#0D0C14" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" className="flow-dash" />
-        </svg>
-      </motion.div>
+      {/* Each piece of line draws in right after the step it starts from, then a dashed line keeps flowing along it */}
+      {points.slice(0, -1).map(([x1, y1], i) => {
+        const [x2, y2] = points[i + 1];
+        return (
+          <motion.div
+            key={i}
+            className="absolute inset-0 pointer-events-none"
+            variants={{
+              hidden: { clipPath: `inset(0 ${100 - x1}% 0 ${x1}%)` },
+              show: { clipPath: `inset(0 ${100 - x2}% 0 ${x1}%)`, transition: { delay: 0.2 + i * STEP_GAP + 0.3, duration: 0.25, ease: 'linear' } },
+            }}
+            aria-hidden="true"
+          >
+            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#D9D5CC" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#0D0C14" strokeWidth="2" vectorEffect="non-scaling-stroke" className="flow-dash" />
+            </svg>
+          </motion.div>
+        );
+      })}
 
       <ol>
         {STEPS.map((st, i) => {
@@ -199,8 +209,7 @@ function ZigZag({ className, height, size, points, textSide }: {
             >
             <motion.div
               className="flex flex-col items-center"
-              initial={{ opacity: 0, scale: 0.7 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.7, delay: 0.3 + i * 0.3, ease: EASE }}
+              variants={{ hidden: { opacity: 0, scale: 0.6 }, show: { opacity: 1, scale: 1, transition: { delay: 0.2 + i * STEP_GAP, duration: 0.35, ease: EASE } } }}
             >
               {above && text}
               <span className="step-float relative" style={{ animationDelay: `${i * -0.8}s` }}>
