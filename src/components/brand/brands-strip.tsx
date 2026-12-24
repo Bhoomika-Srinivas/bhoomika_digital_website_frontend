@@ -68,7 +68,7 @@ export function BrandsStrip() {
         className="marquee overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)]" aria-label={`Brands: ${BRANDS.map((b) => b.name).join(', ')}`}
         initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE }}
       >
-        <div className="marquee-track" style={{ ['--marquee-speed' as string]: '90s' }}>
+        <div className="marquee-track" style={{ ['--marquee-speed' as string]: '45s' }}>
           {[0, 1].map((k) => (
             <ul key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
               {row.map((b, i) => <BrandTile key={`${b.name}-${i}`} {...b} />)}
