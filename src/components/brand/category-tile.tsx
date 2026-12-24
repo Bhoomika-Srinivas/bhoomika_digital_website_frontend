@@ -8,7 +8,7 @@ import type { Category } from '@/shared/types/models';
 // the category's photo (or one of its product photos), its name and a round arrow.
 // A category with no picture lists a few of the things it covers.
 
-export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floating = false }: { cat: Category; wide?: boolean; tall?: string; floating?: boolean }) {
+export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floating = false, compact = false }: { cat: Category; wide?: boolean; tall?: string; floating?: boolean; compact?: boolean }) {
   const v = CATEGORY_VISUALS[cat.slug];
   const pic = categoryPicture(cat.slug);
   const Icon = v.icon;
@@ -18,13 +18,13 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floatin
       className={`group relative block overflow-hidden h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${floating ? 'cat-float' : 'lift'}`}
       style={{ background: '#FFFFFF', color: '#0D0C14' }}
     >
-      <div className={`relative ${wide ? 'aspect-[16/11]' : 'aspect-[3/4]'} md:aspect-auto ${tall}`}>
+      <div className={`relative ${compact ? 'aspect-[4/5]' : wide ? 'aspect-[16/11]' : 'aspect-[3/4]'} md:aspect-auto ${tall}`}>
         {pic ? (
-          <div className="absolute inset-x-0 top-0 bottom-[22%] md:bottom-[60px] overflow-hidden" style={{ background: v.bg }}>
+          <div className="absolute inset-x-0 top-0 bottom-[28%] md:bottom-[60px] overflow-hidden" style={{ background: v.bg }}>
             <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]" />
           </div>
         ) : (
-          <div className="absolute inset-x-0 top-0 bottom-[22%] md:bottom-[60px] grid place-items-center text-center px-4" style={{ background: v.bg }}>
+          <div className="absolute inset-x-0 top-0 bottom-[28%] md:bottom-[60px] grid place-items-center text-center px-4" style={{ background: v.bg }}>
             <div>
               <Icon size={40} strokeWidth={1.3} className="mx-auto" style={{ color: v.accent }} aria-hidden="true" />
               <p className="mt-3 text-[11px] md:text-[13px] leading-snug" style={{ opacity: 0.7 }}>
@@ -33,9 +33,9 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floatin
             </div>
           </div>
         )}
-        <div className="absolute left-0 right-0 bottom-0 h-[22%] md:h-[60px] px-3.5 md:px-5 flex items-center justify-between gap-3 bg-white border-t border-[#ECE8E0]">
+        <div className="absolute left-0 right-0 bottom-0 h-[28%] md:h-[60px] px-2 md:px-5 flex items-center justify-between gap-3 bg-white border-t border-[#ECE8E0]">
           <div className="min-w-0">
-            <h3 className="font-display text-[13.5px] md:text-[16px]" style={{ fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
+            <h3 className="font-display text-[11px] leading-tight md:text-[16px]" style={{ fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
               {cat.name}
             </h3>
           </div>

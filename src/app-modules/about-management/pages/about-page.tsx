@@ -33,19 +33,19 @@ function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: st
 // ── Data ──────────────────────────────────────────────────────────────────────
 
 const STATS = [
-  { to: 500,   suffix: '+', label: 'Businesses served', color: '#5FA9C4' },
-  { to: 50000, suffix: '+', label: 'Orders delivered',  color: '#B23A6E' },
-  { to: 10,    suffix: '+', label: 'Years of craft',    color: '#D8B85C' },
-  { to: 4.9,   suffix: '★', label: 'Average rating',    color: '#3A3480', decimal: true },
+  { to: 500,   suffix: '+', label: 'Businesses served', color: '#2E3347' },
+  { to: 50000, suffix: '+', label: 'Orders delivered',  color: '#2E3347' },
+  { to: 10,    suffix: '+', label: 'Years of craft',    color: '#2E3347' },
+  { to: 4.9,   suffix: '★', label: 'Average rating',    color: '#2E3347', decimal: true },
 ];
 
 const CAPABILITIES = [
-  { title: 'Business stationery',      desc: 'Cards, letterheads, bill books and ID cards.',               to: '/category/business-stationery',   color: '#3A3480' },
-  { title: 'Marketing & promotional',  desc: 'Flyers, brochures, posters and standees.',                   to: '/category/marketing-promotional', color: '#B23A6E' },
-  { title: 'Signage & glow boards',    desc: 'LED acrylic boards, backlit signs and exterior displays.',   to: '/category/signage-glow',          color: '#5FA9C4' },
-  { title: 'Events & exhibitions',     desc: 'Backdrops, canopies, flags and registration kits.',          to: '/category/exhibition-event',      color: '#D8B85C' },
-  { title: 'Corporate space branding', desc: 'Glass films, wall graphics and acrylic name boards.',        to: '/category/corporate-branding',    color: '#5FA9C4' },
-  { title: 'Apparel & merchandise',    desc: 'Branded t-shirts, caps and umbrellas.',                      to: '/category/apparel-accessories',   color: '#B23A6E' },
+  { title: 'Business stationery',      desc: 'Cards, letterheads, bill books and ID cards.',               to: '/category/business-stationery',   color: '#2E3347' },
+  { title: 'Marketing & promotional',  desc: 'Flyers, brochures, posters and standees.',                   to: '/category/marketing-promotional', color: '#2E3347' },
+  { title: 'Signage & glow boards',    desc: 'LED acrylic boards, backlit signs and exterior displays.',   to: '/category/signage-glow',          color: '#2E3347' },
+  { title: 'Events & exhibitions',     desc: 'Backdrops, canopies, flags and registration kits.',          to: '/category/exhibition-event',      color: '#2E3347' },
+  { title: 'Corporate space branding', desc: 'Glass films, wall graphics and acrylic name boards.',        to: '/category/corporate-branding',    color: '#2E3347' },
+  { title: 'Apparel & merchandise',    desc: 'Branded t-shirts, caps and umbrellas.',                      to: '/category/apparel-accessories',   color: '#2E3347' },
 ];
 
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
         eyebrow="About us"
         image="/business-stationery-cover.webp"
         title={['Precision print.', '[Powerful] brands.']}
-        accent="#D8B85C"
+        accent="#C9C3E6"
         intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every card, board and banner we make carries your brand's ambition."
       />
 
@@ -88,7 +88,7 @@ export default function AboutPage() {
         <div>
           <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
           <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#B23A6E" />
+            <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#8E4A6A" />
           </h2>
           <div className="mt-8 space-y-5">
             {STORY.map((p, i) => (
@@ -104,7 +104,7 @@ export default function AboutPage() {
               <img src="/work/on-the-press.webp" alt="" loading="lazy" className="w-full h-full object-cover bg-white" />
             </div>
             <div className="absolute -bottom-6 -left-4 md:-left-8 px-5 py-4 text-white shadow-2xl" style={{ background: '#0D0C14' }}>
-              <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: '#D8B85C' }}>Est. in {BUSINESS.city}</p>
+              <p className="text-[11px] font-medium tracking-[0.16em] uppercase" style={{ color: '#2E3347' }}>Est. in {BUSINESS.city}</p>
               <p className="font-display mt-1 text-[24px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Since 2014</p>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10">
           <Reveal><Eyebrow>What we do</Eyebrow></Reveal>
           <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#B23A6E" />
+            <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#8E4A6A" />
           </h2>
           <Stagger className="border-t border-[#0D0C14]/12">
             {CAPABILITIES.map((c, i) => (

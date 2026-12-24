@@ -123,7 +123,7 @@ export default function Navbar() {
         style={onDark ? {
           background: 'linear-gradient(180deg, rgba(13,12,20,0.55) 0%, rgba(13,12,20,0) 100%)',
         } : {
-          background: megaOpen ? 'rgba(250,249,246,0.9)' : 'rgba(250,249,246,0.68)',
+          background: megaOpen ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.8)',
           backdropFilter: 'blur(22px) saturate(1.8)',
           WebkitBackdropFilter: 'blur(22px) saturate(1.8)',
           borderBottom: '1px solid rgba(13,12,20,0.08)',
@@ -162,8 +162,7 @@ export default function Navbar() {
             </Link>
             <button
               onClick={() => setDrawerOpen(true)}
-              className={`md:hidden grid place-items-center w-10 h-10 ${onDark ? 'text-white' : 'text-[#0D0C14]'}`}
-              style={{ background: onDark ? 'rgba(255,255,255,0.14)' : 'rgba(13,12,20,0.06)' }}
+              className={`md:hidden grid place-items-center w-10 h-10 -mr-2 ${onDark ? 'text-white' : 'text-[#0D0C14]'}`}
               aria-label="Open menu"
             >
               <Menu size={20} />
@@ -270,7 +269,7 @@ export default function Navbar() {
                       <Link to={cat.to} onClick={() => setDrawerOpen(false)}
                         className="flex items-center gap-3 px-3.5 py-3 text-[14px] text-[#0D0C14] active:bg-[#F5F3EE]"
                         style={{ borderBottom: '1px solid #EFECE6' }}>
-                        <Icon size={16} className="shrink-0" style={{ color: '#B23A6E' }} />
+                        <Icon size={16} className="shrink-0 text-[#0D0C14]" />
                         {cat.title}
                       </Link>
                     </motion.div>

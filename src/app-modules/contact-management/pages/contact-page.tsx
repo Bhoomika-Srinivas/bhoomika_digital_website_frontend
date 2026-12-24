@@ -65,7 +65,7 @@ export default function ContactPage() {
         eyebrow="Get in touch"
         image="/hero-building.webp"
         title={["Let's talk", '[print.]']}
-        accent="#B23A6E"
+        accent="#8E4A6A"
         intro="Tell us what you need and we'll reply with options and a price, usually within one business day."
       />
 
@@ -136,14 +136,14 @@ export default function ContactPage() {
           <Reveal delay={0.15}>
             <div className="relative overflow-hidden p-6 text-white" style={{ background: '#0D0C14' }}>
               <div className="relative flex items-start gap-3">
-                <MapPin size={20} style={{ color: '#D8B85C' }} className="mt-0.5 shrink-0" />
+                <MapPin size={20} style={{ color: '#2E3347' }} className="mt-0.5 shrink-0" />
                 <div>
                   <p className="font-display text-[22px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Visit the shop</p>
                   <p className="mt-1 text-white/65 text-[14px]">{BUSINESS.city}, {BUSINESS.region}</p>
                 </div>
               </div>
               <div className="relative mt-5 flex items-start gap-3">
-                <Clock size={20} style={{ color: '#5FA9C4' }} className="mt-0.5 shrink-0" />
+                <Clock size={20} style={{ color: '#2E3347' }} className="mt-0.5 shrink-0" />
                 <div className="text-[14px] text-white/75 leading-relaxed">
                   <p>{BUSINESS.hours.weekdays}</p>
                   <p>{BUSINESS.hours.sunday}</p>

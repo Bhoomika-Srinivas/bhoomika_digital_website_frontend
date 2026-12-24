@@ -12,12 +12,12 @@ import { FEATURED } from '@/config/product-photos';
 // ── Data ──────────────────────────────────────────────────────────────────────
 
 const JOURNEYS = [
-  { icon: Rocket,    color: '#3A7F8C', title: 'Launch my brand',     subtitle: 'First impressions, perfected.',      pic: '/business-stationery-cover.webp', items: ['Business cards', 'Letterheads', 'Bill books', 'Shop boards'],           to: '/category/business-stationery' },
-  { icon: Building2, color: '#8E4A6A', title: 'Brand my office',     subtitle: 'Your space speaks volumes.',         pic: '/photos/36894415-wide.webp',      items: ['Glass films', 'Acrylic boards', 'Wall graphics', 'Reception signage'], to: '/category/corporate-branding' },
-  { icon: Store,     color: '#A07A2E', title: 'Brand my store',      subtitle: 'Stop traffic. Start conversations.', pic: '/photos/32540338-wide.webp',      items: ['Glow boards', 'Retail graphics', 'Vinyl stickers', 'Window branding'], to: '/category/signage-glow' },
-  { icon: Megaphone, color: '#3A7F8C', title: 'Run a campaign',      subtitle: 'Print that moves people.',           pic: '/photos/8527652-wide.webp',       items: ['Flyers', 'Brochures', 'Posters', 'Standees'],                          to: '/category/marketing-promotional' },
-  { icon: Tent,      color: '#8E4A6A', title: 'Exhibit at an event', subtitle: 'Own the room.',                      pic: '/photos/40987442-wide.webp',      items: ['Backdrops', 'Canopies', 'Flags', 'Registration kits'],                 to: '/category/exhibition-event' },
-  { icon: Boxes,     color: '#A07A2E', title: 'Order in bulk',       subtitle: 'Scale across locations.',            pic: '/photos/4440572-wide.webp',       items: ['Bulk orders', 'Multi-location rollouts', 'One point of contact'],      to: '/contact' },
+  { icon: Rocket,    color: '#2E3347', title: 'Launch my brand',     subtitle: 'First impressions, perfected.',      pic: '/business-stationery-cover.webp', items: ['Business cards', 'Letterheads', 'Bill books', 'Shop boards'],           to: '/category/business-stationery' },
+  { icon: Building2, color: '#2E3347', title: 'Brand my office',     subtitle: 'Your space speaks volumes.',         pic: '/photos/36894415-wide.webp',      items: ['Glass films', 'Acrylic boards', 'Wall graphics', 'Reception signage'], to: '/category/corporate-branding' },
+  { icon: Store,     color: '#2E3347', title: 'Brand my store',      subtitle: 'Stop traffic. Start conversations.', pic: '/photos/32540338-wide.webp',      items: ['Glow boards', 'Retail graphics', 'Vinyl stickers', 'Window branding'], to: '/category/signage-glow' },
+  { icon: Megaphone, color: '#2E3347', title: 'Run a campaign',      subtitle: 'Print that moves people.',           pic: '/photos/8527652-wide.webp',       items: ['Flyers', 'Brochures', 'Posters', 'Standees'],                          to: '/category/marketing-promotional' },
+  { icon: Tent,      color: '#2E3347', title: 'Exhibit at an event', subtitle: 'Own the room.',                      pic: '/photos/40987442-wide.webp',      items: ['Backdrops', 'Canopies', 'Flags', 'Registration kits'],                 to: '/category/exhibition-event' },
+  { icon: Boxes,     color: '#2E3347', title: 'Order in bulk',       subtitle: 'Scale across locations.',            pic: '/photos/4440572-wide.webp',       items: ['Bulk orders', 'Multi-location rollouts', 'One point of contact'],      to: '/contact' },
 ];
 
 // The portfolio: the shop's own pieces first, then clean photos of the kinds of work it does
@@ -98,7 +98,7 @@ export default function SolutionsPage() {
         image="/in-motion-poster.webp"
         title={["Work we're", '[proud] [of.]']}
         intro="Shops, showrooms, corporate and public events, and our own hoardings across Davanagere."
-        accent="#5FA9C4"
+        accent="#C9C3E6"
       />
 
       <Portfolio />
@@ -110,7 +110,7 @@ export default function SolutionsPage() {
           <div>
             <Reveal><Eyebrow>Up close</Eyebrow></Reveal>
             <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
-              Pieces we <span className="font-accent" style={{ color: '#B23A6E' }}>print.</span>
+              Pieces we <span className="font-accent" style={{ color: '#8E4A6A' }}>print.</span>
             </h2>
           </div>
           <Link to="/products" className="btn btn-ghost self-start md:self-auto">All products <ArrowRight size={16} /></Link>

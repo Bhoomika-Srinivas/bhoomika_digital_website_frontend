@@ -13,7 +13,7 @@ export default function ProductsPage() {
         title={['Everything', 'we [print.]']}
         intro="From business stationery to large-format signage."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products' }]}
-        accent="#D8B85C"
+        accent="#C9C3E6"
       />
 
       <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-12 pb-12 md:pb-16">

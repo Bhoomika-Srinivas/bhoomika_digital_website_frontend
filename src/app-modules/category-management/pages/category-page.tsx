@@ -5,7 +5,6 @@ import { Check, SlidersHorizontal } from 'lucide-react';
 import { getCategoryBySlug } from '@/shared/data/categories';
 import { getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
-import { CATEGORY_VISUALS } from '@/config/category-visuals';
 import { PageHero } from '@/components/brand/page-hero';
 import { categoryPicture, photoFor } from '@/config/product-photos';
 import { NotFound } from '@/layout/root-layout';
@@ -39,8 +38,6 @@ export default function CategoryPage() {
 
   if (!category) return <NotFound />;
 
-  const v = CATEGORY_VISUALS[category.slug];
-  const accent = v.bg === '#0D0C14' ? v.accent : v.bg === '#D8B85C' ? '#D8B85C' : v.bg;
   const tabs = [
     { slug: null as string | null, name: 'All', count: allProducts.length },
     ...category.subcategories
@@ -54,7 +51,7 @@ export default function CategoryPage() {
         eyebrow="Products"
         image={categoryPicture(category.slug)}
         title={heroLines(category.name)}
-        accent={accent === '#3A3480' ? '#5FA9C4' : accent}
+        accent="#C9C3E6"
         intro={category.description + '.'}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, { label: category.name }]}
       />
@@ -82,7 +79,7 @@ export default function CategoryPage() {
                     className={`w-full flex items-center justify-between px-5 py-3 text-[14px] text-left ${activeSubcat === t.slug ? 'font-semibold text-[#0D0C14] bg-[#F5F3EE]' : 'text-[#3D3A4C]'}`}
                     style={{ borderTop: '1px solid #EFECE6' }}>
                     {t.name}
-                    {activeSubcat === t.slug && <Check size={16} style={{ color: '#B23A6E' }} />}
+                    {activeSubcat === t.slug && <Check size={16} style={{ color: '#0D0C14' }} />}
                   </button>
                 </li>
               ))}
