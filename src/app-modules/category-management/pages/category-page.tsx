@@ -49,7 +49,7 @@ export default function CategoryPage() {
   return (
     <div className="bg-background">
       <PageHero
-        eyebrow={`${allProducts.length} products`}
+        eyebrow="Products"
         image={categoryPicture(category.slug)}
         title={heroLines(category.name)}
         accent={accent === '#3A3480' ? '#5FA9C4' : accent}
@@ -81,7 +81,7 @@ export default function CategoryPage() {
       </div>
 
       {/* ── Product grid ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-10 pb-20 md:pb-28">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-10 pb-14 md:pb-28">
         <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (

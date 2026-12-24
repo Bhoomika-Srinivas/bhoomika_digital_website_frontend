@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { PRODUCTS } from '@/shared/data/products';
-import { PRODUCT_PHOTOS } from '@/config/product-photos';
+import { FEATURED, PRODUCT_PHOTOS } from '@/config/product-photos';
 import { CATEGORY_VISUALS } from '@/config/category-visuals';
 import type { Product } from '@/types';
 
 // Two rows of product cards that keep moving, one to the left and one to the
 // right. Hovering a row pauses it so a card can be picked.
 
-const PICTURED = PRODUCTS.filter((p) => PRODUCT_PHOTOS[p.slug]);
+const PICTURED = FEATURED.map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter((p): p is Product => Boolean(p));
 const HALF = Math.ceil(PICTURED.length / 2);
 const ROWS = [PICTURED.slice(0, HALF), PICTURED.slice(HALF)];
 

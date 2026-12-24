@@ -77,7 +77,7 @@ export default function ContactPage() {
             className="bg-white border border-[#DCD8D0] p-5 md:p-10 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]"
             onSubmit={(e) => { e.preventDefault(); window.open(waLink, '_blank', 'noopener,noreferrer'); }}
           >
-            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(26px, 3vw, 38px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
+            <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3vw, 38px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
               Send an enquiry
             </h2>
             <p className="mt-2 text-[14px] text-[#5E5B6E]">Fill in what you can. Your message opens in WhatsApp or your email app, ready to send.</p>

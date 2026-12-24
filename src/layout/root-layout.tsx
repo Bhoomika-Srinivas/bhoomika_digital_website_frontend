@@ -89,21 +89,22 @@ export default function RootLayout() {
           </span>
         </motion.a>
 
-        {/* ── Phone bottom bar ── */}
-        <nav className="fixed bottom-3 left-3 right-3 z-50 md:hidden flex justify-around items-center h-16 text-white"
-          style={{ background: 'rgba(13,12,20,0.88)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 12px 30px -10px rgba(0,0,0,0.5)' }}>
-          <NavLink to="/products" className={({ isActive }) => `flex flex-col items-center gap-1 px-4 active:scale-95 transition-transform ${isActive ? 'text-white' : 'text-white/60'}`}>
-            <LayoutGrid size={20} />
-            <span className="text-[10px] font-semibold tracking-wider">Products</span>
+        {/* ── Phone bottom bar: slim and light, pinned to the bottom edge ── */}
+        <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden grid grid-cols-3 text-[#0D0C14]"
+          style={{ background: 'rgba(250,249,246,0.96)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderTop: '1px solid #E2DED6', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+          <NavLink to="/products" className={({ isActive }) => `flex items-center justify-center gap-2 h-[52px] active:scale-95 transition-transform ${isActive ? 'text-[#0D0C14]' : 'text-[#5E5B6E]'}`}>
+            <LayoutGrid size={17} />
+            <span className="text-[12px] font-semibold">Products</span>
           </NavLink>
-          <NavLink to="/contact" className={({ isActive }) => `flex flex-col items-center gap-1 px-4 active:scale-95 transition-transform ${isActive ? 'text-white' : 'text-white/60'}`}>
-            <FileText size={20} />
-            <span className="text-[10px] font-semibold tracking-wider">Get quote</span>
+          <NavLink to="/contact" className={({ isActive }) => `flex items-center justify-center gap-2 h-[52px] active:scale-95 transition-transform ${isActive ? 'text-[#0D0C14]' : 'text-[#5E5B6E]'}`}
+            style={{ borderLeft: '1px solid #E2DED6', borderRight: '1px solid #E2DED6' }}>
+            <FileText size={17} />
+            <span className="text-[12px] font-semibold">Get quote</span>
           </NavLink>
           <a href={whatsappLink("Hi, I'd like to enquire about your printing services.")} target="_blank" rel="noopener noreferrer"
-            className="flex flex-col items-center gap-1 px-4 active:scale-95 transition-transform text-white/60">
-            <MessageCircle size={20} style={{ color: '#25D366' }} />
-            <span className="text-[10px] font-semibold tracking-wider">WhatsApp</span>
+            className="flex items-center justify-center gap-2 h-[52px] active:scale-95 transition-transform text-[#0D0C14]">
+            <MessageCircle size={17} style={{ color: '#1FA855' }} />
+            <span className="text-[12px] font-semibold">WhatsApp</span>
           </a>
         </nav>
       </div>

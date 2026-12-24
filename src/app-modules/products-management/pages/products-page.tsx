@@ -5,20 +5,18 @@ import { CategoryTile } from '@/components/brand/category-tile';
 import { Stagger, StaggerItem } from '@/components/motion/motion';
 
 export default function ProductsPage() {
-  const total = CATEGORIES.reduce((n, c) => n + c.subcategories.length, 0);
-
   return (
     <div style={{ background: '#F5F3EE' }}>
       <PageHero
         eyebrow="All categories"
-        image="/marketing-promotional-cover.webp"
+        image="/photos/41025123-wide.webp"
         title={['Everything', 'we [print.]']}
-        intro={`${total} products across ${CATEGORIES.length} categories, from business stationery to large-format signage.`}
+        intro="From business stationery to large-format signage."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products' }]}
         accent="#D8B85C"
       />
 
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-16 md:pb-24">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-12 md:pb-24">
         <Stagger className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
           {CATEGORIES.map((cat) => (
             <StaggerItem key={cat.slug} className="flex flex-col">

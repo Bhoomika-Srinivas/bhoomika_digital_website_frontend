@@ -6,7 +6,7 @@ import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/
 import { ProductCard } from '@/components/products/product-card';
 import { Ticker } from '@/components/brand/ticker';
 import { PRODUCTS } from '@/shared/data/products';
-import { PRODUCT_PHOTOS } from '@/config/product-photos';
+import { FEATURED } from '@/config/product-photos';
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -31,7 +31,7 @@ const GALLERY: WorkItem[] = [
 
 
 // Every product we have a real picture of
-const PIECES = PRODUCTS.filter((p) => PRODUCT_PHOTOS[p.slug]);
+const PIECES = FEATURED.map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter((p): p is (typeof PRODUCTS)[number] => Boolean(p)).slice(0, 12);
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
@@ -56,11 +56,11 @@ export default function SolutionsPage() {
       <Ticker />
 
       {/* ── Pieces we print ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-16 md:pt-24">
-        <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-12 md:pt-24">
+        <div className="mb-7 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <Reveal><Eyebrow>Up close</Eyebrow></Reveal>
-            <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(28px, 3.4vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+            <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(24px, 3.4vw, 48px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
               Pieces we <span className="font-accent" style={{ color: '#B23A6E' }}>print.</span>
             </h2>
           </div>
@@ -74,10 +74,10 @@ export default function SolutionsPage() {
       </section>
 
       {/* ── Journeys ── */}
-      <section id="journeys" className="max-w-[1320px] mx-auto px-5 md:px-12 py-20 md:py-28 scroll-mt-24">
-        <div className="mb-12 md:mb-16">
+      <section id="journeys" className="max-w-[1320px] mx-auto px-5 md:px-12 py-12 md:py-28 scroll-mt-24">
+        <div className="mb-8 md:mb-16">
           <Reveal><Eyebrow>What's your goal?</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Choose your', '[path.]']} accent="#B23A6E" />
           </h2>
         </div>

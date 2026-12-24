@@ -74,7 +74,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 function Logo({ onClick, dark = false }: { onClick?: () => void; dark?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-3 shrink-0" onClick={onClick}>
-      <span className="grid place-items-center w-10 h-10 bg-white overflow-hidden" style={dark ? undefined : { boxShadow: 'inset 0 0 0 1px #E4E1DA' }}>
+      <span className="grid place-items-center w-9 h-9 md:w-10 md:h-10 bg-white overflow-hidden" style={dark ? undefined : { boxShadow: 'inset 0 0 0 1px #E4E1DA' }}>
         <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
       </span>
       <span className={`font-display leading-none ${dark ? 'text-white' : 'text-[#0D0C14]'}`} style={{ fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
@@ -120,7 +120,7 @@ export default function Navbar() {
         }}
         onMouseLeave={() => setMegaOpen(false)}
       >
-        <div className="flex items-center justify-between px-5 md:px-12 h-[72px] max-w-[1400px] mx-auto">
+        <div className="flex items-center justify-between px-4 md:px-12 h-[60px] md:h-[72px] max-w-[1400px] mx-auto">
           <Logo />
 
           <nav className="hidden md:flex items-center gap-9 text-[13px] font-semibold tracking-[0.04em] text-[#4A4758]">
@@ -151,7 +151,7 @@ export default function Navbar() {
             </Link>
             <button
               onClick={() => setDrawerOpen(true)}
-              className="md:hidden grid place-items-center w-11 h-11 text-[#0D0C14]"
+              className="md:hidden grid place-items-center w-10 h-10 text-[#0D0C14]"
               style={{ background: 'rgba(13,12,20,0.06)' }}
               aria-label="Open menu"
             >

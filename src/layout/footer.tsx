@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Mail, MessageCircle, Phone, MapPin, ArrowRight } from 'lucide-react';
-import { CmykBar, Eyebrow, WordReveal } from '@/components/motion/motion';
+import { Eyebrow, WordReveal } from '@/components/motion/motion';
 import { BUSINESS, PHONE_HREF, mailtoLink, whatsappLink } from '@/config/business';
 
 const FOOTER_COLS = [
@@ -39,13 +39,14 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden text-white" style={{ background: '#0D0C14' }}>
-      <CmykBar height={3} />
+      {/* Soft fade from the light page into the dark footer */}
+      <div className="h-14 md:h-20" style={{ background: 'linear-gradient(180deg, #F5F3EE 0%, #0D0C14 100%)' }} aria-hidden="true" />
 
       {/* ── Big call to action ── */}
-      {showCta && <div className="relative max-w-[1280px] mx-auto px-5 md:px-16 pt-20 md:pt-28 pb-14">
+      {showCta && <div className="relative max-w-[1280px] mx-auto px-5 md:px-16 pt-14 md:pt-28 pb-14">
         <div className="relative">
           <Eyebrow dark>Have something to print?</Eyebrow>
-          <h2 className="font-display mt-6 text-white" style={{ fontWeight: 700, fontSize: 'clamp(30px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-6 text-white" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={["Let's make it", '[impossible] to miss.']} accent="#5FA9C4" />
           </h2>
           <div className="mt-10 flex flex-wrap gap-3">
