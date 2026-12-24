@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Upload, Palette, Printer, Wrench, Eye, Zap, Gem, PenTool, Boxes } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle, Upload, Palette, Printer, Wrench, Eye, PenTool, Boxes } from 'lucide-react';
 import { motion } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
 import { WorkGallery } from '@/components/brand/work-gallery';
 import { ProductRows } from '@/components/products/product-rows';
 import { Ticker } from '@/components/brand/ticker';
-import { CategoryTile } from '@/components/brand/category-tile';
+import { categoryPicture } from '@/config/product-photos';
 import { CATEGORIES } from '@/shared/data/categories';
-import { TrustedStrip } from '@/components/brand/trusted-strip';
-import { Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
+import { BrandsStrip } from '@/components/brand/brands-strip';
+import { Reveal, WordReveal } from '@/components/motion/motion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -22,23 +22,16 @@ const STEPS = [
   { icon: Eye,     title: 'People see it',  desc: 'Your brand, out in the world and getting noticed.', pic: '/hero-building.webp' },
 ];
 
-const WHY = [
-  { icon: Zap,     title: 'Fast turnaround',   desc: 'Quick jobs without cutting corners.' },
-  { icon: Gem,     title: 'Quality materials', desc: 'Stocks, inks and finishes picked for where it will be used.' },
-  { icon: PenTool, title: 'Design support',    desc: 'We tidy your files or design from scratch.' },
-  { icon: Boxes,   title: 'Volume orders',     desc: 'Custom quotes for bulk runs, branches and events.' },
-];
-
 // ── Sections ──────────────────────────────────────────────────────────────────
 
 function Hero() {
   return (
-    <section data-nav="dark" className="relative overflow-hidden text-white flex flex-col md:block md:h-[56.25vw] md:max-h-[100svh] md:min-h-[540px]" style={{ background: '#0D0C14' }}>
-      {/* The whole banner animation, not cropped: on phones it sits under the
-          top bar at its own shape; on larger screens it fills the hero at its
-          own shape. Its still frame shows at once while the video loads. */}
+    <section data-nav="dark" className="relative overflow-hidden text-white flex flex-col justify-end h-[calc(100svh-54px)] min-h-[560px] md:block md:h-[100svh] md:min-h-[540px]" style={{ background: '#0D0C14' }}>
+      {/* The banner animation. On phones it runs the full height of the screen,
+          behind the text; on larger screens it fills the hero at its own shape.
+          Its still frame shows at once while the video loads. */}
       <div
-        className="hero-video relative w-full aspect-video mt-[60px] md:mt-0 md:aspect-auto md:absolute md:inset-y-0 md:right-0 md:left-auto md:w-[90%]"
+        className="hero-video absolute inset-0 md:inset-auto md:top-0 md:right-0 md:w-[90%] md:aspect-video"
         aria-hidden="true"
         style={{ backgroundImage: 'url(/hero-poster.webp)', backgroundSize: 'cover', backgroundPosition: '50% 50%' }}
       >
@@ -48,14 +41,16 @@ function Hero() {
         >
           <source src="/Hero_Animation.mp4" type="video/mp4" />
         </video>
-        {/* Phone: a short black fade at the bottom of the video into the text */}
-        <div className="md:hidden absolute inset-x-0 bottom-0 h-1/4 pointer-events-none" style={{ background: 'linear-gradient(180deg, rgba(13,12,20,0) 0%, #0D0C14 100%)' }} />
+        {/* Larger screens: the video's lower edge fades into the black below it */}
+        <div className="hidden md:block absolute inset-x-0 bottom-0 h-1/3 pointer-events-none" style={{ background: 'linear-gradient(180deg, rgba(13,12,20,0) 0%, #0D0C14 100%)' }} />
+        {/* Phone: a black fade up from the bottom so the text reads over the video */}
+        <div className="md:hidden absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(0deg, rgba(13,12,20,0.95) 0%, rgba(13,12,20,0.78) 30%, rgba(13,12,20,0.2) 58%, rgba(13,12,20,0) 72%), linear-gradient(180deg, rgba(13,12,20,0.4) 0%, rgba(13,12,20,0) 14%)' }} />
       </div>
 
       {/* Larger screens: black fade on the left behind the text */}
       <div className="hidden md:block absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(90deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.7) 26%, rgba(13,12,20,0.15) 50%, rgba(13,12,20,0) 62%), linear-gradient(180deg, rgba(13,12,20,0.45) 0%, rgba(13,12,20,0) 16%)' }} />
 
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-10 md:pt-0 md:pb-0 md:h-full md:flex md:items-center">
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-8 md:pt-0 md:pb-0 md:h-full md:flex md:items-center">
         <div className="md:max-w-[30rem]">
           <h1 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(30px, 4.4vw, 64px)', lineHeight: 0.94, letterSpacing: '-0.04em' }}>
             <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#FFFFFF" delay={0.1} />
@@ -94,8 +89,8 @@ function Hero() {
 
 function Categories() {
   return (
-    <section className="relative overflow-hidden text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
-      <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-6 md:pt-10 pb-8 md:pb-12">
+    <section className="relative overflow-hidden text-[#0D0C14] pb-8 md:pb-12" style={{ background: '#F5F3EE' }}>
+      <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-6 md:pt-10">
         <div className="flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
           <div>
             <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
@@ -106,19 +101,36 @@ function Categories() {
             <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/30 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
           </Reveal>
         </div>
-
-        <Stagger className="grid grid-cols-3 md:grid-cols-3 xl:grid-cols-5 gap-2 md:gap-4">
-          {CATEGORIES.map((cat, i) => {
-            // The first one is twice as wide on the widest screens: 2+1+1+1 | 1+1+1+1+1
-            const span = i === 0 ? 'xl:col-span-2' : '';
-            return (
-              <StaggerItem key={cat.slug} className={span}>
-                <CategoryTile cat={cat} floating compact tall="md:h-[280px]" />
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
       </div>
+
+      {/* Tall photos with the name underneath, in a slowly moving row */}
+      <Reveal y={0}>
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track" style={{ ['--marquee-speed' as string]: '70s' }}>
+            {[0, 1].map((k) => (
+              <ul key={k} className="flex shrink-0" aria-hidden={k === 1}>
+                {CATEGORIES.map((cat) => {
+                  const pic = categoryPicture(cat.slug);
+                  return (
+                    <li key={cat.slug} className="shrink-0 w-[150px] md:w-[220px] xl:w-[250px] mr-2.5 md:mr-4">
+                      <Link to={`/category/${cat.slug}`} className="group block" tabIndex={k === 1 ? -1 : undefined}>
+                        <div className="aspect-[3/4] overflow-hidden bg-[#E4E1DA]">
+                          {pic && <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />}
+                        </div>
+                        <span className="block mt-2.5 h-px w-6 bg-[#0D0C14] transition-[width] duration-500 group-hover:w-14" />
+                        <span className="mt-2 flex items-start justify-between gap-2">
+                          <span className="font-display text-[13px] md:text-[16px] leading-tight text-[#0D0C14]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{cat.name}</span>
+                          <ArrowUpRight size={15} className="hidden md:block shrink-0 mt-0.5 text-[#0D0C14] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -139,6 +151,70 @@ function Work() {
   );
 }
 
+// Where each step sits, as a percentage of the drawing's width and height
+const DESK_PTS: [number, number][] = [[10, 36], [30, 64], [50, 36], [70, 64], [90, 36]];
+const PHONE_PTS: [number, number][] = [[10, 33], [30, 67], [50, 33], [70, 67], [90, 33]];
+
+function ZigZag({ className, height, size, points, textSide }: {
+  className: string; height: number; size: number; points: [number, number][]; textSide: (i: number) => 'above' | 'below';
+}) {
+  const line = points.map(([x, y]) => `${x},${y}`).join(' ');
+  return (
+    <motion.div className={`relative ${className}`} style={{ height }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
+      {/* The line draws itself in, then a dashed line keeps flowing along it */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        variants={{ hidden: { clipPath: 'inset(0 100% 0 0)' }, show: { clipPath: 'inset(0 0% 0 0)', transition: { duration: 2.2, ease: EASE } } }}
+        aria-hidden="true"
+      >
+        <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline points={line} fill="none" stroke="#D9D5CC" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+          <polyline points={line} fill="none" stroke="#0D0C14" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" className="flow-dash" />
+        </svg>
+      </motion.div>
+
+      <ol>
+        {STEPS.map((st, i) => {
+          const Icon = st.icon;
+          const [x, y] = points[i];
+          const above = textSide(i) === 'above';
+          const text = (
+            <div className={`text-center px-0.5 md:px-2 py-1 ${above ? 'mb-1.5 md:mb-2.5' : 'mt-1.5 md:mt-2.5'}`} style={{ background: '#F5F3EE' }}>
+              <p className="text-[8.5px] md:text-[10.5px] font-semibold tracking-[0.14em] md:tracking-[0.18em] uppercase text-[#8A879A]">Step 0{i + 1}</p>
+              <h3 className="font-display mt-0.5 text-[11.5px] md:text-[17px] text-[#0D0C14] leading-tight" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{st.title}</h3>
+              <p className="hidden md:block mt-1 text-[12.5px] leading-snug text-[#5E5B6E]">{st.desc}</p>
+            </div>
+          );
+          return (
+            <li
+              key={st.title}
+              className="absolute w-[22%] md:w-[19%]"
+              style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%, ${above ? 'calc(-100% + ' + size / 2 + 'px)' : -size / 2 + 'px'})` }}
+            >
+            <motion.div
+              className="flex flex-col items-center"
+              initial={{ opacity: 0, scale: 0.7 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, delay: 0.3 + i * 0.3, ease: EASE }}
+            >
+              {above && text}
+              <span className="step-float relative" style={{ animationDelay: `${i * -0.8}s` }}>
+                <span className="is-round block overflow-hidden bg-[#DCD8D0]" style={{ width: size, height: size, boxShadow: '0 0 0 3px #F5F3EE, 0 0 0 4px #0D0C14, 0 14px 30px -14px rgba(13,12,20,0.45)' }}>
+                  <img src={st.pic} alt="" loading="lazy" className="w-full h-full object-cover" />
+                </span>
+                <span className="absolute -right-1 -bottom-1 grid place-items-center w-5 h-5 md:w-7 md:h-7 bg-[#0D0C14] text-white">
+                  <Icon size={11} strokeWidth={2} />
+                </span>
+              </span>
+              {!above && text}
+            </motion.div>
+            </li>
+          );
+        })}
+      </ol>
+    </motion.div>
+  );
+}
+
 function Process() {
   return (
     <section className="relative overflow-hidden bg-[#F5F3EE] border-t border-[#E4E1DA]">
@@ -156,45 +232,10 @@ function Process() {
           </Reveal>
         </div>
 
-        {/* A row on every screen: phones swipe sideways through the steps */}
-        <div className="relative mt-6 md:mt-10 -mx-5 md:mx-0">
-          <div className="overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 md:scroll-px-0 no-scrollbar px-5 md:px-0">
-            <ol className="relative grid grid-flow-col auto-cols-[68%] sm:auto-cols-[42%] md:grid-flow-row md:auto-cols-auto md:grid-cols-5 gap-4 md:gap-5 pb-1">
-              {/* The line that draws itself through the steps */}
-              <motion.span
-                aria-hidden="true"
-                className="absolute left-0 right-0 top-[22px] h-[2px] origin-left bg-[#2E3347]"
-                initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.8, ease: EASE }}
-              />
-              {STEPS.map((st, i) => {
-                const Icon = st.icon;
-                return (
-                  <motion.li
-                    key={st.title}
-                    className="relative snap-start"
-                    initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.7, delay: 0.25 + i * 0.22, ease: EASE }}
-                  >
-                    <motion.span
-                      className="relative z-10 grid place-items-center w-11 h-11 bg-[#0D0C14] text-white"
-                      initial={{ scale: 0.4, rotate: -20 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: 0.35 + i * 0.22, ease: EASE }}
-                    >
-                      <Icon size={18} strokeWidth={1.8} />
-                    </motion.span>
-                    <p className="mt-3 md:mt-4 text-[10.5px] font-medium tracking-[0.18em] uppercase text-[#6B6880]">Step 0{i + 1}</p>
-                    <h3 className="font-display mt-1 text-[16px] md:text-[18px] text-[#0D0C14]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{st.title}</h3>
-                    <p className="mt-1 text-[12.5px] md:text-[13px] leading-snug text-[#5E5B6E] min-h-[2.6em]">{st.desc}</p>
-                    <div className="mt-3 w-full aspect-[16/10] overflow-hidden bg-[#DCD8D0]">
-                      <img src={st.pic} alt="" loading="lazy" className="w-full h-full object-cover ken-burns" style={{ animationDelay: `${i * -3}s` }} />
-                    </div>
-                  </motion.li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
+        {/* Desktop: all five steps on one screen, joined by a zigzag line */}
+        <ZigZag className="hidden md:block mt-6" height={380} size={96} points={DESK_PTS} textSide={(i) => (i % 2 ? 'below' : 'above')} />
+        {/* Phones: the same up-and-down zigzag, all five steps across one screen */}
+        <ZigZag className="md:hidden mt-4" height={290} size={54} points={PHONE_PTS} textSide={(i) => (i % 2 ? 'below' : 'above')} />
       </div>
     </section>
   );
@@ -220,42 +261,6 @@ function Products() {
   );
 }
 
-function WhyUs() {
-  return (
-    <section className="relative overflow-hidden text-[#0D0C14] border-t border-[#E4E1DA]" style={{ background: '#F5F3EE' }}>
-      <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-8 md:py-12">
-        <div className="flex flex-row items-end justify-between gap-4">
-          <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Built for brands', 'that [mean] [it.]']} accent="#0D0C14" />
-          </h2>
-          <Link to="/about" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/30 hover:decoration-[#0D0C14]">Our story <ArrowRight size={14} /></Link>
-        </div>
-        <ul className="mt-5 md:mt-7 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3 md:gap-6">
-          {WHY.map((w, i) => {
-            const Icon = w.icon;
-            return (
-              <motion.li
-                key={w.title}
-                className="flex items-start gap-2.5"
-                initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
-              >
-                <span className="grid place-items-center w-8 h-8 shrink-0 bg-white text-[#0D0C14] border border-[#E4E1DA]">
-                  <Icon size={15} strokeWidth={1.8} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[13px] md:text-[15px] font-semibold leading-tight">{w.title}</span>
-                  <span className="hidden md:block mt-0.5 text-[12.5px] leading-snug text-[#5E5B6E]">{w.desc}</span>
-                </span>
-              </motion.li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
@@ -268,8 +273,7 @@ export default function HomePage() {
       <Work />
       <Categories />
       <Process />
-      <WhyUs />
-      <TrustedStrip />
+      <BrandsStrip />
     </div>
   );
 }

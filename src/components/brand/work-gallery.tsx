@@ -48,7 +48,7 @@ export function WorkGallery({ items = WORK, rowHeight = 'md:auto-rows-[200px] xl
 
   return (
     <>
-      <div className={`grid grid-cols-2 md:grid-cols-6 md:grid-flow-row-dense gap-2.5 md:gap-3 ${rowHeight}`}>
+      <div className={`grid grid-cols-2 grid-flow-row-dense md:grid-cols-6 gap-2.5 md:gap-3 ${rowHeight}`}>
         {items.map((it, i) => (
           <motion.button
             key={it.src}

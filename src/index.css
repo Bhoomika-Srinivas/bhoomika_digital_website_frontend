@@ -10,6 +10,8 @@
 /* Sharp corners everywhere: the brand uses square edges, form controls included. */
 @layer base {
   *, *::before, *::after { border-radius: 0 !important; }
+  /* The one exception: the round photos in From file to finish */
+  .is-round { border-radius: 9999px !important; }
 }
 
 @theme {
@@ -467,4 +469,14 @@ select {
   -webkit-backdrop-filter: blur(26px) saturate(1.7);
   backdrop-filter: blur(26px) saturate(1.7);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* From file to finish: the steps bob gently and a dashed line flows along the zigzag */
+@keyframes stepFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.step-float { display: block; animation: stepFloat 4s ease-in-out infinite; }
+@keyframes flowDash { to { stroke-dashoffset: -28; } }
+.flow-dash { stroke-dasharray: 6 8; animation: flowDash 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .step-float { animation: stepFloat 4s ease-in-out infinite !important; }
+  .flow-dash { animation: flowDash 1.6s linear infinite !important; }
 }

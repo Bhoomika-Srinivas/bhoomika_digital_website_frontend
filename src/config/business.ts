@@ -10,10 +10,13 @@ export const BUSINESS = {
   city: 'Davanagere',
   region: 'Karnataka',
   hours: { weekdays: 'Mon – Sat: 9am – 7pm', sunday: 'Sunday: Closed' },
-  // About page founder section stays hidden until a name is filled in.
-  // Add the photo to /public and put its path in founderPhoto.
+  // About page "message from our founder". Until these are filled in, the page
+  // shows an empty photo frame and a "coming soon" line.
+  // Add the photo to /public and put its path in founderPhoto, e.g. '/founder.jpg'.
+  // Put the message in founderMessage, one string per paragraph; the first one shows larger.
   founderName: '',
   founderPhoto: '',
+  founderMessage: [] as string[],
   // Map pin used on the Contact page
   mapEmbedUrl: 'https://maps.google.com/maps?q=14.4786507,75.8880224&z=17&output=embed',
 } as const;

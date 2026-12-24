@@ -8,7 +8,7 @@ import type { Category } from '@/shared/types/models';
 // the category's photo (or one of its product photos), its name and a round arrow.
 // A category with no picture lists a few of the things it covers.
 
-export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floating = false, compact = false }: { cat: Category; wide?: boolean; tall?: string; floating?: boolean; compact?: boolean }) {
+export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floating = false, compact = false, tint = '#FFFFFF' }: { cat: Category; wide?: boolean; tall?: string; floating?: boolean; compact?: boolean; tint?: string }) {
   const v = CATEGORY_VISUALS[cat.slug];
   const pic = categoryPicture(cat.slug);
   const Icon = v.icon;
@@ -39,7 +39,7 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floatin
     <Link
       to={`/category/${cat.slug}`}
       className={`group relative block overflow-hidden h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${floating ? 'cat-float cat-tilt' : 'lift'}`}
-      style={{ background: '#FFFFFF', color: '#0D0C14' }}
+      style={{ background: tint, color: '#0D0C14' }}
     >
       <div className={`relative ${compact ? 'aspect-[4/5]' : wide ? 'aspect-[16/11]' : 'aspect-[3/4]'} md:aspect-auto ${tall}`}>
         {pic ? (
@@ -56,7 +56,7 @@ export function CategoryTile({ cat, wide = false, tall = 'md:h-[340px]', floatin
             </div>
           </div>
         )}
-        <div className="absolute left-0 right-0 bottom-0 h-[28%] md:h-[60px] px-2 md:px-5 flex items-center justify-between gap-3 bg-white border-t border-[#ECE8E0]">
+        <div className="absolute left-0 right-0 bottom-0 h-[28%] md:h-[60px] px-2 md:px-5 flex items-center justify-between gap-3" style={{ background: tint }}>
           <div className="min-w-0">
             <h3 className="font-display text-[11px] leading-tight md:text-[16px]" style={{ fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
               {cat.name}
