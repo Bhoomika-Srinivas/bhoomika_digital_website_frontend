@@ -79,7 +79,7 @@ function Logo({ onClick, dark = false }: { onClick?: () => void; dark?: boolean 
         <img src="/logo.jpg" alt="" className="w-8 h-8 object-contain" />
       </span>
       <span className={`font-display leading-none ${dark ? 'text-white' : 'text-[#0D0C14]'}`} style={{ fontWeight: 700, fontSize: 15, letterSpacing: '0.02em' }}>
-        BHOOMIKA<span style={{ color: '#B23A6E' }}>.</span>
+        BHOOMIKA.
         <span className="block text-[10px] tracking-[0.32em] font-semibold mt-1" style={{ color: dark ? 'rgba(255,255,255,0.55)' : '#6B6880', fontFamily: 'var(--font-body)' }}>DIGITAL</span>
       </span>
     </Link>
@@ -93,7 +93,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // The bar has no background, so its colour follows whatever sits under it:
+  // The glass tint and text colour follow whatever sits under the bar:
   // white over sections marked data-nav="dark", dark ink everywhere else.
   useEffect(() => {
     let frame = 0;
@@ -132,9 +132,8 @@ export default function Navbar() {
     <>
       <header
         data-site-nav
-        className="fixed top-0 w-full z-50 transition-colors duration-300"
-        // Fully clear at every scroll position; only the open products menu gets a backing
-        style={megaOpen ? { background: 'rgba(22,23,36,0.95)', backdropFilter: 'blur(22px) saturate(1.4)', WebkitBackdropFilter: 'blur(22px) saturate(1.4)' } : { background: 'transparent' }}
+        // Frosted glass like the iPhone: light over light parts, smoky over dark parts
+        className={`fixed top-0 w-full z-50 transition-[background-color,box-shadow] duration-300 ${onDark ? 'glass-dark' : 'glass-light'}`}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="flex items-center justify-between px-4 md:px-8 lg:px-10 h-[60px] md:h-[72px] max-w-[1920px] mx-auto">
@@ -180,8 +179,7 @@ export default function Navbar() {
         <AnimatePresence>
           {megaOpen && (
             <motion.div
-              className="absolute top-full left-0 w-full"
-              style={{ background: 'rgba(22,23,36,0.95)', backdropFilter: 'blur(22px) saturate(1.4)', WebkitBackdropFilter: 'blur(22px) saturate(1.4)', borderTop: '1px solid rgba(255,255,255,0.08)' }}
+              className="absolute top-full left-0 w-full glass-panel-dark"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}

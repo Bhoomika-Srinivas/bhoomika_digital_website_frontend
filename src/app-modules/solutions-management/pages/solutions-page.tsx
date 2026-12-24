@@ -98,7 +98,7 @@ export default function SolutionsPage() {
         image="/in-motion-poster.webp"
         title={["Work we're", '[proud] [of.]']}
         intro="Shops, showrooms, corporate and public events, and our own hoardings across Davanagere."
-        accent="#C9C3E6"
+        accent="#FFFFFF"
       />
 
       <Portfolio />
@@ -108,7 +108,7 @@ export default function SolutionsPage() {
       <section className="pt-8 md:pt-12 pb-2">
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 mb-4 md:mb-6 flex flex-row items-end justify-between gap-4">
           <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
-            Pieces we <span className="font-accent" style={{ color: '#8E4A6A' }}>print.</span>
+            Pieces we <span className="font-accent" style={{ color: '#0D0C14' }}>print.</span>
           </h2>
           <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
         </div>
@@ -141,7 +141,7 @@ export default function SolutionsPage() {
       {/* ── Journeys: photo tiles with the goal written on them ── */}
       <section id="journeys" className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-14 scroll-mt-24">
         <h2 className="font-display mb-4 md:mb-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-          <WordReveal inView lines={['Choose your', '[path.]']} accent="#8E4A6A" />
+          <WordReveal inView lines={['Choose your', '[path.]']} accent="#0D0C14" />
         </h2>
         <Stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 md:gap-3">
           {JOURNEYS.map((j) => {

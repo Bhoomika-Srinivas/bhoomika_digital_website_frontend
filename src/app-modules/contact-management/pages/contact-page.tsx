@@ -65,7 +65,7 @@ export default function ContactPage() {
         eyebrow="Get in touch"
         image="/hero-building.webp"
         title={["Let's talk", '[print.]']}
-        accent="#8E4A6A"
+        accent="#0D0C14"
         intro="Tell us what you need and we'll reply with options and a price, usually within one business day."
       />
 

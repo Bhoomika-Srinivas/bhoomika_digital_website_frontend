@@ -249,10 +249,10 @@ export default function ProductPage() {
           'w-full flex items-center gap-3 px-3.5 py-3 border-2 text-sm font-medium transition-all duration-300',
                     designFileName
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
-                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#B23A6E] hover:bg-[#B23A6E]/[0.04]'
+                      : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#2E3347] hover:bg-[#2E3347]/[0.04]'
                   )}
                 >
-                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#B23A6E]'} />
+                  <Paperclip size={17} className={designFileName ? 'text-emerald-500' : 'text-[#2E3347]'} />
          <span className="flex-1 text-left truncate">{designFileName || 'Add your artwork file'}</span>
                   {designFileName && <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />}
                 </button>
@@ -378,7 +378,7 @@ export default function ProductPage() {
               <form onSubmit={handleSubmitQuote} className="px-6 py-5 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Full Name <span style={{ color: '#B23A6E' }}>*</span>
+                    Full Name <span style={{ color: '#2E3347' }}>*</span>
                   </label>
                   <input
                     type="text"
@@ -404,7 +404,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Phone Number <span style={{ color: '#B23A6E' }}>*</span>
+                    Phone Number <span style={{ color: '#2E3347' }}>*</span>
                   </label>
                   <input
                     type="tel"
@@ -417,7 +417,7 @@ export default function ProductPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-on-surface-variant mb-1.5">
-                    Email Address <span style={{ color: '#B23A6E' }}>*</span>
+                    Email Address <span style={{ color: '#2E3347' }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -465,13 +465,13 @@ export default function ProductPage() {
                 </div>
 
                 {formError && (
-                  <p className="text-xs font-medium" style={{ color: '#B23A6E' }}>{formError}</p>
+                  <p className="text-xs font-medium" style={{ color: '#2E3347' }}>{formError}</p>
                 )}
 
                 <button
                   type="submit"
                   className="w-full h-11 text-sm font-semibold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
-                  style={{ background: '#B23A6E' }}
+                  style={{ background: '#2E3347' }}
                 >
                   <Send size={15} />
                   {contactMethod === 'Email' ? 'Send by Email' : 'Send on WhatsApp'}

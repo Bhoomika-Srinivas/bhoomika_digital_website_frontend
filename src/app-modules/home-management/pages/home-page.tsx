@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Upload, CreditCard, Flag, Shirt, Image as ImageIcon, Award, Megaphone, Store, Lightbulb, BookOpen, Tent, Palette, Printer, Wrench, Eye, Zap, Gem, PenTool, Boxes } from 'lucide-react';
+import { ArrowRight, MessageCircle, Upload, Palette, Printer, Wrench, Eye, Zap, Gem, PenTool, Boxes } from 'lucide-react';
 import { motion } from 'motion/react';
 import LogoIntro from '@/components/intro/logo-intro';
 import { WorkGallery } from '@/components/brand/work-gallery';
@@ -13,19 +13,6 @@ import { Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/mo
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
-
-const FLOATERS = [
-  { Icon: CreditCard, label: 'Visiting cards', left: '6%',  top: '8%',  dur: '19s', delay: '0s' },
-  { Icon: Flag,       label: 'Flags',          left: '38%', top: '4%',  dur: '23s', delay: '-6s' },
-  { Icon: Store,      label: 'Shop boards',    left: '70%', top: '10%', dur: '21s', delay: '-3s' },
-  { Icon: Megaphone,  label: 'Hoardings',      left: '86%', top: '36%', dur: '25s', delay: '-9s' },
-  { Icon: Shirt,      label: 'T-shirts',       left: '4%',  top: '46%', dur: '22s', delay: '-12s' },
-  { Icon: ImageIcon,  label: 'Flex banners',   left: '50%', top: '52%', dur: '24s', delay: '-4s' },
-  { Icon: Award,      label: 'Awards',         left: '24%', top: '78%', dur: '20s', delay: '-8s' },
-  { Icon: Lightbulb,  label: 'Glow signs',     left: '76%', top: '82%', dur: '26s', delay: '-2s' },
-  { Icon: BookOpen,   label: 'Brochures',      left: '60%', top: '28%', dur: '18s', delay: '-11s' },
-  { Icon: Tent,       label: 'Canopies',       left: '14%', top: '92%', dur: '23s', delay: '-5s' },
-];
 
 const STEPS = [
   { icon: Upload,  title: 'Send your idea', desc: 'A file, a sketch or a WhatsApp message is enough.', pic: '/photos/7414268.webp' },
@@ -71,7 +58,7 @@ function Hero() {
       <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-10 md:pt-0 md:pb-0 md:h-full md:flex md:items-center">
         <div className="md:max-w-[30rem]">
           <h1 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(30px, 4.4vw, 64px)', lineHeight: 0.94, letterSpacing: '-0.04em' }}>
-            <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#C9C3E6" delay={0.1} />
+            <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#FFFFFF" delay={0.1} />
           </h1>
 
           <motion.p
@@ -107,32 +94,16 @@ function Hero() {
 
 function Categories() {
   return (
-    <section data-nav="dark" className="cat-stage relative overflow-hidden text-white">
-      {/* Slow drifting colour behind the cards, so they float on top */}
-      <div className="cat-blob cat-blob-a" aria-hidden="true" />
-      <div className="cat-blob cat-blob-b" aria-hidden="true" />
-      <div className="cat-blob cat-blob-c" aria-hidden="true" />
-      <div className="cat-sweep" aria-hidden="true" />
-      {/* The things the shop prints, drifting slowly behind the cards */}
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: -1 }} aria-hidden="true">
-        {FLOATERS.map(({ Icon, label, left, top, dur, delay }, i) => (
-          <span key={i} className="cat-floater absolute flex items-center gap-1.5 text-white/30" style={{ left, top, animationDuration: dur, animationDelay: delay }}>
-            <Icon size={22} strokeWidth={1.4} />
-            <span className="hidden sm:inline text-[11px] tracking-[0.14em] uppercase">{label}</span>
-          </span>
-        ))}
-      </div>
-      <div className="cat-grain" aria-hidden="true" />
-
-      <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-14 pb-10 md:pb-16">
+    <section className="relative overflow-hidden text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
+      <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-6 md:pt-10 pb-8 md:pb-12">
         <div className="flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
           <div>
             <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-              <WordReveal inView lines={['Everything', 'your brand [prints.]']} accent="#C9C3E6" />
+              <WordReveal inView lines={['Everything', 'your brand [prints.]']} accent="#0D0C14" />
             </h2>
           </div>
           <Reveal delay={0.2}>
-            <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">All products <ArrowRight size={14} /></Link>
+            <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/30 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
           </Reveal>
         </div>
 
@@ -158,7 +129,7 @@ function Work() {
       <div className="max-w-[1920px] mx-auto px-3 md:px-8 lg:px-10">
         <div className="px-2 md:px-0 flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
           <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
-            <WordReveal inView lines={['Work that', '[speaks.]']} accent="#8E4A6A" />
+            <WordReveal inView lines={['Work that', '[speaks.]']} accent="#0D0C14" />
           </h2>
           <Link to="/solutions" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">Full portfolio <ArrowRight size={14} /></Link>
         </div>
@@ -170,12 +141,12 @@ function Work() {
 
 function Process() {
   return (
-    <section className="relative overflow-hidden bg-[#ECE8E0]">
+    <section className="relative overflow-hidden bg-[#F5F3EE] border-t border-[#E4E1DA]">
       <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-8 md:py-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
           <div>
             <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-              <WordReveal inView lines={['From file', 'to [finish.]']} accent="#8E4A6A" />
+              <WordReveal inView lines={['From file', 'to [finish.]']} accent="#0D0C14" />
             </h2>
           </div>
           <Reveal delay={0.2}>
@@ -187,7 +158,7 @@ function Process() {
 
         {/* A row on every screen: phones swipe sideways through the steps */}
         <div className="relative mt-6 md:mt-10 -mx-5 md:mx-0">
-          <div className="overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar px-5 md:px-0">
+          <div className="overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-5 md:scroll-px-0 no-scrollbar px-5 md:px-0">
             <ol className="relative grid grid-flow-col auto-cols-[68%] sm:auto-cols-[42%] md:grid-flow-row md:auto-cols-auto md:grid-cols-5 gap-4 md:gap-5 pb-1">
               {/* The line that draws itself through the steps */}
               <motion.span
@@ -235,7 +206,7 @@ function Products() {
       <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
         <div>
           <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Fresh off', 'the [line.]']} accent="#8E4A6A" />
+            <WordReveal inView lines={['Fresh off', 'the [line.]']} accent="#0D0C14" />
           </h2>
         </div>
         <Reveal delay={0.2}>
@@ -251,16 +222,13 @@ function Products() {
 
 function WhyUs() {
   return (
-    <section data-nav="dark" className="cat-stage relative overflow-hidden text-white">
-      <div className="cat-blob cat-blob-a" aria-hidden="true" />
-      <div className="cat-blob cat-blob-b" aria-hidden="true" />
-      <div className="cat-grain" aria-hidden="true" />
+    <section className="relative overflow-hidden text-[#0D0C14] border-t border-[#E4E1DA]" style={{ background: '#F5F3EE' }}>
       <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-8 md:py-12">
         <div className="flex flex-row items-end justify-between gap-4">
           <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-            <WordReveal inView lines={['Built for brands', 'that [mean] [it.]']} accent="#C9C3E6" />
+            <WordReveal inView lines={['Built for brands', 'that [mean] [it.]']} accent="#0D0C14" />
           </h2>
-          <Link to="/about" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">Our story <ArrowRight size={14} /></Link>
+          <Link to="/about" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/30 hover:decoration-[#0D0C14]">Our story <ArrowRight size={14} /></Link>
         </div>
         <ul className="mt-5 md:mt-7 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3 md:gap-6">
           {WHY.map((w, i) => {
@@ -272,12 +240,12 @@ function WhyUs() {
                 initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
               >
-                <span className="grid place-items-center w-8 h-8 shrink-0 bg-white/12 text-white" style={{ background: 'rgba(255,255,255,0.12)' }}>
+                <span className="grid place-items-center w-8 h-8 shrink-0 bg-white text-[#0D0C14] border border-[#E4E1DA]">
                   <Icon size={15} strokeWidth={1.8} />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[13px] md:text-[15px] font-semibold leading-tight">{w.title}</span>
-                  <span className="hidden md:block mt-0.5 text-[12.5px] leading-snug text-white/65">{w.desc}</span>
+                  <span className="hidden md:block mt-0.5 text-[12.5px] leading-snug text-[#5E5B6E]">{w.desc}</span>
                 </span>
               </motion.li>
             );
