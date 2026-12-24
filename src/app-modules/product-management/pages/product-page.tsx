@@ -4,7 +4,8 @@ import { Paperclip, ArrowLeft, ArrowRight, X, CheckCircle, Send } from 'lucide-r
 import { AnimatePresence, motion } from 'motion/react';
 import { getProductBySlug, getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
-import { photoFor } from '@/config/product-photos';
+import { photoFor, galleryFor } from '@/config/product-photos';
+import { PhotoGallery } from '@/components/products/photo-gallery';
 import { CATEGORY_VISUALS, visualFor } from '@/config/category-visuals';
 import { Eyebrow, Reveal, Stagger, StaggerItem } from '@/components/motion/motion';
 import { NotFound } from '@/layout/root-layout';
@@ -114,7 +115,7 @@ export default function ProductPage() {
     .filter((p) => p.slug !== product.slug)
     .sort((a, b) => Number(Boolean(photoFor(b.slug))) - Number(Boolean(photoFor(a.slug))))
     .slice(0, 4);
-  const heroPic = product.image ?? photoFor(product.slug);
+  const photos = galleryFor(product.slug, product.image);
   const v = visualFor(category.slug);
   const Icon = v.icon;
   const facts = [
@@ -138,19 +139,15 @@ export default function ProductPage() {
 
         {/* ── LEFT: picture and what you can choose ── */}
         <Reveal className="lg:sticky lg:top-24">
-          <div className="grid grid-cols-[112px_1fr] sm:grid-cols-[160px_1fr] lg:grid-cols-1 gap-4 lg:gap-6 items-start">
-            <div className="aspect-square overflow-hidden" style={{ background: v.bg }}>
-              {heroPic
-                ? <img src={heroPic} alt={product.name} className="w-full h-full object-cover" />
-                : <div className="w-full h-full grid place-items-center"><Icon size={40} strokeWidth={1.3} style={{ color: v.accent }} /></div>}
-            </div>
-            <div>
-              <Eyebrow>{category.name}</Eyebrow>
-              <h1 className="font-display mt-1.5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.8vw, 40px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
-                {product.name}
-              </h1>
-              <p className="mt-2 text-[13.5px] md:text-[15px] leading-snug text-[#5E5B6E]">{product.description}</p>
-            </div>
+          {photos.length > 0
+            ? <PhotoGallery photos={photos} alt={product.name} bg={v.bg} />
+            : <div className="aspect-[4/3] lg:aspect-square grid place-items-center" style={{ background: v.bg }}><Icon size={40} strokeWidth={1.3} style={{ color: v.accent }} /></div>}
+          <div className="mt-4 md:mt-5">
+            <Eyebrow>{category.name}</Eyebrow>
+            <h1 className="font-display mt-1.5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.8vw, 40px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
+              {product.name}
+            </h1>
+            <p className="mt-2 text-[13.5px] md:text-[15px] leading-snug text-[#5E5B6E]">{product.description}</p>
           </div>
           <dl className="mt-5 grid grid-cols-2 gap-px bg-[#E2DED6] border border-[#E2DED6]">
             {facts.map((f) => (
