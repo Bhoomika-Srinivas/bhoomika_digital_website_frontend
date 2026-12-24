@@ -480,3 +480,13 @@ select {
   .step-float { animation: stepFloat 4s ease-in-out infinite !important; }
   .flow-dash { animation: flowDash 1.6s linear infinite !important; }
 }
+
+/* Home landing screen on larger screens: at least the full screen, and tall
+   enough for the whole video (90% of the width at 16:9) plus black below it */
+@media (min-width: 768px) {
+  .hero-stage { min-height: max(100svh, calc(90vw * 0.5625 + 90px)); }
+}
+/* The page is drawn at 85% from 1024px up, which also shrinks 100svh, so undo that here */
+@media (min-width: 1024px) {
+  .hero-stage { min-height: max(calc(100svh / 0.85), calc(90vw * 0.5625 + 90px)); }
+}

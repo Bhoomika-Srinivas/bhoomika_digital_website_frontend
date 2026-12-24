@@ -90,6 +90,7 @@ export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [megaOpen, setMegaOpen]     = useState(false);
   const [darkUnder, setDarkUnder]   = useState(false);
+  const [clearUnder, setClearUnder] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -103,6 +104,8 @@ export default function Navbar() {
       const y = header ? header.getBoundingClientRect().height / 2 : 30;
       const under = document.elementsFromPoint(window.innerWidth / 2, y).find((el) => !header?.contains(el));
       setDarkUnder(Boolean(under?.closest('[data-nav="dark"]')));
+      // Over the home landing screen the bar has no glass at all
+      setClearUnder(Boolean(under?.closest('[data-nav-clear]')));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
     check();
@@ -132,8 +135,9 @@ export default function Navbar() {
     <>
       <header
         data-site-nav
-        // Frosted glass like the iPhone: light over light parts, smoky over dark parts
-        className={`fixed top-0 w-full z-50 transition-[background-color,box-shadow] duration-300 ${onDark ? 'glass-dark' : 'glass-light'}`}
+        // Clear over the home landing screen; after that, frosted glass like the iPhone:
+        // light over light parts, smoky over dark parts
+        className={`fixed top-0 w-full z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${clearUnder && !megaOpen ? 'bg-transparent' : onDark ? 'glass-dark' : 'glass-light'}`}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="flex items-center justify-between px-4 md:px-8 lg:px-10 h-[60px] md:h-[72px] max-w-[1920px] mx-auto">

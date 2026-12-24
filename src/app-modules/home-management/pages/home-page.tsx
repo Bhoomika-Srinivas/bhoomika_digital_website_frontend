@@ -26,7 +26,13 @@ const STEPS = [
 
 function Hero() {
   return (
-    <section data-nav="dark" className="relative overflow-hidden text-white flex flex-col justify-end h-[calc(100svh-54px)] min-h-[560px] md:block md:h-[100svh] md:min-h-[540px]" style={{ background: '#0D0C14' }}>
+    <section
+      data-nav="dark" data-nav-clear
+      // Phones: one full screen. Larger screens: at least one full screen, and taller
+      // when the video needs it, so the whole video shows with black under it.
+      className="hero-stage relative overflow-hidden text-white flex flex-col justify-end h-[calc(100svh-54px)] min-h-[560px] md:h-auto md:justify-center"
+      style={{ background: '#0D0C14' }}
+    >
       {/* The banner animation. On phones it runs the full height of the screen,
           behind the text; on larger screens it fills the hero at its own shape.
           Its still frame shows at once while the video loads. */}
@@ -50,7 +56,7 @@ function Hero() {
       {/* Larger screens: black fade on the left behind the text */}
       <div className="hidden md:block absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(90deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.7) 26%, rgba(13,12,20,0.15) 50%, rgba(13,12,20,0) 62%), linear-gradient(180deg, rgba(13,12,20,0.45) 0%, rgba(13,12,20,0) 16%)' }} />
 
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-8 md:pt-0 md:pb-0 md:h-full md:flex md:items-center">
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-8 md:py-24">
         <div className="md:max-w-[30rem]">
           <h1 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(30px, 4.4vw, 64px)', lineHeight: 0.94, letterSpacing: '-0.04em' }}>
             <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#FFFFFF" delay={0.1} />
