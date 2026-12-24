@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 // less motion see them still.
 
 const ITEMS = [
-  'Visiting cards', 'Flex banners', 'Glow sign boards', 'Brochures', 'Standees', 'Letterheads',
+  'Hoardings', 'Flex banners', 'Glow sign boards', 'Brochures', 'Standees', 'Letterheads',
   'Vinyl prints', 'Certificates', 'Canopies', 'T-shirts', 'Acrylic boards', 'Frosted film',
 ];
 

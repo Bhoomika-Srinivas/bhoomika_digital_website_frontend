@@ -18,7 +18,7 @@ export interface CategoryVisual {
 }
 
 export const CATEGORY_VISUALS: Record<CategorySlug, CategoryVisual> = {
-  'business-stationery':    { bg: '#E7E5EF', ink: '#1E1B3D', accent: '#3A3480', icon: FileText,  short: 'Stationery',     cover: '/business-stationery-cover.webp' },
+  'business-stationery':    { bg: '#E7E5EF', ink: '#1E1B3D', accent: '#3A3480', icon: FileText,  short: 'Stationery',     cover: '/work/envelopes.webp' },
   'certificates-awards':    { bg: '#EDE8DD', ink: '#2B2519', accent: '#8C6D24', icon: Award,     short: 'Awards',         cover: '/certificates-awards-cover.webp' },
   'marketing-promotional':  { bg: '#F0E4E9', ink: '#3F1A2C', accent: '#B23A6E', icon: Megaphone, short: 'Marketing',      cover: '/marketing-promotional-cover.webp' },
   'corporate-branding':     { bg: '#E1EBEF', ink: '#163847', accent: '#2C6F8A', icon: Building2, short: 'Corporate',      cover: '/corporate-branding-cover.webp' },

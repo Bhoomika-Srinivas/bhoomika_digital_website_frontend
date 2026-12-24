@@ -18,11 +18,11 @@ export interface WorkItem {
 
 export const WORK: WorkItem[] = [
   { src: '/work/on-the-press.webp', title: 'On the press', tag: 'Production', span: 'col-span-2 aspect-[4/3] md:aspect-auto md:col-span-2 md:row-span-2' },
-  { src: '/business-stationery-cover.webp', title: 'Stationery suite', tag: 'Business stationery', span: 'aspect-square md:aspect-auto md:col-span-1' },
-  { src: '/work/certificates.webp', title: 'Certificates', tag: 'Recognition', span: 'aspect-square md:aspect-auto md:col-span-1' },
+  { src: '/work/bsc-flex.webp', title: 'BS Channabasappa flex prints', tag: 'Shops & showrooms', span: 'aspect-square md:aspect-auto md:col-span-1' },
+  { src: '/work/lit-letters.webp', title: 'Lit letter sign', tag: 'Signage', span: 'aspect-square md:aspect-auto md:col-span-1' },
   { src: '/Hero_Animation.mp4', poster: '/hero-poster.webp', video: true, title: 'Building banner', tag: 'Large format', span: 'col-span-2 aspect-[4/5] md:aspect-auto md:col-span-2 md:row-span-2' },
-  { src: '/work/brochures.webp', title: 'Brochures', tag: 'Marketing', span: 'aspect-square md:aspect-auto md:col-span-1' },
-  { src: '/photos/36894415-wide.webp', title: 'Office branding', tag: 'Corporate space', span: 'aspect-square md:aspect-auto md:col-span-1' },
+  { src: '/work/roadside-hoardings.webp', title: 'Roadside hoardings', tag: 'Our hoardings', span: 'aspect-square md:aspect-auto md:col-span-1' },
+  { src: '/work/certificates.webp', title: 'Certificates', tag: 'Recognition', span: 'aspect-square md:aspect-auto md:col-span-1' },
 ];
 
 const EASE = [0.16, 1, 0.3, 1] as const;

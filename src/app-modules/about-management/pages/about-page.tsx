@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
 import { BUSINESS } from '@/config/business';
 import { Link } from 'react-router-dom';
-import { ArrowRight, UserRound } from 'lucide-react';
+import { ArrowRight, Printer, UserRound } from 'lucide-react';
 import { CATEGORIES } from '@/shared/data/categories';
 import { categoryPicture } from '@/config/product-photos';
 import { PageHero } from '@/components/brand/page-hero';
-import { Eyebrow, Reveal, WordReveal } from '@/components/motion/motion';
+import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 
 // ── Counter that ticks up when it scrolls into view ──────────────────────────
 function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: string; decimal?: boolean }) {
@@ -34,6 +34,15 @@ function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: st
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
+// Our machines. Names, pictures and what each prints are from the shop's own portfolio.
+// To change a picture, put it in /public/machines and point photo at it.
+const MACHINES: { name: string; prints: string; photo?: string }[] = [
+  { name: 'Eco solvent print', photo: '/machines/eco-solvent.webp', prints: 'Star flex, backlit, vinyl, one way vision, reflective media, glass etching, wallpaper, canvas and photo prints with lamination' },
+  { name: 'Solvent flex print', photo: '/machines/solvent-flex.webp', prints: 'Flex banners, black back media, star flex, vinyl, backlit, mesh, hoardings, sign boards, glow sign boards and reflective prints' },
+  { name: 'UV print', photo: '/machines/uv.webp', prints: 'Glass, acrylic, canvas, foam, sun pack, wood, tiles, ACP and fabric' },
+  { name: 'Textile print', photo: '/machines/textile.webp', prints: 'Cloth banners, flags, T-shirts, clothes, and furniture and interior fabrics' },
+];
+
 const STATS = [
   { to: 500,   suffix: '+', label: 'Businesses served', color: '#2E3347' },
   { to: 50000, suffix: '+', label: 'Orders delivered',  color: '#2E3347' },
@@ -55,10 +64,10 @@ export default function AboutPage() {
     <div style={{ background: '#F5F3EE' }}>
       <PageHero
         eyebrow="About us"
-        image="/business-stationery-cover.webp"
+        image="/work/roadside-hoardings.webp"
         title={['Precision print.', '[Powerful] brands.']}
         accent="#FFFFFF"
-        intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every card, board and banner we make carries your brand's ambition."
+        intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every board, banner and sign we make carries your brand's ambition."
       />
 
       {/* ── Stats: one slim strip ── */}
@@ -140,6 +149,37 @@ export default function AboutPage() {
               </Reveal>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* ── Our machines: each with what it prints ── */}
+      <section className="border-t border-[#E4E1DA]" style={{ background: '#F5F3EE' }}>
+        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-14">
+          <h2 className="font-display mb-4 md:mb-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+            <WordReveal inView lines={['Our', '[machines.]']} accent="#0D0C14" />
+          </h2>
+          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-4">
+            {MACHINES.map((m) => (
+              <StaggerItem key={m.name}>
+                <div className="h-full bg-white border border-[#E4E1DA]">
+                  <div className={`aspect-[4/3] overflow-hidden grid place-items-center ${m.photo ? 'bg-white' : 'bg-[#E4E1DA]'}`}>
+                    {m.photo ? (
+                      <img src={m.photo} alt={m.name} loading="lazy" className="w-full h-full object-contain p-2 md:p-3" />
+                    ) : (
+                      <span className="flex flex-col items-center gap-1.5 text-[#8A879A]">
+                        <Printer size={26} strokeWidth={1.4} />
+                        <span className="text-[9.5px] md:text-[10.5px] font-semibold tracking-[0.16em] uppercase">Machine photo</span>
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-2.5 md:p-3.5">
+                    <h3 className="font-display text-[13px] md:text-[16px] leading-tight text-[#0D0C14]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>{m.name}</h3>
+                    <p className="mt-1 text-[11px] md:text-[12.5px] leading-snug text-[#5E5B6E]">{m.prints}</p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 

@@ -16,8 +16,8 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const STEPS = [
   { icon: Upload,  title: 'Send your idea', desc: 'A file, a sketch or a WhatsApp message is enough.', pic: '/photos/7414268.webp' },
-  { icon: Palette, title: 'We design it',   desc: 'Sizes, colours and material set, with a proof for you.', pic: '/business-stationery-cover.webp' },
-  { icon: Printer, title: 'We print it',    desc: 'On our own machines, a single card to a full shopfront.', pic: '/work/on-the-press.webp' },
+  { icon: Palette, title: 'We design it',   desc: 'Sizes, colours and material set, with a proof for you.', pic: '/work/envelopes.webp' },
+  { icon: Printer, title: 'We print it',    desc: 'On our own machines, a single poster to a full shopfront.', pic: '/work/on-the-press.webp' },
   { icon: Wrench,  title: 'We fit it',      desc: 'Our team puts up hoardings, boards and signs on site.', pic: '/photos/41012956.webp' },
   { icon: Eye,     title: 'People see it',  desc: 'Your brand, out in the world and getting noticed.', pic: '/hero-building.webp' },
 ];
@@ -59,14 +59,14 @@ function Hero() {
       <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-8 md:py-24">
         <div className="md:max-w-[30rem]">
           <h1 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(30px, 4.4vw, 64px)', lineHeight: 0.94, letterSpacing: '-0.04em' }}>
-            <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#FFFFFF" delay={0.1} />
+            <WordReveal lines={['Design.', '[Print.]', 'Ad.', 'Event.']} accent="#FFFFFF" delay={0.1} />
           </h1>
 
           <motion.p
             className="mt-3.5 md:mt-5 text-[13.5px] md:text-[16px] leading-relaxed text-white/75 max-w-[26rem]"
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
           >
-            Cards, banners, glow boards and everything in between, printed with colour that pops off the page.
+            Banners, hoardings, glow boards and everything in between, printed with colour that pops off the page.
           </motion.p>
 
           <motion.div
@@ -85,7 +85,7 @@ function Hero() {
           >
             <li className="inline-flex items-center gap-1.5"><MessageCircle size={13} /> Quotes on WhatsApp</li>
             <li className="inline-flex items-center gap-1.5"><PenTool size={13} /> Design help included</li>
-            <li className="inline-flex items-center gap-1.5"><Boxes size={13} /> One card to bulk runs</li>
+            <li className="inline-flex items-center gap-1.5"><Boxes size={13} /> One piece to bulk runs</li>
           </motion.ul>
         </div>
       </div>

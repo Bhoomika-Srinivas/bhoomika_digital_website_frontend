@@ -5,7 +5,7 @@ import { Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 // "Choose your path": photo tiles that start from what the visitor wants to do.
 
 const JOURNEYS = [
-  { icon: Rocket,    color: '#2E3347', title: 'Launch my brand',     subtitle: 'First impressions, perfected.',      pic: '/business-stationery-cover.webp', items: ['Business cards', 'Letterheads', 'Bill books', 'Shop boards'],           to: '/category/business-stationery' },
+  { icon: Rocket,    color: '#2E3347', title: 'Launch my brand',     subtitle: 'First impressions, perfected.',      pic: '/work/envelopes.webp',             items: ['Letterheads', 'Bill books', 'Shop boards', 'Glow signs'],           to: '/category/business-stationery' },
   { icon: Building2, color: '#2E3347', title: 'Brand my office',     subtitle: 'Your space speaks volumes.',         pic: '/photos/36894415-wide.webp',      items: ['Glass films', 'Acrylic boards', 'Wall graphics', 'Reception signage'], to: '/category/corporate-branding' },
   { icon: Store,     color: '#2E3347', title: 'Brand my store',      subtitle: 'Stop traffic. Start conversations.', pic: '/photos/32540338-wide.webp',      items: ['Glow boards', 'Retail graphics', 'Vinyl stickers', 'Window branding'], to: '/category/signage-glow' },
   { icon: Megaphone, color: '#2E3347', title: 'Run a campaign',      subtitle: 'Print that moves people.',           pic: '/photos/8527652-wide.webp',       items: ['Flyers', 'Brochures', 'Posters', 'Standees'],                          to: '/category/marketing-promotional' },

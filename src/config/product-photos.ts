@@ -9,7 +9,7 @@ const P = (id: string) => `/photos/${id}.webp`;
 
 export const PRODUCT_PHOTOS: Record<string, string> = {
   // Business stationery
-  'letterheads': '/work/letterheads.webp',
+  'letterheads': P('11650187'),
   'envelopes': '/work/envelopes.webp',
   'bill-books': P('5900074'),
   'invoice-books': P('8872719'),
@@ -36,7 +36,7 @@ export const PRODUCT_PHOTOS: Record<string, string> = {
   'custom-banners': '/work/custom-banners.webp',
   'decals': P('3964671'),
   // Exhibition and events
-  'exhibition-backdrops': P('40987442'),
+  'exhibition-backdrops': P('ref-banner-stand'),
   'collapsible-backdrops': P('40987443'),
   'promo-tables': P('40987444'),
   'canopies-tents': P('3195786'),
@@ -44,9 +44,9 @@ export const PRODUCT_PHOTOS: Record<string, string> = {
   // Signage
   '3d-led-acrylic': P('32540338'),
   'night-glow-signs': P('11966629'),
-  'backlit-glow-sign': P('4061549'),
+  'backlit-glow-sign': P('ref-round-sign'),
   // Glass and film
-  'frosted-glass-film': P('3801167'),
+  'frosted-glass-film': P('ref-glass-frosting'),
   'one-way-vision-film': P('40325299'),
   'glass-printing': '/work/one-way-vision-film.webp',
   // Apparel
@@ -59,7 +59,7 @@ export const PRODUCT_PHOTOS: Record<string, string> = {
   'photo-gallery-sets': P('41025123'),
   'wall-frames': P('38936048'),
   'canvas-printing': P('8662029'),
-  'canvas-frames': P('4846089'),
+  'canvas-frames': P('ref-canvas-frames'),
   'acrylic-wall-clocks': P('19801745'),
   'classic-photo-frames': P('5997939'),
   'matte-photo-frames': P('33496065'),
@@ -85,7 +85,7 @@ export const PRODUCT_PHOTOS: Record<string, string> = {
   'shape-cut-standees': P('1628111'),
   'easel-stands': P('8455341'),
   'sunboard-standees': P('3592892'),
-  'promotional-flag': P('19055067'),
+  'promotional-flag': P('ref-feather-flags'),
   'shop-boards-flex': P('29911351'),
   'sunboard-signs': P('19418844'),
   'lollipop-signboards': P('6855079'),
@@ -98,7 +98,7 @@ export const PRODUCT_PHOTOS: Record<string, string> = {
 
 /** Wide category pictures, used on category tiles and page headers. */
 export const CATEGORY_PHOTOS: Record<string, string> = {
-  'business-stationery': '/business-stationery-cover.webp',
+  'business-stationery': '/work/envelopes.webp',
   'certificates-awards': '/work/certificates.webp',
   'marketing-promotional': '/photos/8527652-wide.webp',
   'corporate-branding': '/photos/5511129.webp',
@@ -131,7 +131,7 @@ export const PRODUCT_GALLERY: Record<string, string[]> = {
   'backlit-arch-gate': [P('17983223'), P('17982964'), P('17979601')],
   'shape-cut-standees': [P('6670316')],
   'easel-stands': [P('41795798')],
-  'promotional-flag': [P('15645257')],
+  'promotional-flag': [P('19055067'), P('15645257')],
   'shop-boards-flex': [P('18390869'), P('20753380')],
   'sunboard-signs': [P('18895423'), P('16094258')],
   'lollipop-signboards': [P('28588774'), P('16074049')],
@@ -139,7 +139,7 @@ export const PRODUCT_GALLERY: Record<string, string[]> = {
   'single-fold-umbrellas': [P('3240914'), P('1451040')],
   'two-fold-umbrellas': [P('1486861'), P('12777284')],
   'transparent-acrylic-frames': [P('5797991')],
-  'letterheads': [P('11650187'), P('4544742')],
+  'letterheads': [P('4544742')],
   'envelopes': [P('10652950'), P('4792671'), P('10866601')],
   'bill-books': [P('14647295')],
   'id-cards': [P('7648020')],
@@ -157,13 +157,13 @@ export const PRODUCT_GALLERY: Record<string, string[]> = {
   'inshop-branding': [P('16176573'), P('37080681')],
   'custom-banners': [P('9328748')],
   'decals': [P('17567386')],
-  'exhibition-backdrops': [P('35138560')],
+  'exhibition-backdrops': [P('40987442'), P('35138560')],
   'canopies-tents': [P('15807347'), P('28886690')],
   'stage-backdrops': [P('2177814')],
   '3d-led-acrylic': [P('942317'), P('12468682')],
   'night-glow-signs': [P('7317298'), P('6835991')],
-  'backlit-glow-sign': [P('12534777'), P('11314420'), P('29373758')],
-  'frosted-glass-film': [P('5511129'), P('34823912')],
+  'backlit-glow-sign': [P('4061549'), P('12534777'), P('11314420'), P('29373758')],
+  'frosted-glass-film': [P('3801167'), P('5511129'), P('34823912')],
   'one-way-vision-film': [P('33342708'), P('5511093')],
   'glass-printing': [P('35254056')],
   'round-neck-tshirts': [P('7551442'), P('6646939'), P('33650433')],
@@ -173,7 +173,7 @@ export const PRODUCT_GALLERY: Record<string, string[]> = {
   'photo-gallery-sets': [P('5905067')],
   'wall-frames': [P('5490200')],
   'canvas-printing': [P('6434618'), P('1775114')],
-  'canvas-frames': [P('18254581')],
+  'canvas-frames': [P('4846089'), P('18254581')],
   'acrylic-wall-clocks': [P('6431858'), P('3283142'), P('2249964')],
   'classic-photo-frames': [P('8490174')],
   'maps-photo-frames': [P('7412076')],
@@ -194,8 +194,10 @@ export const categoryPicture = (slug: string): string | undefined =>
 
 /** A short list for the moving rows on Home: one good picture each, no repeats. */
 export const FEATURED = [
+  // Put first, the way the shop wants them seen
+  'custom-banners', 'flex-printing', 'photo-gallery-sets', 'glass-printing', 'canvas-printing',
   'letterheads', 'brochures-catalogues', 'id-cards', 'menu-printing', 'tent-cards', 'awards',
-  '3d-led-acrylic', 'exhibition-backdrops', 'round-neck-tshirts', 'photo-gallery-sets',
+  '3d-led-acrylic', 'exhibition-backdrops', 'round-neck-tshirts',
   'acrylic-name-boards', 'frosted-glass-film', 'canopies-tents', 'promotional-caps',
-  'invoice-books', 'acrylic-wall-clocks', 'stage-backdrops', 'polo-tshirts', 'night-glow-signs', 'canvas-printing',
+  'invoice-books', 'acrylic-wall-clocks', 'stage-backdrops', 'polo-tshirts', 'night-glow-signs',
 ];

@@ -10,16 +10,18 @@ import { BrandsStrip } from '@/components/brand/brands-strip';
 type Piece = Omit<WorkItem, 'span'>;
 // Grouped the way the shop works. Swap in the shop's own photos as they come.
 const PORTFOLIO: Piece[] = [
+  // The shop's own work first
+  { src: '/work/roadside-hoardings.webp',   title: 'Roadside hoardings',    tag: 'Our hoardings' },
+  { src: '/work/bsc-flex.webp',             title: 'BS Channabasappa flex prints', tag: 'Shops & showrooms' },
+  { src: '/work/lit-letters.webp',          title: 'Lit letter sign',       tag: 'Shops & showrooms' },
   { src: '/hero-banner-full.webp',          title: 'Building banner',       tag: 'Our hoardings' },
   { src: '/photos/32540338-wide.webp',      title: 'Neon shop sign',        tag: 'Shops & showrooms' },
   { src: '/photos/40987442-wide.webp',      title: 'Exhibition stand',      tag: 'Corporate events' },
   { src: '/photos/12106025.webp',           title: 'Rally flags',           tag: 'Political & public events' },
   { src: '/work/on-the-press.webp',         title: 'On the press',          tag: 'Print' },
-  { src: '/photos/6544553.webp',            title: 'Roadside hoarding',     tag: 'Our hoardings' },
   { src: '/work/vinyl-wallpapers.webp',     title: 'Vinyl wallpaper',       tag: 'Shops & showrooms' },
   { src: '/photos/3195786.webp',            title: 'Event canopies',        tag: 'Corporate events' },
   { src: '/photos/15645257.webp',           title: 'Street festival flags', tag: 'Political & public events' },
-  { src: '/business-stationery-cover.webp', title: 'Stationery suite',      tag: 'Print' },
   { src: '/photos/36894415-wide.webp',      title: 'Reception branding',    tag: 'Shops & showrooms' },
   { src: '/photos/17979582.webp',           title: 'Arch gate',             tag: 'Political & public events' },
   { src: '/hero-building.webp',             title: 'Building wrap',         tag: 'Our hoardings' },

@@ -12,7 +12,7 @@ export const WHATSAPP_NUMBER = BUSINESS.whatsappNumber;
 // ── SEO ───────────────────────────────────────────────────────────────────────
 export const DEFAULT_TITLE = `Bhoomika Digital — Premium Printing in ${BUSINESS.city}`;
 export const DEFAULT_DESCRIPTION =
-  `Professional printing services in ${BUSINESS.city}: business cards, banners, signage, brochures, exhibition solutions, apparel printing and more. Fast turnaround, premium quality.`;
+  `Professional printing services in ${BUSINESS.city}: banners, hoardings, signage, brochures, exhibition solutions, apparel printing and more. Fast turnaround, premium quality.`;
 
 // ── Navigation ────────────────────────────────────────────────────────────────
 export const NAV_LINKS = [
