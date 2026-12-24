@@ -7,7 +7,6 @@ import { ProductRows } from '@/components/products/product-rows';
 import { Ticker } from '@/components/brand/ticker';
 import { CategoryTile } from '@/components/brand/category-tile';
 import { CATEGORIES } from '@/shared/data/categories';
-import { BUSINESS } from '@/config/business';
 import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -32,59 +31,58 @@ const WHY = [
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden text-white" style={{ background: '#0D0C14' }}>
-      {/* The banner animation runs full bleed on the right and fades into the page behind the text */}
-      <motion.div
-        className="hero-video relative w-full aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:w-[66%] md:aspect-auto"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, ease: EASE }}
+    <section className="relative overflow-hidden text-white min-h-[600px] h-[86svh] md:h-auto md:min-h-[680px] flex items-end md:items-center" style={{ background: '#0D0C14' }}>
+      {/* The banner animation fills the hero from the very top. Its still frame
+          shows at once, so the screen is never empty while the video loads. */}
+      <div
+        className="hero-video absolute inset-0 md:left-auto md:w-[66%]"
         aria-hidden="true"
+        style={{ backgroundImage: 'url(/hero-poster.webp)', backgroundSize: 'cover', backgroundPosition: '55% 30%' }}
       >
         <video
           autoPlay muted loop playsInline poster="/hero-poster.webp"
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: '50% 30%' }}
+          style={{ objectPosition: '55% 30%' }}
         >
           <source src="/Hero_Animation.mp4" type="video/mp4" />
         </video>
-      </motion.div>
+      </div>
+      {/* Phone: the picture darkens toward the text so it reads as one piece */}
+      <div className="md:hidden absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, rgba(13,12,20,0.35) 0%, rgba(13,12,20,0) 22%, rgba(13,12,20,0.35) 40%, rgba(13,12,20,0.9) 62%, #0D0C14 100%)' }} />
 
-      {/* Soft fade from the dark hero into the light page below */}
-      <div className="absolute inset-x-0 bottom-0 h-16 md:h-24 pointer-events-none z-[5]" style={{ background: 'linear-gradient(180deg, rgba(245,243,238,0) 0%, #F5F3EE 100%)' }} />
+      {/* Soft fade from the hero into the light page below */}
+      <div className="absolute inset-x-0 bottom-0 h-12 md:h-20 pointer-events-none z-[5]" style={{ background: 'linear-gradient(180deg, rgba(245,243,238,0) 0%, #F5F3EE 100%)' }} />
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-5 md:px-12 -mt-16 md:mt-0 pb-20 md:pt-[150px] md:pb-[150px] md:min-h-[720px] flex items-center">
-        <div className="md:max-w-[34rem]">
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-            <Eyebrow dark>Print · Branding · Signage · {BUSINESS.city}</Eyebrow>
-          </motion.div>
-
-          <h1 className="font-display mt-6" style={{ fontWeight: 700, fontSize: 'clamp(34px, 5.4vw, 80px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 md:px-12 pb-16 md:pt-[130px] md:pb-[120px]">
+        <div className="md:max-w-[30rem]">
+          <h1 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(30px, 4.4vw, 64px)', lineHeight: 0.94, letterSpacing: '-0.04em' }}>
             <WordReveal lines={['Print.', '[Brand.]', 'Stand out.']} accent="#5FA9C4" delay={0.1} />
           </h1>
 
           <motion.p
-            className="mt-5 md:mt-6 text-[15px] md:text-[18px] leading-relaxed text-white/70 max-w-[30rem]"
+            className="mt-3.5 md:mt-5 text-[13.5px] md:text-[16px] leading-relaxed text-white/75 max-w-[26rem]"
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease: EASE }}
           >
             Cards, banners, glow boards and everything in between, printed with colour that pops off the page.
           </motion.p>
 
           <motion.div
-            className="mt-7 md:mt-8 flex flex-wrap gap-2.5 md:gap-3"
+            className="mt-5 md:mt-7 flex flex-wrap items-center gap-x-4 gap-y-2"
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
           >
-            <Link to="/contact" className="btn btn-primary">Get a custom quote <ArrowRight size={17} /></Link>
-            <Link to="/solutions" className="btn btn-ghost-dark">See our work</Link>
+            <Link to="/solutions" className="btn btn-ghost-dark btn-sm">See our work</Link>
+            <Link to="/contact" className="inline-flex items-center gap-1 self-center text-[12px] md:text-[13px] text-white/70 hover:text-white underline underline-offset-4 decoration-white/30">
+              Get a custom quote <ArrowRight size={12} />
+            </Link>
           </motion.div>
 
           <motion.ul
-            className="mt-7 md:mt-9 flex flex-wrap gap-x-5 gap-y-2 text-[12px] md:text-[13px] text-white/60"
+            className="mt-4 md:mt-7 flex flex-wrap gap-x-4 gap-y-1 text-[11px] md:text-[12px] text-white/60"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }}
           >
-            <li className="inline-flex items-center gap-2"><MessageCircle size={15} /> Quotes on WhatsApp</li>
-            <li className="inline-flex items-center gap-2"><PenTool size={15} /> Design help included</li>
-            <li className="inline-flex items-center gap-2"><Boxes size={15} /> One card to bulk runs</li>
+            <li className="inline-flex items-center gap-1.5"><MessageCircle size={13} /> Quotes on WhatsApp</li>
+            <li className="inline-flex items-center gap-1.5"><PenTool size={13} /> Design help included</li>
+            <li className="inline-flex items-center gap-1.5"><Boxes size={13} /> One card to bulk runs</li>
           </motion.ul>
         </div>
       </div>
@@ -98,7 +96,7 @@ function Categories() {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 md:mb-16">
         <div>
           <Reveal><Eyebrow>Categories</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Everything', 'your brand [prints.]']} accent="#B23A6E" />
           </h2>
         </div>
@@ -129,7 +127,7 @@ function Work() {
         <div className="px-2 md:px-0 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-7 md:mb-14">
           <div>
             <Reveal><Eyebrow>Our work</Eyebrow></Reveal>
-            <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
+            <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.8vw, 56px)', lineHeight: 0.92, letterSpacing: '-0.045em' }}>
               <WordReveal inView lines={['Work that', '[speaks.]']} accent="#B23A6E" />
             </h2>
             <Reveal delay={0.2}>
@@ -151,7 +149,7 @@ function Process() {
     <section className="max-w-[1320px] mx-auto px-5 md:px-12 py-12 md:py-28">
       <div className="max-w-3xl">
         <Reveal><Eyebrow>How it works</Eyebrow></Reveal>
-        <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+        <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
           <WordReveal inView lines={['From file', 'to [finish.]']} accent="#3A3480" />
         </h2>
       </div>
@@ -183,7 +181,7 @@ function Products() {
       <div className="max-w-[1320px] mx-auto px-5 md:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-7 md:mb-12">
         <div>
           <Reveal><Eyebrow>Our products</Eyebrow></Reveal>
-          <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Fresh off', 'the [line.]']} accent="#B23A6E" />
           </h2>
         </div>
@@ -205,7 +203,7 @@ function WhyUs() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <Reveal><Eyebrow>Why us</Eyebrow></Reveal>
-            <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+            <h2 className="font-display mt-5" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
               <WordReveal inView lines={['Built for brands', 'that [mean] [it.]']} accent="#3A3480" />
             </h2>
           </div>

@@ -87,7 +87,7 @@ export default function AboutPage() {
       <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-20 md:pb-32 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
         <div>
           <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#B23A6E" />
           </h2>
           <div className="mt-8 space-y-5">
@@ -115,7 +115,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden py-12 md:py-28 text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
         <div className="max-w-[1320px] mx-auto px-5 md:px-12">
           <Reveal><Eyebrow>What we do</Eyebrow></Reveal>
-          <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 700, fontSize: 'clamp(25px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
+          <h2 className="font-display mt-5 mb-12" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3.6vw, 52px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
             <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#B23A6E" />
           </h2>
           <Stagger className="border-t border-[#0D0C14]/12">

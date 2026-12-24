@@ -144,7 +144,7 @@ export function CmykBar({ className, height = 6 }: { className?: string; height?
 /** Small uppercase label above a heading. */
 export function Eyebrow({ children, dark = false, className }: { children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <span className={`inline-block text-[12px] font-medium uppercase tracking-[0.18em] ${className ?? ''}`}
+    <span className={`inline-block text-[10.5px] md:text-[12px] font-medium uppercase tracking-[0.16em] md:tracking-[0.18em] ${className ?? ''}`}
       style={{ color: dark ? 'rgba(255,255,255,0.6)' : '#5E5B6E' }}>
       {children}
     </span>

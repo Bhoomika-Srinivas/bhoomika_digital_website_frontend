@@ -304,6 +304,9 @@ select {
 .btn-ghost-dark:hover { border-color: #fff; background: #fff; color: #0D0C14; }
 .btn-ink { background: #0D0C14; color: #fff; }
 .btn-ink:hover { background: #3A3480; }
+/* Smaller button for the home hero */
+.btn.btn-sm { height: 42px; padding: 0 18px; font-size: 13px; gap: 8px; }
+@media (max-width: 640px) { .btn.btn-sm { height: 38px; padding: 0 14px; font-size: 12.5px; } }
 @media (max-width: 640px) { .btn { height: 44px; padding: 0 18px; font-size: 13.5px; gap: 8px; } }
 
 /* ── Links with a sweeping underline ──────────────────────────── */
@@ -333,11 +336,11 @@ select {
   .bestseller-row { padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px)); padding-right: 48px; scroll-padding-left: max(48px, calc((100vw - 1320px) / 2 + 48px)); }
 }
 
+/* Nav links over the dark hero: keep them white on hover and when active */
+.nav-on-dark a:hover, .nav-on-dark button:hover, .nav-on-dark .active { color: #fff !important; }
+
 /* ── Home hero video: fades into the page ───────────────────── */
-.hero-video {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-}
+.hero-video { -webkit-mask-image: none; mask-image: none; }
 @media (min-width: 768px) {
   .hero-video {
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to top, transparent 0%, #000 22%);

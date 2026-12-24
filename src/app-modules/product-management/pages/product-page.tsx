@@ -1,11 +1,10 @@
 import { useState, useMemo, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Paperclip, ArrowLeft, ArrowRight, X, CheckCircle, Send, Sparkles } from 'lucide-react';
+import { Paperclip, ArrowLeft, ArrowRight, X, CheckCircle, Send } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { getProductBySlug, getProductsByCategory } from '@/shared/data/products';
 import { ProductCard } from '@/components/products/product-card';
-import { PageHero } from '@/components/brand/page-hero';
-import { categoryPicture, photoFor } from '@/config/product-photos';
+import { photoFor } from '@/config/product-photos';
 import { CATEGORY_VISUALS, visualFor } from '@/config/category-visuals';
 import { Eyebrow, Reveal, Stagger, StaggerItem } from '@/components/motion/motion';
 import { NotFound } from '@/layout/root-layout';
@@ -14,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { BUSINESS, PHONE_HREF, mailtoLink, whatsappLink } from '@/config/business';
 
 const SELECT =
-  'w-full h-12 pl-4 pr-10 border border-[#DCD8D0]  text-[15px] text-[#0D0C14] bg-[#F5F3EE] outline-none focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10 transition-all cursor-pointer';
+  'w-full h-11 md:h-12 pl-3.5 pr-10 border border-[#DCD8D0] text-[16px] md:text-[15px] text-[#0D0C14] bg-[#F5F3EE] outline-none focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10 transition-all cursor-pointer';
 
 const INPUT =
   'w-full h-12 px-4 border border-[#DCD8D0]  text-[15px] text-[#0D0C14] bg-white outline-none focus:border-[#3A3480] focus:ring-4 focus:ring-[#3A3480]/10 transition-all placeholder:text-[#8A879A]';
@@ -117,6 +116,7 @@ export default function ProductPage() {
     .slice(0, 4);
   const heroPic = product.image ?? photoFor(product.slug);
   const v = visualFor(category.slug);
+  const Icon = v.icon;
   const facts = [
     opts?.sizes?.length ? { label: 'Sizes', value: opts.sizes.join(' · ') } : null,
     opts?.materials?.length ? { label: 'Materials', value: opts.materials.join(' · ') } : null,
@@ -126,49 +126,47 @@ export default function ProductPage() {
 
   return (
     <div className="bg-background">
-      <PageHero
-        eyebrow={category.name}
-        image={heroPic ?? categoryPicture(category.slug)}
-        title={[product.name]}
-        intro={product.description}
-        crumbs={[{ label: 'Home', to: '/' }, { label: category.name, to: `/category/${category.slug}` }, { label: product.name }]}
-        accent={v.accent}
-      />
+      <div className="max-w-[1320px] mx-auto px-5 md:px-12 pt-[76px] md:pt-[104px]">
+        <nav className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#6B6880] py-3" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-[#0D0C14]">Home</Link><span>/</span>
+          <Link to={`/category/${category.slug}`} className="hover:text-[#0D0C14]">{category.name}</Link><span>/</span>
+          <span className="text-[#0D0C14]">{product.name}</span>
+        </nav>
+      </div>
 
-      <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 py-8 md:py-12 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start scroll-mt-24">
+      <div id="configure" className="max-w-[1320px] mx-auto px-5 md:px-12 pb-10 md:pb-16 grid lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-14 items-start scroll-mt-20">
 
-        {/* ── LEFT: what you can choose ── */}
-        <Reveal className="lg:sticky lg:top-28">
-          {heroPic && (
-            <div className="aspect-square mb-8 overflow-hidden bg-white">
-              <img src={heroPic} alt={product.name} className="w-full h-full object-cover" />
+        {/* ── LEFT: picture and what you can choose ── */}
+        <Reveal className="lg:sticky lg:top-24">
+          <div className="grid grid-cols-[112px_1fr] sm:grid-cols-[160px_1fr] lg:grid-cols-1 gap-4 lg:gap-6 items-start">
+            <div className="aspect-square overflow-hidden" style={{ background: v.bg }}>
+              {heroPic
+                ? <img src={heroPic} alt={product.name} className="w-full h-full object-cover" />
+                : <div className="w-full h-full grid place-items-center"><Icon size={40} strokeWidth={1.3} style={{ color: v.accent }} /></div>}
             </div>
-          )}
-          <Eyebrow>At a glance</Eyebrow>
-          <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(23px, 3vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.035em' }}>
-            Made to your spec.
-          </h2>
-          <dl className="mt-8 divide-y divide-[#DCD8D0] border-y border-[#DCD8D0]">
+            <div>
+              <Eyebrow>{category.name}</Eyebrow>
+              <h1 className="font-display mt-1.5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.8vw, 40px)', lineHeight: 1, letterSpacing: '-0.03em' }}>
+                {product.name}
+              </h1>
+              <p className="mt-2 text-[13.5px] md:text-[15px] leading-snug text-[#5E5B6E]">{product.description}</p>
+            </div>
+          </div>
+          <dl className="mt-5 grid grid-cols-2 gap-px bg-[#E2DED6] border border-[#E2DED6]">
             {facts.map((f) => (
-              <div key={f.label} className="py-4 grid grid-cols-[110px_1fr] gap-4 text-[14px]">
-                <dt className="font-semibold text-[#5E5B6E]">{f.label}</dt>
-                <dd className="text-[#0D0C14] font-medium">{f.value}</dd>
+              <div key={f.label} className="bg-white px-3 py-2.5">
+                <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6B6880]">{f.label}</dt>
+                <dd className="mt-0.5 text-[13px] text-[#0D0C14] font-medium leading-snug">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-6 flex items-start gap-3 p-4 bg-white border border-[#DCD8D0]">
-            <span className="grid place-items-center w-9 h-9 shrink-0" style={{ background: '#D8B85C' }}><Sparkles size={17} color="#0D0C14" /></span>
-            <p className="text-[13px] leading-relaxed text-[#5E5B6E]">
-              <span className="font-semibold text-[#0D0C14]">No design yet?</span> Our team can create one for you. Just mention it in the instructions.
-            </p>
-          </div>
         </Reveal>
 
         {/* ── RIGHT: configurator ── */}
-        <Reveal delay={0.1}>
-          <div className="bg-white border border-[#DCD8D0] p-5 md:p-8 shadow-[0_30px_60px_-40px_rgba(13,12,20,0.35)]">
-            <p className="text-[12px] font-medium tracking-[0.16em] uppercase text-[#5E5B6E]">Configure</p>
-            <div className="mt-5 space-y-4">
+        <Reveal delay={0.05}>
+          <div className="bg-white border border-[#E2DED6] p-4 md:p-7">
+            <p className="text-[12px] font-medium tracking-[0.16em] uppercase text-[#5E5B6E]">Get a quote</p>
+            <div className="mt-4 space-y-3.5">
               {opts?.sizes && opts.sizes.length > 0 && (
                 <OptionRow label="Size">
                   <select className={SELECT} value={selectedSize} onChange={(e) => setSelectedSize(e.target.value)}>
@@ -226,7 +224,7 @@ export default function ProductPage() {
                 <div className="flex flex-wrap gap-2">
                   {opts?.quantities.map((q) => (
                     <button key={q} type="button" onClick={() => setQuantity(q)}
-                      className={cn('h-10 min-w-[56px] px-3 text-[13px] font-semibold border transition-all duration-300 active:scale-95',
+                      className={cn('h-9 md:h-10 min-w-[46px] md:min-w-[56px] px-3 text-[13px] font-semibold border transition-all duration-300 active:scale-95',
                         quantity === q ? 'bg-[#0D0C14] text-white border-[#0D0C14]' : 'bg-white text-[#0D0C14] border-[#DCD8D0] hover:border-[#0D0C14]')}>
                       {q}
                     </button>
@@ -251,7 +249,7 @@ export default function ProductPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className={cn(
-          'w-full flex items-center gap-3 px-4 py-4 border-2  text-sm font-medium transition-all duration-300',
+          'w-full flex items-center gap-3 px-3.5 py-3 border-2 text-sm font-medium transition-all duration-300',
                     designFileName
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-700'
                       : 'border-dashed border-[#CCC8C0] text-[#5E5B6E] hover:border-[#B23A6E] hover:bg-[#B23A6E]/[0.04]'
@@ -261,7 +259,7 @@ export default function ProductPage() {
          <span className="flex-1 text-left truncate">{designFileName || 'Add your artwork file'}</span>
                   {designFileName && <CheckCircle size={16} className="text-emerald-500 flex-shrink-0" />}
                 </button>
-                <p className="text-[12px] text-[#5E5B6E] mt-1.5">PDF, AI, PSD, PNG, JPG, SVG or EPS. You'll share the file with us in the chat.</p>
+                <p className="text-[12px] text-[#5E5B6E] mt-1.5">PDF, AI, PSD, PNG, JPG, SVG or EPS. No design yet? We can make one, just say so below.</p>
               </div>
 
               <div>
@@ -277,32 +275,31 @@ export default function ProductPage() {
             </div>
 
             {/* Summary */}
-            <div className="mt-6 overflow-hidden" style={{ background: '#0D0C14' }}>
-              <div className="px-5 pt-5 pb-4 text-white">
-                <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-white/45">Quote summary</p>
-                <motion.div layout className="mt-3 space-y-2">
-                  {summaryRows.map(({ label, value }) => (
-                    <motion.div layout key={label} className="flex items-start gap-3 text-[13px]">
-                      <span className="w-28 flex-shrink-0 text-white/45">{label}</span>
-                      <span className="font-medium leading-snug">{value}</span>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </div>
+            <div className="mt-5 px-4 py-3" style={{ background: '#F5F3EE', border: '1px solid #E2DED6' }}>
+              <p className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#6B6880]">Your choices</p>
+              <motion.div layout className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+                {summaryRows.filter((r) => r.label !== 'Product').map(({ label, value }) => (
+                  <motion.div layout key={label} className="text-[12.5px] leading-snug">
+                    <span className="text-[#6B6880]">{label}: </span>
+                    <span className="font-medium text-[#0D0C14]">{value}</span>
+                  </motion.div>
+                ))}
+              </motion.div>
             </div>
 
-            <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <button onClick={() => setShowModal(true)} className="btn btn-primary sm:flex-1">
+            <div className="mt-4 flex gap-2.5">
+              <button onClick={() => setShowModal(true)} className="btn btn-primary flex-1">
                 Request quote <ArrowRight size={16} />
               </button>
-              <button onClick={() => navigate(`/category/${categorySlug}`)} className="btn btn-ghost">
-                <ArrowLeft size={16} /> Back
+              <button onClick={() => navigate(`/category/${categorySlug}`)} className="btn btn-ghost" aria-label="Back to the category">
+                <ArrowLeft size={16} />
               </button>
             </div>
-            <p className="mt-3 text-[12px] text-[#5E5B6E] text-center">We usually reply within one business day.</p>
+            <p className="mt-2.5 text-[12px] text-[#5E5B6E] text-center">We usually reply within one business day.</p>
           </div>
         </Reveal>
       </div>
+
 
       {related.length > 0 && (
         <section className="max-w-[1320px] mx-auto px-5 md:px-12 pb-14 md:pb-28">
@@ -495,7 +492,7 @@ export default function ProductPage() {
 function OptionRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-[13px] font-semibold text-[#0D0C14] mb-2 capitalize">{label}</span>
+      <span className="block text-[12.5px] md:text-[13px] font-semibold text-[#0D0C14] mb-1.5 capitalize">{label}</span>
       {children}
     </label>
   );
