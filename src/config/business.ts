@@ -14,8 +14,9 @@ export const BUSINESS = {
   // shows an empty photo frame and a "coming soon" line.
   // Add the photo to /public and put its path in founderPhoto, e.g. '/founder.jpg'.
   // Put the message in founderMessage, one string per paragraph; the first one shows larger.
-  founderName: '',
-  founderPhoto: '',
+  founderName: 'D C Srinivas',
+  founderTitle: 'Managing Director',
+  founderPhoto: '/founder/dc-srinivas.webp',
   founderMessage: [] as string[],
   // Map pin used on the Contact page
   mapEmbedUrl: 'https://maps.google.com/maps?q=14.4786507,75.8880224&z=17&output=embed',

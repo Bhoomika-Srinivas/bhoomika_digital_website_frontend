@@ -37,7 +37,7 @@ function Hero() {
           own shape on the black screen; on larger screens it fills the hero at its own shape.
           Its still frame shows at once while the video loads. */}
       <div
-        className="hero-video absolute left-0 right-0 top-[140px] aspect-video md:left-auto md:top-0 md:right-0 md:w-[90%]"
+        className="hero-video absolute left-0 right-0 top-[60px] aspect-video md:left-auto md:top-0 md:right-0 md:w-[90%]"
         aria-hidden="true"
         style={{ backgroundImage: 'url(/hero-poster.webp)', backgroundSize: 'cover', backgroundPosition: '50% 50%' }}
       >
@@ -50,7 +50,7 @@ function Hero() {
         {/* Larger screens: the video's lower edge fades into the black below it */}
         <div className="hidden md:block absolute inset-x-0 bottom-0 h-1/3 pointer-events-none" style={{ background: 'linear-gradient(180deg, rgba(13,12,20,0) 0%, #0D0C14 100%)' }} />
         {/* Phone: the whole video at its own shape, fading into the black below and on the left */}
-        <div className="md:hidden absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(0deg, #0D0C14 0%, rgba(13,12,20,0) 32%), linear-gradient(90deg, rgba(13,12,20,0.55) 0%, rgba(13,12,20,0) 28%)' }} />
+        <div className="md:hidden absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(0deg, #0D0C14 0%, rgba(13,12,20,0) 32%), linear-gradient(90deg, rgba(13,12,20,0.55) 0%, rgba(13,12,20,0) 28%), linear-gradient(180deg, rgba(13,12,20,0.5) 0%, rgba(13,12,20,0) 16%)' }} />
       </div>
 
       {/* Larger screens: black fade on the left behind the text */}
