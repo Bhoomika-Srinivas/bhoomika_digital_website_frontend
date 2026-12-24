@@ -34,6 +34,19 @@ function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: st
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
+// The founder's awards and roles, as printed in the shop's own catalogue
+const FOUNDER_HONOURS = [
+  'Business Excellence Award 2022, IIB (Icons of Indian Business) Bangalore: Best Designers & Digital Printers',
+  'Kannada Rajyothsava Award 2024, Davangere',
+  'Panel Chairman, KASSIA (Karnataka Small Scale Industrial Association), Bangalore',
+  'President, Davangere District Advertising Hoardings Association',
+  'President, Davangere District Flex Printers Association',
+  'Secretary, Davangere Textile Park',
+  'President, Pattasali Nekara Samaja, Davangere',
+  'President, Karnataka Rakshana Vedike (Davangere, Industrialist Panel)',
+  'President, Davangere Chitrakala Parishath',
+];
+
 // Our machines. Names, pictures and what each prints are from the shop's own portfolio.
 // To change a picture, put it in /public/machines and point photo at it.
 const MACHINES: { name: string; prints: string; photo?: string }[] = [
@@ -118,9 +131,9 @@ export default function AboutPage() {
       <section className="border-t border-[#E4E1DA]" style={{ background: '#F5F3EE' }}>
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-14 grid md:grid-cols-[280px_1fr] gap-6 md:gap-14 items-center">
           <Reveal>
-            <div className="aspect-[4/5] max-w-[220px] md:max-w-none overflow-hidden bg-[#E4E1DA] grid place-items-center">
+            <div className="aspect-[4/5] max-w-[220px] md:max-w-none overflow-hidden bg-[#E9E6E0] grid place-items-center">
               {BUSINESS.founderPhoto ? (
-                <img loading="lazy" src={BUSINESS.founderPhoto} alt={BUSINESS.founderName ? `${BUSINESS.founderName}, founder of ${BUSINESS.name}` : `Founder of ${BUSINESS.name}`} className="w-full h-full object-cover object-top" />
+                <img loading="lazy" src={BUSINESS.founderPhoto} alt={BUSINESS.founderName ? `${BUSINESS.founderName}, founder of ${BUSINESS.name}` : `Founder of ${BUSINESS.name}`} className="w-full h-full object-contain object-bottom pt-4" />
               ) : (
                 <span className="flex flex-col items-center gap-2 text-[#8A879A]">
                   <UserRound size={34} strokeWidth={1.4} />
@@ -145,9 +158,16 @@ export default function AboutPage() {
             {BUSINESS.founderName && (
               <Reveal delay={0.2}>
                 <p className="font-display mt-5 text-[16px] text-[#0D0C14]" style={{ fontWeight: 700 }}>{BUSINESS.founderName}</p>
-                <p className="mt-0.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">Founder, {BUSINESS.name}</p>
+                <p className="mt-0.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">{BUSINESS.founderTitle}, {BUSINESS.name}</p>
               </Reveal>
             )}
+            <Reveal delay={0.25}>
+              <ul className="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[12px] md:text-[13px] leading-snug text-[#3D3A4C]">
+                {FOUNDER_HONOURS.map((h) => (
+                  <li key={h} className="flex gap-2"><span className="mt-[7px] w-1 h-1 shrink-0 bg-[#0D0C14]" aria-hidden="true" />{h}</li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
       </section>
