@@ -69,7 +69,7 @@ export default function ContactPage() {
         intro="Tell us what you need and we'll reply with options and a price, usually within one business day."
       />
 
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-14 md:pb-20 grid lg:grid-cols-[1.25fr_0.75fr] gap-8 lg:gap-12 items-start">
+      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-12 pb-14 md:pb-20 grid lg:grid-cols-[1.25fr_0.75fr] gap-8 lg:gap-12 items-start">
 
         {/* ── Form ── */}
         <Reveal>

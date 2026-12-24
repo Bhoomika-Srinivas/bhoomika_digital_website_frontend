@@ -94,7 +94,7 @@ export default function CategoryPage() {
       {/* Larger screens: the filters sit in a row right above the grid */}
       <div className="hidden md:block sticky top-[72px] z-30 border-b border-[#DCD8D0]" style={{ background: 'rgba(245,243,238,0.88)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}>
         <LayoutGroup>
-          <div className="max-w-[1320px] mx-auto px-5 md:px-12 py-3 flex gap-2 overflow-x-auto hide-scrollbar">
+          <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-3 flex gap-2 overflow-x-auto hide-scrollbar">
             {tabs.map((t) => {
               const active = activeSubcat === t.slug;
               return (
@@ -115,7 +115,7 @@ export default function CategoryPage() {
       </div>
 
       {/* ── Product grid ── */}
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-5 md:pt-10 pb-14 md:pb-28">
+      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-5 md:pt-10 pb-14 md:pb-16">
         <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-6 gap-y-6 md:gap-y-10">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (

@@ -16,7 +16,7 @@ export default function ProductsPage() {
         accent="#D8B85C"
       />
 
-      <section className="max-w-[1320px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-12 md:pb-24">
+      <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-12 pb-12 md:pb-16">
         <Stagger className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
           {CATEGORIES.map((cat) => (
             <StaggerItem key={cat.slug} className="flex flex-col">

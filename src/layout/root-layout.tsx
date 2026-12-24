@@ -12,7 +12,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 function Notice({ code, title, text }: { code: string; title: string; text: string }) {
   return (
     <section className="relative overflow-hidden text-white min-h-[80vh] flex items-center" style={{ background: '#0D0C14' }}>
-      <div className="relative w-full max-w-[1280px] mx-auto px-5 md:px-16 pt-32 pb-24">
+      <div className="relative w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-32 pb-24">
         <p className="font-display leading-none" style={{
           fontWeight: 700, fontSize: 'clamp(96px, 16vw, 200px)', letterSpacing: '-0.06em',
           color: 'rgba(255,255,255,0.12)',
@@ -67,28 +67,20 @@ export default function RootLayout() {
         </main>
         <Footer />
 
-        {/* ── WhatsApp floating button ── */}
+        {/* ── WhatsApp: a small frosted glass button, in the same style as the top bar ── */}
         <motion.a
           href={whatsappLink("Hi, I'd like to enquire about your printing services.")}
           aria-label="Chat with us on WhatsApp"
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-8 right-8 z-40 hidden md:flex items-center gap-3 pl-2 pr-5 py-2 text-white"
-          style={{ background: '#0D0C14', boxShadow: '0 14px 40px -12px rgba(13,12,20,0.6)', border: '1px solid rgba(255,255,255,0.1)' }}
-          initial={{ opacity: 0, y: 30, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 1.2, duration: 0.8, ease: EASE }}
-          whileHover={{ y: -4 }}
-          whileTap={{ scale: 0.95 }}
+          className="group fixed bottom-6 right-6 z-40 hidden md:flex items-center h-11 pl-3 pr-3 hover:pr-4 gap-0 hover:gap-2 text-[#0D0C14] transition-all duration-300"
+          style={{ background: 'rgba(250,249,246,0.72)', backdropFilter: 'blur(22px) saturate(1.8)', WebkitBackdropFilter: 'blur(22px) saturate(1.8)', border: '1px solid rgba(13,12,20,0.1)', boxShadow: '0 10px 30px -16px rgba(13,12,20,0.35)' }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.6, ease: EASE }}
         >
-          <span className="relative grid place-items-center w-10 h-10" style={{ background: '#25D366' }}>
-            <span className="absolute inset-0 animate-ping" style={{ background: '#25D366', opacity: 0.35 }} />
-            <MessageCircle size={19} className="relative" />
-          </span>
-          <span className="leading-none">
-            <span className="block text-[10px] text-white/50 font-medium mb-1">Need help?</span>
-            <span className="block text-sm font-semibold">Chat on WhatsApp</span>
-          </span>
+          <MessageCircle size={18} strokeWidth={1.8} />
+          <span className="max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-medium transition-all duration-300 group-hover:max-w-[140px]">Chat on WhatsApp</span>
         </motion.a>
 
         {/* ── Phone bottom bar: frosted glass like the top bar. Two quiet links
