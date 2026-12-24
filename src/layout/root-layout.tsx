@@ -52,7 +52,7 @@ export default function RootLayout() {
         <motion.div
           key={'bar-' + location.pathname}
           className="fixed top-0 left-0 right-0 z-[70] h-[3px] origin-left pointer-events-none"
-          style={{ background: 'linear-gradient(90deg, #5FA9C4, #B23A6E, #D8B85C)' }}
+          style={{ background: 'linear-gradient(90deg, #0D0C14, #5E5B6E)' }}
           initial={{ scaleX: 0, opacity: 1 }}
           animate={{ scaleX: 1, opacity: 0 }}
           transition={{ scaleX: { duration: 0.7, ease: EASE }, opacity: { duration: 0.3, delay: 0.6 } }}
@@ -82,8 +82,8 @@ export default function RootLayout() {
         </motion.a>
 
         {/* ── Phone bottom bar: frosted glass like the top bar, four quiet tabs. ── */}
-        <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
-          style={{ background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(22px) saturate(1.8)', WebkitBackdropFilter: 'blur(22px) saturate(1.8)', borderTop: '1px solid rgba(13,12,20,0.08)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <nav className="glass-light fixed bottom-0 left-0 right-0 z-50 md:hidden"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
           <div className="flex items-stretch h-[54px] px-2">
             {[
               { to: '/', label: 'Home', Icon: Home, end: true },

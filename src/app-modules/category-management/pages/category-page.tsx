@@ -51,7 +51,7 @@ export default function CategoryPage() {
         eyebrow="Products"
         image={categoryPicture(category.slug)}
         title={heroLines(category.name)}
-        accent="#C9C3E6"
+        accent="#FFFFFF"
         intro={category.description + '.'}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, { label: category.name }]}
       />

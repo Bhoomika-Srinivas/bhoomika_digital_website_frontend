@@ -446,3 +446,25 @@ select {
   .water-blob-b { animation: waterB 14s ease-in-out infinite alternate !important; }
   .water-blob-c { animation: waterC 16s ease-in-out infinite alternate !important; }
 }
+
+/* ── iPhone-style frosted glass for the top bar, its menu and the phone tab bar ──
+   Light glass over light parts of the page, smoky glass over dark parts.
+   A thin bright line on the top edge and a soft shadow give it depth. */
+.glass-light {
+  background: rgba(250, 249, 246, 0.68);
+  -webkit-backdrop-filter: blur(26px) saturate(1.9);
+  backdrop-filter: blur(26px) saturate(1.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(13, 12, 20, 0.07), 0 8px 28px -12px rgba(13, 12, 20, 0.18);
+}
+.glass-dark {
+  background: rgba(24, 25, 34, 0.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 8px 28px -12px rgba(0, 0, 0, 0.35);
+}
+.glass-panel-dark {
+  background: rgba(24, 25, 34, 0.78);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+}

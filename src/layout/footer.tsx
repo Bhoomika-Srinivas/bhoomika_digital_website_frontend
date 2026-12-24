@@ -38,8 +38,6 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden text-[#0D0C14]" style={{ background: '#ECE8E0', borderTop: '1px solid #E0DBD1' }}>
-      <div className="foot-blob foot-blob-a" aria-hidden="true" />
-      <div className="foot-blob foot-blob-b" aria-hidden="true" />
 
       {/* ── Small call to action with the ways to reach us ── */}
       {showCta && <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-7 md:pt-9">
@@ -47,7 +45,7 @@ export default function Footer() {
           <div>
             <p className="text-[10.5px] font-medium tracking-[0.16em] uppercase text-[#6B6880]">Have something to print?</p>
             <h2 className="font-display mt-1.5 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(18px, 1.8vw, 26px)', lineHeight: 1.05, letterSpacing: '-0.03em' }}>
-              Let's make it <span className="font-accent" style={{ color: '#8E4A6A' }}>impossible</span> to miss.
+              Let's make it <span className="font-accent" style={{ color: '#0D0C14' }}>impossible</span> to miss.
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">

@@ -68,7 +68,7 @@ export default function AboutPage() {
         eyebrow="About us"
         image="/business-stationery-cover.webp"
         title={['Precision print.', '[Powerful] brands.']}
-        accent="#C9C3E6"
+        accent="#FFFFFF"
         intro="Bhoomika Digital was built on one belief: great print changes how a business is seen. Every card, board and banner we make carries your brand's ambition."
       />
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <section className="border-b border-[#E0DBD1] bg-white/60">
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-[#E0DBD1]">
           {STATS.map((st, i) => (
-            <div key={st.label} className={`flex items-baseline gap-2 md:gap-3 py-3.5 md:py-5 ${i % 2 ? 'pl-4 md:pl-6' : 'md:pl-6 first:pl-0'} ${i > 1 ? 'border-t md:border-t-0 border-[#E0DBD1]' : ''}`}>
+            <div key={st.label} className={`flex flex-col md:flex-row md:items-baseline gap-1 md:gap-3 min-w-0 py-3.5 md:py-5 ${i % 2 ? 'pl-4 md:pl-6' : 'md:pl-6 first:pl-0'} ${i > 1 ? 'border-t md:border-t-0 border-[#E0DBD1]' : ''}`}>
               <span className="font-display text-[#0D0C14] text-[20px] md:text-[28px]" style={{ fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}>
                 <Counter to={st.to} suffix={st.suffix} decimal={st.decimal} />
               </span>
@@ -86,16 +86,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Story, on a slow, watery light background ── */}
-      <section className="water-stage relative overflow-hidden">
-        <div className="water-blob water-blob-a" aria-hidden="true" />
-        <div className="water-blob water-blob-b" aria-hidden="true" />
-        <div className="water-blob water-blob-c" aria-hidden="true" />
+      {/* ── Story ── */}
+      <section className="relative overflow-hidden" style={{ background: '#F5F3EE' }}>
         <div className="relative max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-16 grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           <div>
             <Reveal><Eyebrow>Our story</Eyebrow></Reveal>
             <h2 className="font-display mt-4 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
-              <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#8E4A6A" />
+              <WordReveal inView lines={['From one machine', 'to a full [print] [shop.]']} accent="#0D0C14" />
             </h2>
             <div className="mt-5 space-y-3.5">
               {STORY.map((para, i) => (
@@ -108,9 +105,9 @@ export default function AboutPage() {
           <Reveal>
             <div className="relative">
               <div className="aspect-[4/3] overflow-hidden shadow-[0_30px_60px_-34px_rgba(13,12,20,0.55)]">
-                <img src="/work/on-the-press.webp" alt="" loading="lazy" className="w-full h-full object-cover ken-burns" />
+                <img src="/work/on-the-press.webp" alt="" loading="lazy" className="w-full h-full object-cover" />
               </div>
-              <div className="absolute -bottom-4 left-3 md:-left-5 px-4 py-2.5 text-white" style={{ background: '#2E3347' }}>
+              <div className="absolute -bottom-4 left-3 md:-left-5 px-4 py-2.5 text-white" style={{ background: '#0D0C14' }}>
                 <p className="text-[10px] font-medium tracking-[0.16em] uppercase text-white/60">Est. in {BUSINESS.city}</p>
                 <p className="font-display mt-0.5 text-[18px]" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Since 2014</p>
               </div>
@@ -124,7 +121,7 @@ export default function AboutPage() {
         <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10">
           <div className="flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
             <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-              <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#8E4A6A" />
+              <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#0D0C14" />
             </h2>
             <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
           </div>
