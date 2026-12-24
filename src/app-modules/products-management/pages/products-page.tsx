@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom';
 import { CATEGORIES } from '@/shared/data/categories';
 import { PageHero } from '@/components/brand/page-hero';
 import { CategoryTile } from '@/components/brand/category-tile';
 import { Stagger, StaggerItem } from '@/components/motion/motion';
+import { ChooseYourPath } from '@/components/brand/choose-your-path';
+
+// Light, muted shades that take turns on the cards
+const TINTS = ['#DCE8F1', '#E0ECDA', '#F3E5D0', '#EFE8C8'];
 
 export default function ProductsPage() {
   return (
@@ -18,27 +21,15 @@ export default function ProductsPage() {
 
       <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-8 md:pt-12 pb-12 md:pb-16">
         <Stagger className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
-          {CATEGORIES.map((cat) => (
+          {CATEGORIES.map((cat, i) => (
             <StaggerItem key={cat.slug} className="flex flex-col">
-              <CategoryTile cat={cat} />
-              <ul className="hidden sm:flex flex-wrap gap-1.5 mt-4">
-                {cat.subcategories.slice(0, 5).map((s) => (
-                  <li key={s.slug}>
-                    <Link to={`/category/${cat.slug}/${s.slug}`}
-                      className="inline-block text-[12px] font-semibold px-3 py-1.5 bg-white border border-[#DCD8D0] text-[#0D0C14] hover:bg-[#0D0C14] hover:text-white hover:border-[#0D0C14] transition-colors duration-300">
-                      {s.name}
-                    </Link>
-                  </li>
-                ))}
-                {cat.subcategories.length > 5 && (
-                  <li className="text-[12px] font-semibold px-2 py-1.5 text-[#5E5B6E]">+{cat.subcategories.length - 5} more</li>
-                )}
-              </ul>
+              <CategoryTile cat={cat} tint={TINTS[i % TINTS.length]} />
             </StaggerItem>
           ))}
         </Stagger>
       </section>
 
+      <ChooseYourPath />
     </div>
   );
 }

@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
 import { BUSINESS } from '@/config/business';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { categoryPicture } from '@/config/product-photos';
+import { ArrowRight, UserRound } from 'lucide-react';
+import { CATEGORIES } from '@/shared/data/categories';
 import { PageHero } from '@/components/brand/page-hero';
-import { Eyebrow, Reveal, Stagger, StaggerItem, WordReveal } from '@/components/motion/motion';
+import { Eyebrow, Reveal, WordReveal } from '@/components/motion/motion';
 
 // ── Counter that ticks up when it scrolls into view ──────────────────────────
 function Counter({ to, suffix = '', decimal = false }: { to: number; suffix?: string; decimal?: boolean }) {
@@ -38,18 +38,6 @@ const STATS = [
   { to: 50000, suffix: '+', label: 'Orders delivered',  color: '#2E3347' },
   { to: 10,    suffix: '+', label: 'Years of craft',    color: '#2E3347' },
   { to: 4.9,   suffix: '★', label: 'Average rating',    color: '#2E3347', decimal: true },
-];
-
-const CAPABILITIES = [
-  { title: 'Business stationery',      desc: 'Cards, letterheads, bill books and ID cards.',               to: '/category/business-stationery',   color: '#2E3347' },
-  { title: 'Certificates & awards',    desc: 'Certificates, trophies and plaques.',                          to: '/category/certificates-awards',   color: '#2E3347' },
-  { title: 'Glass & film',             desc: 'Frosted film, one-way vision and glass prints.',              to: '/category/glass-film',            color: '#2E3347' },
-  { title: 'Photo & wall decor',       desc: 'Frames, canvas prints and wall clocks.',                      to: '/category/photo-wall-decor',      color: '#2E3347' },
-  { title: 'Marketing & promotional',  desc: 'Flyers, brochures, posters and standees.',                   to: '/category/marketing-promotional', color: '#2E3347' },
-  { title: 'Signage & glow boards',    desc: 'LED acrylic boards, backlit signs and exterior displays.',   to: '/category/signage-glow',          color: '#2E3347' },
-  { title: 'Events & exhibitions',     desc: 'Backdrops, canopies, flags and registration kits.',          to: '/category/exhibition-event',      color: '#2E3347' },
-  { title: 'Corporate space branding', desc: 'Glass films, wall graphics and acrylic name boards.',        to: '/category/corporate-branding',    color: '#2E3347' },
-  { title: 'Apparel & merchandise',    desc: 'Branded t-shirts, caps and umbrellas.',                      to: '/category/apparel-accessories',   color: '#2E3347' },
 ];
 
 
@@ -116,68 +104,67 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── What we do: photo tiles you can scan across ── */}
-      <section className="relative py-10 md:py-14 text-[#0D0C14]" style={{ background: '#F5F3EE' }}>
-        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10">
-          <div className="flex flex-row items-end justify-between gap-4 mb-5 md:mb-8">
-            <h2 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 40px)', lineHeight: 0.92, letterSpacing: '-0.04em' }}>
-              <WordReveal inView lines={['Full-service print', '& [branding.]']} accent="#0D0C14" />
-            </h2>
-            <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
-          </div>
-          <Stagger className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5 md:gap-4">
-            {CAPABILITIES.map((c) => {
-              const slug = c.to.split('/').pop() ?? '';
-              const pic = categoryPicture(slug);
-              return (
-                <StaggerItem key={c.title}>
-                  <Link to={c.to} className="group block h-full bg-white border border-[#E0DBD1] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-26px_rgba(13,12,20,0.5)]">
-                    <div className="aspect-[16/10] overflow-hidden bg-[#ECE8E0]">
-                      {pic && <img src={pic} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.06]" />}
-                    </div>
-                    <div className="p-2.5 md:p-3.5">
-                      <p className="font-display text-[13px] md:text-[15px] leading-tight flex items-center justify-between gap-2" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>
-                        {c.title} <ArrowUpRight size={14} className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </p>
-                      <p className="hidden md:block mt-1 text-[12px] leading-snug text-[#6B6880]">{c.desc}</p>
-                    </div>
-                  </Link>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* ── Founder message (shown once BUSINESS.founderName is set) ── */}
-      {BUSINESS.founderName && (
-        <section className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-12 md:py-16 grid md:grid-cols-[340px_1fr] gap-12 md:gap-20 items-start">
+      {/* ── Message from the founder. The photo and words go in config/business.ts ── */}
+      <section className="border-t border-[#E4E1DA]" style={{ background: '#F5F3EE' }}>
+        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-14 grid md:grid-cols-[280px_1fr] gap-6 md:gap-14 items-center">
           <Reveal>
-            <div className="aspect-[3/4] overflow-hidden bg-white">
-              <img loading="lazy" src={BUSINESS.founderPhoto || '/logo.jpg'} alt={`${BUSINESS.founderName}, founder of ${BUSINESS.name}`} className="w-full h-full object-cover object-top" />
+            <div className="aspect-[4/5] max-w-[220px] md:max-w-none overflow-hidden bg-[#E4E1DA] grid place-items-center">
+              {BUSINESS.founderPhoto ? (
+                <img loading="lazy" src={BUSINESS.founderPhoto} alt={BUSINESS.founderName ? `${BUSINESS.founderName}, founder of ${BUSINESS.name}` : `Founder of ${BUSINESS.name}`} className="w-full h-full object-cover object-top" />
+              ) : (
+                <span className="flex flex-col items-center gap-2 text-[#8A879A]">
+                  <UserRound size={34} strokeWidth={1.4} />
+                  <span className="text-[10.5px] font-semibold tracking-[0.16em] uppercase">Founder photo</span>
+                </span>
+              )}
             </div>
-            <p className="font-display mt-5 text-[20px] text-[#0D0C14]" style={{ fontWeight: 700 }}>{BUSINESS.founderName}</p>
-            <p className="mt-1 text-[12px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">Founder, {BUSINESS.name}</p>
           </Reveal>
           <div>
             <Reveal><Eyebrow>A message from our founder</Eyebrow></Reveal>
-            <Reveal delay={0.1}>
-              <blockquote className="font-display mt-6 text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(22px, 2.6vw, 34px)', lineHeight: 1.25, letterSpacing: '-0.02em' }}>
-                Print is not just paper and ink. It is the first physical handshake between a brand and its customer. We built Bhoomika Digital to make that moment extraordinary — for every business, at every scale.
-              </blockquote>
-            </Reveal>
-            <Reveal delay={0.2} className="mt-8 space-y-4">
-              {[
-                  'When I started this company, I had one printing machine and one principle: no job leaves our facility unless it is something I would be proud to hand to my own client.',
-                  'Over the years, that principle has become the culture. Our team, our processes, and our partnerships are all built around delivering work that earns the trust of serious brands.',
-                  'Whether you are placing your first order or your five hundredth — you have our commitment that your brand will be treated with the same care as ours.',
-                ].map((para, i) => (
-                <p key={i} className="text-[16px] leading-[1.75] text-[#5E5B6E]">{para}</p>
-              ))}
-            </Reveal>
+            {BUSINESS.founderMessage.length > 0 ? (
+              <Reveal delay={0.1} className="mt-4 space-y-3.5">
+                {BUSINESS.founderMessage.map((para, i) => (
+                  <p key={i} className={i === 0 ? 'font-display text-[#0D0C14] text-[18px] md:text-[24px] leading-snug' : 'text-[14px] md:text-[15.5px] leading-[1.7] text-[#3D3A4C]'} style={i === 0 ? { fontWeight: 700, letterSpacing: '-0.02em' } : undefined}>{para}</p>
+                ))}
+              </Reveal>
+            ) : (
+              <Reveal delay={0.1}>
+                <p className="mt-4 font-display text-[#8A879A] text-[18px] md:text-[24px] leading-snug" style={{ fontWeight: 700, letterSpacing: '-0.02em' }}>Our founder's words are coming soon.</p>
+              </Reveal>
+            )}
+            {BUSINESS.founderName && (
+              <Reveal delay={0.2}>
+                <p className="font-display mt-5 text-[16px] text-[#0D0C14]" style={{ fontWeight: 700 }}>{BUSINESS.founderName}</p>
+                <p className="mt-0.5 text-[11px] font-medium tracking-[0.14em] uppercase text-[#5E5B6E]">Founder, {BUSINESS.name}</p>
+              </Reveal>
+            )}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
+
+      {/* ── A running bar of everything we print, straight into the products ── */}
+      <section className="pt-8 md:pt-12 pb-10 md:pb-14" style={{ background: '#F5F3EE' }}>
+        <div className="max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 mb-4 md:mb-5 flex items-end justify-between gap-4">
+          <h2 className="font-display text-[#0D0C14]" style={{ fontWeight: 700, fontSize: 'clamp(20px, 2.2vw, 32px)', lineHeight: 0.95, letterSpacing: '-0.04em' }}>
+            See everything we <span className="font-accent">print.</span>
+          </h2>
+          <Link to="/products" className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] md:text-[14px] font-semibold text-[#0D0C14] underline underline-offset-4 decoration-[#0D0C14]/25 hover:decoration-[#0D0C14]">All products <ArrowRight size={14} /></Link>
+        </div>
+        <div className="marquee overflow-hidden bg-[#0D0C14] py-3 md:py-4">
+          <div className="marquee-track" style={{ ['--marquee-speed' as string]: '55s' }}>
+            {[0, 1].map((k) => (
+              <ul key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
+                {CATEGORIES.map((c) => (
+                  <li key={c.slug} className="flex items-center whitespace-nowrap">
+                    <Link to={`/category/${c.slug}`} tabIndex={k === 1 ? -1 : undefined} className="text-white/90 hover:text-white text-[15px] md:text-[20px] font-semibold tracking-[-0.01em]">{c.name}</Link>
+                    <span className="mx-5 md:mx-7 w-1.5 h-1.5 bg-white/35" aria-hidden="true" />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
 
     </div>
   );
