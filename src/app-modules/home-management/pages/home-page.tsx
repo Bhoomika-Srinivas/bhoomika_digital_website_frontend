@@ -28,16 +28,16 @@ function Hero() {
   return (
     <section
       data-nav="dark" data-nav-clear
-      // Phones: one full screen. Larger screens: at least one full screen, and taller
-      // when the video needs it, so the whole video shows with black under it.
-      className="hero-stage relative overflow-hidden text-white flex flex-col justify-end h-[calc(100svh-54px)] min-h-[560px] md:h-auto md:justify-center"
+      // Phones: as tall as the video and the text under it. Larger screens: at least one
+      // full screen, and taller when the video needs it, so the whole video shows with black under it.
+      className="hero-stage relative overflow-hidden text-white flex flex-col md:justify-center"
       style={{ background: '#0D0C14' }}
     >
-      {/* The banner animation, never cropped. On phones it sits near the top at its
-          own shape on the black screen; on larger screens it fills the hero at its own shape.
+      {/* The banner animation, never cropped. On phones it sits right under the top bar at its
+          own shape, with the text straight after it; on larger screens it fills the hero at its own shape.
           Its still frame shows at once while the video loads. */}
       <div
-        className="hero-video absolute left-0 right-0 top-[60px] aspect-video md:left-auto md:top-0 md:right-0 md:w-[90%]"
+        className="hero-video relative w-full mt-[60px] aspect-video md:absolute md:mt-0 md:left-auto md:top-0 md:right-0 md:w-[90%]"
         aria-hidden="true"
         style={{ backgroundImage: 'url(/hero-poster.webp)', backgroundSize: 'cover', backgroundPosition: '50% 50%' }}
       >
@@ -56,7 +56,7 @@ function Hero() {
       {/* Larger screens: black fade on the left behind the text */}
       <div className="hidden md:block absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(90deg, rgba(13,12,20,0.92) 0%, rgba(13,12,20,0.7) 26%, rgba(13,12,20,0.15) 50%, rgba(13,12,20,0) 62%), linear-gradient(180deg, rgba(13,12,20,0.45) 0%, rgba(13,12,20,0) 16%)' }} />
 
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 pt-4 pb-8 md:py-24">
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-5 md:px-8 lg:px-10 -mt-6 pb-8 md:mt-0 md:py-24">
         <div className="md:max-w-[30rem]">
           <h1 className="font-display" style={{ fontWeight: 700, fontSize: 'clamp(30px, 4.4vw, 64px)', lineHeight: 0.94, letterSpacing: '-0.04em' }}>
             <WordReveal lines={['Design.', '[Print.]', 'Ad.', 'Event.']} accent="#FFFFFF" delay={0.1} />
